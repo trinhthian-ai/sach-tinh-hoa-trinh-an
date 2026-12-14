@@ -1,0 +1,32 @@
+{
+  "name": "Trợ Lý Đọc, Dịch & Nghe Sách Tinh Hoa AI — Trịnh An",
+  "short_name": "Sách Tinh Hoa 7An",
+  "description": "Trợ lý đọc, dịch song ngữ và nghe sách nói Thân – Tâm – Trí của Trịnh An (An Nhiên AI - TTA | Zalo: 0834133344).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDF7EC",
+  "theme_color": "#D99B38",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./avatar_trinh_an.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

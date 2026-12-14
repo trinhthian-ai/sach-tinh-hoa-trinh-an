@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="warm">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#D99B38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sách Tinh Hoa — Trịnh An">
+<title>Trợ Lý Đọc, Dịch &amp; Nghe Sách Tinh Hoa AI — Trịnh An | An Nhiên AI (TTA)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/jpeg" id="faviconLink" href="avatar_trinh_an.jpg">
+<link rel="apple-touch-icon" href="icon_192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script src="books_index.js"></script>
+<style>
+/* =====================================================================
+   BẢNG MÀU TƯƠI SÁNG, ẤM ÁP & CHIỀU SÂU 3D — AN NHIÊN AI (TTA) V03
+   ===================================================================== */
+:root,
+html[data-theme="warm"] {
+  --bg-page: radial-gradient(circle at 12% 8%, #FFFDF8 0%, #FDF6E9 45%, #F5E7CE 100%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #FFFBF3;
+  --bg-surface-elevated: linear-gradient(145deg, #FFFFFF 0%, #FFF9EE 100%);
+  --bg-accent-soft: #FEF2DA;
+  --bg-rose-soft: #FCECE8;
+  --bg-highlight: linear-gradient(120deg, #FFEBB7 0%, #FFDFA0 100%);
+  --text-primary: #38251B;
+  --text-secondary: #6B4F3F;
+  --text-muted: #927564;
+  --accent-gold: #C98A28;
+  --accent-gold-bright: #E4A945;
+  --accent-rose: #C86A5B;
+  --accent-wood: #7B4B32;
+  --accent-sage: #5D8266;
+  --zalo-blue: #0068FF;
+  --border-soft: rgba(168, 120, 62, 0.18);
+  --border-strong: rgba(168, 120, 62, 0.34);
+  --shadow-card: 0 14px 34px -10px rgba(126, 78, 32, 0.16), 0 3px 10px -2px rgba(126, 78, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-float: 0 18px 42px -10px rgba(96, 56, 22, 0.24), 0 4px 12px rgba(96, 56, 22, 0.10);
+  --shadow-btn: 0 6px 16px -4px rgba(201, 138, 40, 0.36);
+  --dock-bg: rgba(255, 252, 245, 0.95);
+  --header-bg: rgba(255, 251, 243, 0.92);
+}
+
+html[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #F3E9D2 0%, #ECE0C4 100%);
+  --bg-surface: #FBF5E6;
+  --bg-surface-soft: #F6ECD6;
+  --bg-surface-elevated: linear-gradient(145deg, #FCF7EA 0%, #F4E8CE 100%);
+  --bg-accent-soft: #EEDEB9;
+  --bg-rose-soft: #F3DFD6;
+  --bg-highlight: linear-gradient(120deg, #F8DB9B 0%, #F1CA78 100%);
+  --text-primary: #372819;
+  --text-secondary: #5E4832;
+  --text-muted: #846B50;
+  --accent-gold: #B2781F;
+  --accent-gold-bright: #CE9133;
+  --accent-rose: #B45C4C;
+  --accent-wood: #6B4226;
+  --accent-sage: #4E7257;
+  --zalo-blue: #005CE6;
+  --border-soft: rgba(128, 92, 46, 0.22);
+  --border-strong: rgba(128, 92, 46, 0.38);
+  --shadow-card: 0 12px 28px -10px rgba(84, 58, 24, 0.18), 0 2px 6px rgba(84, 58, 24, 0.08), inset 0 1px 0 rgba(255, 250, 238, 0.8);
+  --shadow-float: 0 16px 36px -8px rgba(72, 48, 18, 0.25);
+  --shadow-btn: 0 6px 14px -4px rgba(178, 120, 31, 0.34);
+  --dock-bg: rgba(248, 240, 222, 0.96);
+  --header-bg: rgba(246, 237, 217, 0.93);
+}
+
+html[data-theme="night"] {
+  --bg-page: radial-gradient(circle at 20% 0%, #241D18 0%, #191411 60%, #120E0C 100%);
+  --bg-surface: #231C17;
+  --bg-surface-soft: #2B231D;
+  --bg-surface-elevated: linear-gradient(145deg, #2A221C 0%, #201915 100%);
+  --bg-accent-soft: rgba(228, 169, 69, 0.16);
+  --bg-rose-soft: rgba(217, 126, 108, 0.16);
+  --bg-highlight: linear-gradient(120deg, rgba(228, 169, 69, 0.36) 0%, rgba(200, 106, 91, 0.28) 100%);
+  --text-primary: #F3E8D9;
+  --text-secondary: #CBB8A3;
+  --text-muted: #95806C;
+  --accent-gold: #E4AB4E;
+  --accent-gold-bright: #F3C372;
+  --accent-rose: #DE8576;
+  --accent-wood: #C49776;
+  --accent-sage: #7EAA88;
+  --zalo-blue: #3B8EFF;
+  --border-soft: rgba(236, 194, 134, 0.15);
+  --border-strong: rgba(236, 194, 134, 0.30);
+  --shadow-card: 0 14px 36px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 236, 206, 0.06);
+  --shadow-float: 0 18px 46px -8px rgba(0, 0, 0, 0.72);
+  --shadow-btn: 0 6px 16px -4px rgba(228, 171, 78, 0.32);
+  --dock-bg: rgba(31, 25, 20, 0.95);
+  --header-bg: rgba(27, 22, 18, 0.93);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: transparent; transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+button:active { transform: scale(0.97); }
+a { text-decoration: none; color: inherit; }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =====================================================================
+   HEADER BAR
+   ===================================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--header-bg);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 9px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+.brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+.menu-mobile-btn {
+  display: none; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--bg-surface); border: 1px solid var(--border-soft);
+  box-shadow: 0 3px 10px rgba(120, 74, 30, 0.08);
+  align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+}
+
+.avatar-medallion {
+  width: 46px; height: 46px; border-radius: 50%; padding: 2.5px;
+  background: linear-gradient(135deg, #F6D57E 0%, #D99B38 50%, #C86A5B 100%);
+  box-shadow: 0 5px 15px rgba(201, 138, 40, 0.38); flex-shrink: 0;
+}
+.avatar-medallion img {
+  width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+  border: 2px solid var(--bg-surface);
+}
+
+.brand-text { min-width: 0; }
+.brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.04rem; font-weight: 700; line-height: 1.24;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 0.74rem; color: var(--text-secondary);
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+}
+.brand-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg-accent-soft); color: var(--accent-wood);
+  border: 1px solid var(--border-soft); padding: 1px 8px;
+  border-radius: 99px; font-weight: 700; font-size: 0.69rem;
+}
+.server-dot { width: 7px; height: 7px; border-radius: 50%; background: #C98A28; display: inline-block; }
+.server-dot.online { background: #3FA36C; box-shadow: 0 0 0 3px rgba(63, 163, 108, 0.22); }
+
+.top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 11px; border-radius: 12px;
+  background: var(--bg-surface); border: 1px solid var(--border-soft);
+  font-size: 0.8rem; font-weight: 600; color: var(--text-primary);
+  box-shadow: 0 3px 10px -2px rgba(120, 74, 30, 0.09); white-space: nowrap;
+}
+.pill-btn:hover { border-color: var(--accent-gold); transform: translateY(-1px); box-shadow: 0 6px 14px -4px rgba(168, 112, 42, 0.22); }
+.pill-btn.primary {
+  background: linear-gradient(135deg, #D99B38 0%, #C86A5B 100%);
+  color: #FFFDF9; border-color: transparent; box-shadow: var(--shadow-btn);
+}
+.pill-btn.zalo {
+  background: linear-gradient(135deg, #0068FF 0%, #0084FF 100%);
+  color: #FFFFFF; border-color: transparent;
+  box-shadow: 0 5px 14px -3px rgba(0, 104, 255, 0.38);
+}
+.pill-btn.zalo:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.theme-switch {
+  display: inline-flex; background: var(--bg-surface-soft);
+  border: 1px solid var(--border-soft); border-radius: 12px; padding: 3px; gap: 2px;
+}
+.theme-btn { padding: 5px 8px; border-radius: 9px; font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); }
+.theme-btn.active { background: var(--bg-surface); color: var(--accent-gold); box-shadow: 0 2px 6px rgba(120, 74, 30, 0.14); }
+
+/* =====================================================================
+   MAIN 3-COLUMN STUDIO LAYOUT
+   ===================================================================== */
+.studio-shell {
+  max-width: 1580px; margin: 0 auto; padding: 16px 16px 168px;
+  display: grid; grid-template-columns: 332px minmax(0, 1fr) 356px; gap: 16px; align-items: start;
+}
+
+.card-3d {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px; box-shadow: var(--shadow-card); position: relative;
+}
+
+/* LEFT SIDEBAR: OWNER CARD + SHELVES + TOC */
+.sidebar-left {
+  position: sticky; top: 76px; max-height: calc(100vh - 208px);
+  overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+
+.owner-card {
+  background: linear-gradient(135deg, rgba(217, 155, 56, 0.15) 0%, rgba(200, 106, 91, 0.11) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 17px; padding: 12px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.owner-card-top { display: flex; align-items: center; gap: 10px; }
+.owner-card-avatar {
+  width: 52px; height: 52px; border-radius: 50%; padding: 2px;
+  background: linear-gradient(135deg, #F4CC70, #C86A5B); flex-shrink: 0;
+}
+.owner-card-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg-surface); }
+.owner-name { font-family: 'Playfair Display', Georgia, serif; font-size: 0.96rem; font-weight: 700; color: var(--text-primary); }
+.owner-role { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; }
+
+.section-label {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--accent-wood); display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+}
+
+.shelf-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+.shelf-tab {
+  padding: 6px 4px; border-radius: 10px; font-size: 0.73rem; font-weight: 700;
+  border: 1px solid var(--border-soft); background: var(--bg-surface-soft);
+  color: var(--text-secondary); text-align: center;
+}
+.shelf-tab.active {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-bright));
+  color: #FFFDF8; border-color: transparent; box-shadow: 0 4px 10px -3px rgba(201, 138, 40, 0.4);
+}
+
+.input-warm {
+  width: 100%; padding: 8px 11px; border-radius: 11px;
+  border: 1px solid var(--border-soft); background: var(--bg-surface);
+  font-size: 0.8rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-warm:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(217, 155, 56, 0.18); }
+
+.book-list { display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
+.chapter-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; padding-right: 2px; }
+
+.book-item, .chapter-item {
+  width: 100%; text-align: left; padding: 9px 11px; border-radius: 13px;
+  background: var(--bg-surface-soft); border: 1px solid var(--border-soft);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.book-item:hover, .chapter-item:hover { border-color: var(--accent-gold); background: var(--bg-surface); }
+.book-item.active, .chapter-item.active {
+  background: var(--bg-accent-soft); border-color: var(--accent-gold);
+  box-shadow: 0 5px 14px -5px rgba(201, 138, 40, 0.28);
+}
+.item-title { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); line-height: 1.32; }
+.item-meta { font-size: 0.7rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+.dropzone {
+  border: 1.6px dashed var(--border-strong); border-radius: 14px;
+  padding: 10px; text-align: center; background: var(--bg-surface-soft); cursor: pointer;
+}
+.dropzone:hover, .dropzone.dragover { border-color: var(--accent-gold); background: var(--bg-accent-soft); }
+
+/* CENTER READING STAGE */
+.reading-stage { padding: 22px 26px 28px; min-height: 70vh; }
+
+.reading-hero {
+  background: linear-gradient(135deg, rgba(217, 155, 56, 0.14) 0%, rgba(200, 106, 91, 0.10) 100%);
+  border: 1px solid var(--border-soft); border-radius: 18px;
+  padding: 16px 18px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.reading-book-kicker { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-rose); margin-bottom: 3px; }
+.reading-chapter-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.48rem; font-weight: 700; line-height: 1.3; }
+.reading-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 7px; font-size: 0.77rem; color: var(--text-secondary); }
+
+.reading-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-radius: 14px; background: var(--bg-surface-soft);
+  border: 1px solid var(--border-soft); margin-bottom: 18px;
+}
+.tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.chip-btn {
+  padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
+  border: 1px solid var(--border-soft); background: var(--bg-surface); color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip-btn.active {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-bright) 100%);
+  color: #FFFDF8; border-color: transparent; box-shadow: 0 4px 12px -3px rgba(201, 138, 40, 0.4);
+}
+.chip-btn.rose { background: var(--bg-rose-soft); color: var(--accent-rose); border-color: rgba(200, 106, 91, 0.25); }
+.chip-btn.rose:hover { background: var(--accent-rose); color: #FFFDF8; }
+
+.prose-container {
+  font-family: 'Lora', Georgia, serif; font-size: var(--reading-font-size, 19px);
+  line-height: 1.9; color: var(--text-primary); display: flex; flex-direction: column; gap: 16px;
+}
+
+.para-card {
+  position: relative; padding: 13px 40px 13px 16px; border-radius: 15px;
+  border: 1px solid transparent; transition: background 0.22s, border-color 0.22s;
+}
+.para-card:hover { background: var(--bg-surface-soft); border-color: var(--border-soft); }
+.para-card.playing-para { background: var(--bg-surface-soft); border-color: var(--border-strong); box-shadow: 0 8px 22px -8px rgba(201, 138, 40, 0.18); }
+
+.para-orig {
+  font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.82em; line-height: 1.65;
+  color: var(--text-muted); font-style: italic; margin-bottom: 8px;
+  padding-left: 12px; border-left: 3px solid var(--border-strong);
+}
+
+.sentence-span { cursor: pointer; border-radius: 6px; padding: 1px 3px; transition: background 0.22s; }
+.sentence-span:hover { background: var(--bg-accent-soft); }
+.sentence-span.karaoke-active { background: var(--bg-highlight); color: #2A190E; font-weight: 500; box-shadow: 0 2px 10px rgba(228, 169, 69, 0.35); }
+html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
+
+.para-save-btn {
+  position: absolute; top: 11px; right: 9px; width: 30px; height: 30px;
+  border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 0.88rem; opacity: 0.65;
+}
+.para-card:hover .para-save-btn, .para-card.playing-para .para-save-btn { opacity: 1; }
+.para-save-btn:hover { background: var(--bg-rose-soft); border-color: var(--accent-rose); transform: scale(1.08); }
+
+/* PAGE BRAND FOOTER */
+.brand-footer {
+  margin-top: 26px; padding: 16px 18px; border-radius: 16px;
+  background: var(--bg-surface-soft); border: 1px solid var(--border-soft);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 0.8rem; color: var(--text-secondary);
+}
+
+/* RIGHT INSIGHT PANEL */
+.sidebar-right { position: sticky; top: 76px; max-height: calc(100vh - 208px); display: flex; flex-direction: column; overflow: hidden; }
+.studio-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px 10px 0; border-bottom: 1px solid var(--border-soft); }
+.studio-tab { padding: 9px 4px 11px; font-size: 0.77rem; font-weight: 700; color: var(--text-muted); border-bottom: 2.5px solid transparent; text-align: center; }
+.studio-tab.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+.studio-panel { padding: 14px 15px 16px; overflow-y: auto; flex: 1; display: none; flex-direction: column; gap: 11px; }
+.studio-panel.active { display: flex; }
+
+.insight-btn {
+  padding: 10px 12px; border-radius: 14px; background: var(--bg-surface-soft);
+  border: 1px solid var(--border-soft); display: flex; align-items: center; gap: 10px;
+  text-align: left; font-weight: 600; font-size: 0.83rem; width: 100%;
+}
+.insight-btn:hover { border-color: var(--accent-gold); background: var(--bg-accent-soft); transform: translateY(-1px); }
+.insight-icon { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, rgba(217,155,56,0.22), rgba(200,106,91,0.18)); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+
+.summary-box { background: var(--bg-surface-soft); border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px 13px; font-size: 0.84rem; line-height: 1.7; }
+.lesson-card { background: var(--bg-surface); border: 1px solid var(--border-soft); border-left: 4px solid var(--accent-gold); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 12px -4px rgba(120, 74, 30, 0.10); }
+.lesson-card.tam { border-left-color: var(--accent-rose); }
+.lesson-card.tri { border-left-color: var(--accent-sage); }
+.lesson-tag { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-gold); margin-bottom: 3px; }
+.lesson-card.tam .lesson-tag { color: var(--accent-rose); }
+.lesson-card.tri .lesson-tag { color: var(--accent-sage); }
+.lesson-body { font-size: 0.82rem; line-height: 1.6; }
+
+.chat-messages { display: flex; flex-direction: column; gap: 9px; min-height: 200px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.chat-bubble { padding: 10px 12px; border-radius: 14px; font-size: 0.82rem; line-height: 1.6; max-width: 92%; }
+.chat-bubble.ai { align-self: flex-start; background: var(--bg-surface-soft); border: 1px solid var(--border-soft); border-bottom-left-radius: 4px; }
+.chat-bubble.user { align-self: flex-end; background: linear-gradient(135deg, #D99B38, #C86A5B); color: #FFFDF9; border-bottom-right-radius: 4px; }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 5px; }
+.chat-sug-btn { font-size: 0.72rem; padding: 5px 8px; border-radius: 99px; background: var(--bg-accent-soft); color: var(--accent-wood); border: 1px solid var(--border-soft); font-weight: 600; }
+.chat-input-row { display: flex; gap: 7px; margin-top: auto; }
+
+.quote-item { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 11px 12px; box-shadow: 0 5px 14px -6px rgba(120, 74, 30, 0.14); display: flex; flex-direction: column; gap: 6px; }
+.quote-text { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 0.86rem; line-height: 1.6; }
+.quote-meta { font-size: 0.71rem; color: var(--text-muted); }
+.quote-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* =====================================================================
+   FLOATING AUDIO DOCK (BOTTOM THUMB ZONE FOR ANDROID & PC)
+   ===================================================================== */
+.audio-dock {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+  width: min(1500px, calc(100% - 20px)); z-index: 70;
+  background: var(--dock-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: var(--shadow-float);
+  padding: 10px 16px; display: flex; flex-direction: column; gap: 7px;
+}
+.dock-progress-row { display: flex; align-items: center; gap: 10px; font-size: 0.72rem; color: var(--text-muted); }
+.dock-progress-slider { flex: 1; accent-color: var(--accent-gold); height: 5px; cursor: pointer; }
+.dock-main-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dock-controls { display: flex; align-items: center; gap: 8px; }
+
+.play-btn-hero {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, #E2A33B 0%, #C86A5B 100%);
+  color: #FFFDF9; font-size: 1.15rem; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px -4px rgba(200, 106, 91, 0.50);
+}
+.play-btn-hero:hover { transform: scale(1.05); }
+
+.skip-btn {
+  padding: 7px 10px; border-radius: 12px; background: var(--bg-surface);
+  border: 1px solid var(--border-soft); font-size: 0.76rem; font-weight: 700;
+}
+.skip-btn:hover { border-color: var(--accent-gold); background: var(--bg-accent-soft); }
+
+.dock-select { padding: 6px 9px; border-radius: 11px; border: 1px solid var(--border-soft); background: var(--bg-surface); font-size: 0.77rem; font-weight: 600; outline: none; }
+
+.ambient-box { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 13px; background: var(--bg-surface-soft); border: 1px solid var(--border-soft); }
+.ambient-box.on { background: var(--bg-accent-soft); border-color: var(--accent-gold); }
+
+.sleep-badge { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-soft); font-size: 0.77rem; font-weight: 600; }
+.sleep-badge.active { background: var(--bg-rose-soft); color: var(--accent-rose); border-color: var(--accent-rose); }
+
+.mobile-thumb-extras { display: none; align-items: center; gap: 6px; }
+
+/* MODALS & TOAST */
+.modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(24, 15, 10, 0.56); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
+.modal-backdrop.open { display: flex; }
+.modal-box { width: min(600px, 100%); max-height: 92vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 24px; box-shadow: var(--shadow-float); padding: 20px 22px; animation: modalIn 0.22s ease; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+.modal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+.close-x { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-surface-soft); border: 1px solid var(--border-soft); font-size: 1rem; }
+
+.quote-canvas-wrap { display: flex; justify-content: center; margin: 12px 0; }
+#quoteCanvas { width: min(340px, 100%); height: auto; border-radius: 16px; box-shadow: 0 16px 38px -8px rgba(56, 37, 27, 0.35); }
+.qr-frame { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 15px; background: var(--bg-surface-soft); border: 1px solid var(--border-soft); border-radius: 18px; margin: 10px 0; }
+.form-group { margin-bottom: 11px; }
+.form-label { display: block; font-size: 0.79rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+
+.toast-container { position: fixed; top: 72px; right: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { pointer-events: auto; background: var(--text-primary); color: var(--bg-surface); padding: 10px 15px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; box-shadow: var(--shadow-float); max-width: 340px; }
+
+.drawer-scrim { display: none; position: fixed; inset: 0; background: rgba(24, 15, 10, 0.45); z-index: 80; }
+.drawer-scrim.open { display: block; }
+
+/* =====================================================================
+   ANDROID MOBILE-FIRST RESPONSIVE OPTIMIZATION
+   ===================================================================== */
+@media (max-width: 1200px) {
+  .studio-shell { grid-template-columns: 300px minmax(0, 1fr); }
+  .sidebar-right { grid-column: 1 / -1; position: static; max-height: none; }
+}
+
+@media (max-width: 900px) {
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .menu-mobile-btn { display: inline-flex; }
+  .avatar-medallion { width: 38px; height: 38px; }
+  .brand-title { font-size: 0.88rem; }
+  .brand-sub { font-size: 0.68rem; }
+  .top-actions .hide-sm { display: none; }
+  .pill-btn { padding: 6px 9px; font-size: 0.76rem; }
+
+  .studio-shell { grid-template-columns: 1fr; padding: 10px 9px 195px; gap: 12px; }
+
+  .sidebar-left {
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(335px, 88vw);
+    max-height: 100vh; z-index: 95; border-radius: 0 22px 22px 0;
+    transform: translateX(-105%); transition: transform 0.26s ease; background: var(--bg-surface);
+  }
+  .sidebar-left.drawer-open { transform: translateX(0); }
+
+  .reading-stage { padding: 14px 12px 22px; }
+  .reading-chapter-title { font-size: 1.2rem; }
+  .para-card { padding: 11px 34px 11px 10px; }
+
+  .audio-dock { width: calc(100% - 12px); bottom: 6px; padding: 9px 11px; border-radius: 18px; }
+  .dock-main-row { justify-content: center; gap: 7px; }
+  .mobile-thumb-extras { display: inline-flex; }
+  .desktop-voice-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 100%; }
+  .ambient-box select { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================================
+     HEADER BAR — NHẬN DIỆN THƯƠNG HIỆU TRỊNH AN & ZALO 0834133344
+     =================================================================== -->
+<header class="topbar">
+  <div class="brand-wrap">
+    <button class="menu-mobile-btn" id="btnOpenDrawer" title="Mở kệ sách & mục lục" aria-label="Mở kệ sách">☰</button>
+    <div class="avatar-medallion" title="Trịnh An — An Nhiên AI (TTA)">
+      <img id="brandAvatarImg" alt="Chân dung Trịnh An — An Nhiên AI">
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">Trợ Lý Đọc, Dịch &amp; Nghe Sách Tinh Hoa AI — Trịnh An</div>
+      <div class="brand-sub">
+        <span class="brand-badge">✦ An Nhiên AI (TTA)</span>
+        <span id="serverStatusText"><span class="server-dot" id="serverDot"></span> <span id="libraryTotalBadge">Kho Sách Tinh Hoa</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <a class="pill-btn zalo" href="https://zalo.me/0834133344" target="_blank" rel="noopener noreferrer" title="Nhắn tin Zalo trực tiếp với Trịnh An — 0834133344">
+      💬 <span>Zalo: 0834133344</span>
+    </a>
+    <div class="theme-switch" role="group" aria-label="Chế độ nền đọc sách">
+      <button class="theme-btn active" data-theme-set="warm" title="Sáng Tươi Ấm Áp">☀️<span class="hide-sm"> Ấm</span></button>
+      <button class="theme-btn" data-theme-set="paper" title="Giấy Sách Cổ Điển">📜<span class="hide-sm"> Giấy</span></button>
+      <button class="theme-btn" data-theme-set="night" title="Đêm Dịu Mắt">🌙<span class="hide-sm"> Đêm</span></button>
+    </div>
+    <button class="pill-btn" id="btnOpenQR" title="Quét mã QR mở ngay trên điện thoại Android">📱 <span class="hide-sm">QR Android</span></button>
+    <button class="pill-btn" id="btnOpenSettings" title="Cài đặt Khóa AI Dự phòng">🔑 <span class="hide-sm">Khóa AI</span></button>
+    <button class="pill-btn primary" id="btnGiftExport" title="Đóng gói tệp HTML tặng bạn bè, học viên 1-Click">🎁 <span class="hide-sm">Tặng Bạn Bè</span></button>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+
+<!-- ===================================================================
+     MAIN 3-ZONE STUDIO
+     =================================================================== -->
+<main class="studio-shell">
+
+  <!-- LEFT: GÓC CHỦ NHÂN + KỆ SÁCH DRIVE 375+ CUỐN + MỤC LỤC -->
+  <aside class="card-3d sidebar-left" id="sidebarLeft">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="section-label" style="margin:0;">🌸 Góc Chủ Nhân — An Nhiên AI</div>
+      <button class="close-x" id="btnCloseDrawer" style="display:none;" aria-label="Đóng">✕</button>
+    </div>
+
+    <div class="owner-card">
+      <div class="owner-card-top">
+        <div class="owner-card-avatar">
+          <img id="ownerCardAvatar" alt="Trịnh An — An Nhiên AI">
+        </div>
+        <div>
+          <div class="owner-name">Trịnh An — An Nhiên AI</div>
+          <div class="owner-role">Lan tỏa trí tuệ nhân sinh, đọc sách tỉnh thức &amp; ứng dụng AI tử tế mỗi ngày.</div>
+        </div>
+      </div>
+      <a class="pill-btn zalo" href="https://zalo.me/0834133344" target="_blank" rel="noopener noreferrer" style="justify-content:center;width:100%;">
+        💬 Kết nối Zalo: 0834133344
+      </a>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>🏛️ Kệ Sách Tinh Hoa</span>
+        <span id="shelfStatsLabel" style="font-size:0.7rem;color:var(--text-muted);"></span>
+      </div>
+
+      <div class="shelf-tabs" id="shelfTabs">
+        <button class="shelf-tab active" data-shelf="vi">🇻🇳 Việt (<span id="cntVi">0</span>)</button>
+        <button class="shelf-tab" data-shelf="en">🌐 Song ngữ (<span id="cntEn">0</span>)</button>
+        <button class="shelf-tab" data-shelf="sample">✦ Mẫu (<span id="cntSample">1</span>)</button>
+      </div>
+
+      <input type="search" class="input-warm" id="bookSearchInput" placeholder="🔍 Tìm nhanh tên sách hoặc tác giả..." style="margin-bottom:8px;">
+
+      <div class="book-list" id="bookList"></div>
+      <button class="chip-btn" id="btnShowMoreBooks" style="display:none;width:100%;justify-content:center;margin-top:6px;">Xem thêm sách trên kệ...</button>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border-soft);">
+
+    <div>
+      <div class="section-label">
+        <span>📑 Mục Lục Chương / Đoạn</span>
+        <span id="chapterCountBadge" style="font-size:0.71rem;color:var(--text-muted);"></span>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border-soft);">
+
+    <div>
+      <div class="section-label">
+        <span>📥 Nạp Thêm Sách Cá Nhân</span>
+        <button class="chip-btn" id="btnPasteTextModal" style="padding:2px 7px;font-size:0.7rem;">+ Dán chữ</button>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <div style="font-size:0.8rem;font-weight:700;">📖 Kéo thả hoặc chọn tệp sách</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);">.PDF, .DOCX, .PPTX, .EPUB, .TXT &amp; Ảnh OCR</div>
+        <input type="file" id="fileInput" accept=".txt,.md,.docx,.pptx,.pdf,.epub,.jpg,.jpeg,.png,.webp" hidden>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: READING CANVAS -->
+  <section class="card-3d reading-stage">
+    <div class="reading-hero">
+      <div style="flex:1;min-width:220px;">
+        <div class="reading-book-kicker" id="currentBookLabel">KHO SÁCH TINH HOA — TRỊNH AN</div>
+        <h1 class="reading-chapter-title" id="currentChapterTitle">Đang mở sách tinh hoa...</h1>
+        <div class="reading-meta-row" id="currentChapterMeta"></div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="pill-btn primary" id="btnHeroListen">🎧 Nghe Chương Này</button>
+        <button class="pill-btn" id="btnTranslateChapter" title="Dịch ngoại văn sang tiếng Việt truyền cảm bằng AI">✨ Dịch Truyền Cảm</button>
+        <a class="pill-btn" id="btnOpenRawFile" href="#" target="_blank" style="display:none;" title="Mở tệp PDF/tài liệu gốc">📄 Tệp gốc</a>
+      </div>
+    </div>
+
+    <div class="reading-toolbar">
+      <div class="tool-group">
+        <button class="chip-btn active" id="modeViBtn" data-read-mode="vi">🇻🇳 Tiếng Việt</button>
+        <button class="chip-btn" id="modeBiBtn" data-read-mode="bilingual">🌐 Song ngữ (Gốc + Việt)</button>
+      </div>
+      <div class="tool-group">
+        <span style="font-size:0.75rem;color:var(--text-muted);">Cỡ chữ:</span>
+        <button class="chip-btn" data-font="17">A</button>
+        <button class="chip-btn active" data-font="19">A+</button>
+        <button class="chip-btn" data-font="22">A++</button>
+        <button class="chip-btn rose" id="btnQuickSaveQuote">💎 Lưu câu tâm đắc</button>
+      </div>
+    </div>
+
+    <article class="prose-container" id="proseContainer"></article>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:14px;border-top:1px solid var(--border-soft);gap:10px;flex-wrap:wrap;">
+      <button class="pill-btn" id="btnPrevChapter">← Chương trước</button>
+      <span style="font-size:0.76rem;color:var(--text-muted);">Chạm vào bất kỳ câu nào để nghe ngay từ câu đó</span>
+      <button class="pill-btn primary" id="btnNextChapter">Chương tiếp theo →</button>
+    </div>
+
+    <!-- CHÂN TRANG THƯƠNG HIỆU & ZALO -->
+    <div class="brand-footer">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img id="footerAvatarImg" alt="Trịnh An" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-gold);">
+        <div>
+          <strong style="color:var(--text-primary);">Trịnh An — An Nhiên AI (TTA)</strong><br>
+          <span style="font-size:0.74rem;">Trợ Lý Đọc, Dịch &amp; Nghe Sách Tinh Hoa AI • Bình an Thân – Tâm – Trí mỗi ngày</span>
+        </div>
+      </div>
+      <a class="pill-btn zalo" href="https://zalo.me/0834133344" target="_blank" rel="noopener noreferrer">
+        💬 Liên hệ Zalo: 0834133344
+      </a>
+    </div>
+  </section>
+
+  <!-- RIGHT: THÂN - TÂM - TRÍ, HỎI SÁCH & SỔ TAY TÂM ĐẮC -->
+  <aside class="card-3d sidebar-right">
+    <div class="studio-tabs">
+      <button class="studio-tab active" data-tab="reflection">🌿 Thân–Tâm–Trí</button>
+      <button class="studio-tab" data-tab="chat">💬 Hỏi Sách</button>
+      <button class="studio-tab" data-tab="quotes">💎 Tâm Đắc (<span id="quoteCountTab">0</span>)</button>
+    </div>
+
+    <div class="studio-panel active" id="panel-reflection">
+      <button class="insight-btn" id="btnSummary1Min">
+        <div class="insight-icon">🎙️</div>
+        <div>
+          <div>Nghe tóm tắt 1 phút</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);font-weight:400;">Lắng nghe tinh hoa cốt lõi của chương sách</div>
+        </div>
+      </button>
+      <button class="insight-btn" id="btnDistill3Lessons">
+        <div class="insight-icon">🪷</div>
+        <div>
+          <div>Đúc kết 3 bài học Thân – Tâm – Trí</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);font-weight:400;">Ứng dụng nhẹ nhàng vào đời sống an nhiên</div>
+        </div>
+      </button>
+
+      <div id="summaryContainer"></div>
+      <div id="lessonsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <div class="studio-panel" id="panel-chat">
+      <div class="chat-suggestions">
+        <button class="chat-sug-btn" data-ask="Thông điệp sâu sắc nhất của chương này là gì?">Thông điệp cốt lõi?</button>
+        <button class="chat-sug-btn" data-ask="Tôi có thể thực hành điều gì ngay hôm nay từ chương sách này?">Thực hành ngay hôm nay?</button>
+        <button class="chat-sug-btn" data-ask="Viết bài chia sẻ ngắn gửi cộng đồng An Nhiên AI kèm Zalo 0834133344.">Viết bài chia sẻ cộng đồng</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble ai">
+          Xin chào chị <strong>Trịnh An</strong> 🌿. Em luôn đồng hành cùng chị đọc trọn bộ kho sách tinh hoa này. Chị muốn hỏi sâu ý nào hay rút bài học gửi tặng cộng đồng <em>An Nhiên AI (TTA)</em>, cứ nhắn em nhé!
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" class="input-warm" id="chatInput" placeholder="Đặt câu hỏi cho cuốn sách...">
+        <button class="pill-btn primary" id="btnSendChat">Gửi</button>
+      </div>
+    </div>
+
+    <div class="studio-panel" id="panel-quotes">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--text-muted);">Xuất Word &amp; tạo ảnh Quote 4:5</span>
+        <div style="display:flex;gap:5px;">
+          <button class="chip-btn" id="btnExportQuotesTxt">📄 .TXT</button>
+          <button class="chip-btn" id="btnExportQuotesDocx">📘 .DOCX</button>
+        </div>
+      </div>
+      <div id="quotesList" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===================================================================
+     FLOATING AUDIO STUDIO & MEDITATION DOCK (ANDROID THUMB ZONE)
+     =================================================================== -->
+<footer class="audio-dock" aria-label="Trình phát sách nói và nhạc thiền">
+  <div class="dock-progress-row">
+    <span id="audioPosLabel" style="min-width:92px;font-weight:600;color:var(--text-primary);">Câu 1 / 1</span>
+    <input type="range" id="audioProgress" class="dock-progress-slider" min="0" max="100" value="0" aria-label="Tiến độ nghe">
+    <span id="audioStatusLabel" style="min-width:110px;text-align:right;">Sẵn sàng nghe</span>
+  </div>
+
+  <div class="dock-main-row">
+    <div class="dock-controls">
+      <button class="skip-btn" id="btnBack15" title="Lùi lại 15 giây">↺ 15s</button>
+      <button class="play-btn-hero" id="btnPlayPause" title="Phát / Tạm dừng sách nói" aria-label="Phát hoặc tạm dừng">▶</button>
+      <button class="skip-btn" id="btnFwd15" title="Tua tiến 15 giây">15s ↻</button>
+
+      <div class="mobile-thumb-extras">
+        <button class="skip-btn" id="btnMobileFontCycle" title="Đổi cỡ chữ A / A+ / A++">A+</button>
+        <button class="skip-btn" id="btnMobileSaveQuote" title="Lưu câu tâm đắc" style="color:var(--accent-rose);">💎</button>
+      </div>
+    </div>
+
+    <div class="desktop-voice-wrap" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <select class="dock-select" id="voiceStyleSelect" title="Chọn giọng đọc AI Tiếng Việt truyền cảm" style="min-width:215px;">
+        <option value="nu_nam">🎙️ Nữ miền Nam — Ấm áp, truyền cảm</option>
+        <option value="nu_bac">🎙️ Nữ miền Bắc — Nhẹ nhàng, chuẩn mực</option>
+        <option value="nu_trung">🎙️ Nữ miền Trung — Dịu dàng, sâu lắng</option>
+        <option value="nam_tram">🎙️ Nam trầm ấm — Tự sự, điềm đạm</option>
+        <option value="nam_bac">🎙️ Nam miền Bắc — Rõ ràng, đĩnh đạc</option>
+        <option value="en_female">🇬🇧 Nghe bản gốc Tiếng Anh (Aria AI)</option>
+      </select>
+      <audio id="ttsAudioPlayer" preload="auto" style="display:none;"></audio>
+
+      <select class="dock-select" id="speedSelect" title="Tốc độ đọc" style="min-width:124px;">
+        <option value="0.85">0.85x Ru ngủ</option>
+        <option value="1" selected>1.0x Chuẩn</option>
+        <option value="1.15">1.15x Nhanh nhẹ</option>
+        <option value="1.25">1.25x Tinh gọn</option>
+      </select>
+
+      <div class="ambient-box" id="ambientBox">
+        <button id="btnToggleAmbient" style="font-size:0.77rem;font-weight:700;display:flex;align-items:center;gap:4px;">
+          <span>🎵</span> <span id="ambientBtnLabel">Nhạc Thiền: Tắt</span>
+        </button>
+        <select class="dock-select" id="ambientModeSelect" style="padding:3px 6px;font-size:0.73rem;">
+          <option value="alpha432">Alpha 432Hz &amp; Chuông</option>
+          <option value="rain">Mưa Rừng &amp; Suối</option>
+          <option value="piano">Piano Đêm An Nhiên</option>
+        </select>
+        <input type="range" id="ambientVolume" min="0" max="100" value="28" style="width:62px;accent-color:var(--accent-gold);" title="Âm lượng nhạc nền">
+      </div>
+
+      <button class="sleep-badge" id="btnOpenSleep" title="Hẹn giờ tắt ngủ êm ái">
+        🌙 <span id="sleepBtnLabel">Hẹn giờ ngủ</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================================================================
+     MODAL 1: TẠO ẢNH QUOTE NGHỆ THUẬT 4:5 (CÓ ẢNH CHÂN DUNG + ZALO 0834133344)
+     =================================================================== -->
+<div class="modal-backdrop" id="modalQuote">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🎨 Tạo Ảnh Quote Nghệ Thuật 4:5 — An Nhiên AI</div>
+      <button class="close-x" data-close-modal="modalQuote">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Câu tâm đắc hiển thị trên ảnh:</label>
+      <textarea class="input-warm" id="quoteEditorText" rows="3"></textarea>
+    </div>
+    <div class="form-group" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="chip-btn active" data-qstyle="gold">✨ Vàng Mật Ong</button>
+        <button class="chip-btn" data-qstyle="wood">🪵 Gỗ Quý</button>
+        <button class="chip-btn" data-qstyle="lotus">🌸 Sen Hồng</button>
+      </div>
+      <input type="text" class="input-warm" id="quoteEditorSource" style="flex:1;min-width:220px;" placeholder="Tên sách / nguồn trích...">
+    </div>
+    <div class="quote-canvas-wrap">
+      <canvas id="quoteCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+      <button class="pill-btn" data-close-modal="modalQuote">Đóng</button>
+      <button class="pill-btn primary" id="btnDownloadQuotePng">⬇️ Tải Ảnh Quote 4:5 (PNG)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MODAL 2: QUÉT MÃ QR MỞ & CÀI APP TRÊN ĐIỆN THOẠI ANDROID
+     =================================================================== -->
+<div class="modal-backdrop" id="modalQR">
+  <div class="modal-box" style="width:min(490px, 100%);">
+    <div class="modal-head">
+      <div class="modal-title">📱 Quét Mã QR Nghe trên Điện Thoại Android</div>
+      <button class="close-x" data-close-modal="modalQR">✕</button>
+    </div>
+    <div class="qr-frame">
+      <img id="qrImgServer" alt="Mã QR Mở App Sách Tinh Hoa 24/7" style="display:block;width:224px;height:224px;border-radius:12px;border:4px solid #FFF;">
+      <canvas id="qrCanvasFallback" width="224" height="224" style="display:none;border-radius:12px;background:#FFFDF8;padding:8px;"></canvas>
+      <div style="font-size:0.88rem;font-weight:700;color:var(--accent-wood);word-break:break-all;text-align:center;" id="qrUrlText">https://trinhthian-ai.github.io/sach-tinh-hoa-trinh-an/</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="chip-btn active" id="btnCopyQrUrl">📋 Sao chép đường dẫn Online</button>
+        <a class="chip-btn" href="https://trinhthian-ai.github.io/sach-tinh-hoa-trinh-an/" target="_blank" rel="noopener noreferrer">🌐 Mở trực tiếp</a>
+      </div>
+    </div>
+    <div style="font-size:0.81rem;color:var(--text-secondary);line-height:1.65;">
+      <strong>Mở 24/7 trên điện thoại Android / iPhone (dùng 4G/5G ngay cả khi tắt máy tính):</strong><br>
+      1. Mở Zalo hoặc Camera điện thoại quét mã QR trên để mở ngay kho 376 cuốn sách.<br>
+      2. Trên Chrome Android, bấm dấu <strong>⋮ → "Thêm vào màn hình chính"</strong> (trên iPhone: Chia sẻ → "Thêm vào MH chính") để cài biểu tượng mang ảnh chân dung chị Trịnh An!
+      <div id="qrServerHint" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-accent-soft);font-size:0.77rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MODAL 3: HẸN GIỜ TẮT NGỦ ÊM ÁI
+     =================================================================== -->
+<div class="modal-backdrop" id="modalSleep">
+  <div class="modal-box" style="width:min(440px, 100%);">
+    <div class="modal-head">
+      <div class="modal-title">🌙 Hẹn Giờ Tắt Ngủ Êm Ái</div>
+      <button class="close-x" data-close-modal="modalSleep">✕</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px;">
+      10 giây cuối trước khi hết giờ, âm lượng tự động nhỏ dần (fade-out) và lưu chính xác câu chị Trịnh An đang nghe.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;margin-bottom:12px;">
+      <button class="pill-btn" data-sleep-min="15" style="justify-content:center;">⏱️ 15 phút</button>
+      <button class="pill-btn" data-sleep-min="30" style="justify-content:center;">⏱️ 30 phút</button>
+      <button class="pill-btn" data-sleep-min="45" style="justify-content:center;">⏱️ 45 phút</button>
+      <button class="pill-btn" data-sleep-min="60" style="justify-content:center;">⏱️ 60 phút</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Hoặc hẹn tắt theo giờ đồng hồ:</label>
+      <div style="display:flex;gap:8px;">
+        <input type="time" class="input-warm" id="sleepClockInput" value="22:30">
+        <button class="pill-btn primary" id="btnSetSleepClock">Đặt giờ</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+      <button class="chip-btn rose" id="btnCancelSleep">Hủy hẹn giờ</button>
+      <button class="pill-btn" data-close-modal="modalSleep">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MODAL 4: CÀI ĐẶT KHÓA AI DỰ PHÒNG
+     =================================================================== -->
+<div class="modal-backdrop" id="modalSettings">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🔑 Cài Đặt Khóa AI Dự Phòng — Trịnh An</div>
+      <button class="close-x" data-close-modal="modalSettings">✕</button>
+    </div>
+    <p style="font-size:0.81rem;color:var(--text-secondary);margin-bottom:12px;">
+      Khóa lưu an toàn ngay trên trình duyệt cá nhân (tự động xóa sạch khi đóng gói tặng bạn bè). Dùng để dịch sách English Version sang tiếng Việt truyền cảm và hỏi đáp chuyên sâu.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Nhà cung cấp AI ưu tiên:</label>
+      <select class="input-warm" id="aiProviderSelect">
+        <option value="gemini">Google Gemini (gemini-2.5-flash — Khuyên dùng)</option>
+        <option value="deepseek">DeepSeek (deepseek-chat)</option>
+        <option value="openai">OpenAI (gpt-4o-mini + TTS AI)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Google Gemini API Key:</label>
+      <input type="password" class="input-warm" id="keyGemini" placeholder="AIzaSy...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">DeepSeek API Key:</label>
+      <input type="password" class="input-warm" id="keyDeepSeek" placeholder="sk-...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">OpenAI API Key:</label>
+      <input type="password" class="input-warm" id="keyOpenAI" placeholder="sk-...">
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;cursor:pointer;">
+        <input type="checkbox" id="chkUseOpenAiTts"> Dùng giọng đọc AI cao cấp OpenAI (khi có OpenAI Key)
+      </label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="pill-btn" data-close-modal="modalSettings">Đóng</button>
+      <button class="pill-btn primary" id="btnSaveSettings">💾 Lưu Cài Đặt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MODAL 5: DÁN VĂN BẢN
+     =================================================================== -->
+<div class="modal-backdrop" id="modalPasteText">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">✍️ Dán Nội Dung Sách / Bài Viết Mới</div>
+      <button class="close-x" data-close-modal="modalPasteText">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tên sách hoặc bài viết:</label>
+      <input type="text" class="input-warm" id="pasteTitleInput" placeholder="Ví dụ: Hành Trình Bình An Mỗi Ngày">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nội dung:</label>
+      <textarea class="input-warm" id="pasteContentInput" rows="8" placeholder="Dán văn bản Tiếng Việt hoặc Tiếng Anh vào đây..."></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="pill-btn" data-close-modal="modalPasteText">Hủy</button>
+      <button class="pill-btn primary" id="btnConfirmPaste">✨ Nạp Vào Kệ Sách</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const GITHUB_PAGES_URL = "https://trinhthian-ai.github.io/sach-tinh-hoa-trinh-an/";
+const GITHUB_PAGES_QR_DATA_URI = "data:image/png;base64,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";
+
+/* =====================================================================
+   ẢNH CHÂN DUNG THƯƠNG HIỆU NHÚNG BASE64 (100% HIỂN THỊ KỂ CẢ KHI GỬI TẶNG)
+   ===================================================================== */
+const TRINH_AN_AVATAR = "data:image/jpeg;base64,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";
+
+const SAMPLE_BOOK = {
+  id: "book_an_nhien_sample",
+  title: "Nghệ Thuật Sống An Nhiên & Trí Tuệ Nhân Sinh",
+  author: "Tuyển tập Tinh Hoa • Trịnh An (An Nhiên AI - TTA)",
+  shelf: "sample",
+  sourceType: "sample",
+  hasText: true,
+  isForeign: true,
+  chapterCount: 2,
+  estTotalMin: 10,
+  createdAt: "14/12/2026",
+  chapters: [
+    {
+      id: "ch_1",
+      title: "Chương 1: Buông Nhẹ Ưu Phiền — Khơi Nguồn An Nhiên Mỗi Sáng",
+      durationMin: 5,
+      wordCount: 420,
+      isForeign: true,
+      summary: "Hạnh phúc bền vững bắt đầu từ một buổi sáng tĩnh tại, biết buông nhẹ những lo âu chưa kịp đến, trân quý hơi thở hiện tại và chọn đúng ba việc tử tế mỗi ngày.",
+      lessons: {
+        than: "Dành 5 phút đầu ngày hít thở sâu, uống một ly nước ấm và thả lỏng bờ vai trước khi mở điện thoại.",
+        tam: "Nhìn những âu lo như đám mây trôi ngang bầu trời; không bám chấp, chỉ mỉm cười quan sát rồi để chúng tan đi.",
+        tri: "Mỗi ngày chỉ cần chọn đúng ba việc tạo giá trị tử tế cho mình và cho người; làm chậm một nhịp để tâm sáng tỏ."
+      },
+      paragraphs: [
+        {
+          orig: "Peace does not arrive when the world around you finally becomes silent; peace blooms the very moment you decide to soften your breath and listen to the quiet wisdom within.",
+          vi: "Bình an không đợi đến lúc thế giới ngoài kia thôi ồn ã mới ghé thăm. Bình an nở hoa ngay khoảnh khắc ta chọn làm dịu nhịp thở và lắng nghe suối nguồn trí tuệ tĩnh lặng ở bên trong mình."
+        },
+        {
+          orig: "Each morning is a gentle invitation to begin anew. Before the rush of messages and deadlines claims your attention, gift yourself five unhurried minutes of gratitude.",
+          vi: "Mỗi sớm mai là một lời mời dịu dàng để ta bắt đầu lại thật tinh khôi. Trước khi dòng tin nhắn và bộn bề công việc kịp cuốn ta đi, hãy tặng chính mình năm phút thong dong để biết ơn cuộc đời."
+        },
+        {
+          orig: "Most of our exhaustion does not come from the work in our hands, but from carrying yesterday's regrets and tomorrow's unwritten worries at the same time.",
+          vi: "Phần lớn nỗi mệt mỏi của con người không đến từ công việc đang nằm trong tay, mà đến từ việc ta vừa gánh nỗi tiếc nuối của ngày hôm qua, vừa ôm sẵn những âu lo chưa hề xảy ra của ngày mai."
+        },
+        {
+          orig: "To live with grace is not to live without challenges, but to meet every challenge with a warm heart, a clear mind, and an unshakable kindness toward yourself and others.",
+          vi: "Sống an nhiên không phải là cuộc đời vắng bóng thử thách, mà là đón nhận mọi thử thách bằng một trái tim ấm áp, một cái đầu sáng trong và lòng tử tế vững bền dành cho chính mình cùng mọi người xung quanh."
+        }
+      ]
+    },
+    {
+      id: "ch_2",
+      title: "Chương 2: Trí Tuệ Lắng Nghe & Sức Mạnh Của Sự Tĩnh Lặng",
+      durationMin: 5,
+      wordCount: 400,
+      isForeign: true,
+      summary: "Khi lắng nghe bằng sự hiện diện không phán xét, ta trở thành bến đỗ bình yên cho người thân và cộng đồng. Mỗi tối hãy giữ lại một câu tâm đắc và một niềm biết ơn để ru giấc ngủ sâu.",
+      lessons: {
+        than: "Giữ tư thế thoải mái, thả lỏng hàm và nói chậm lại một nhịp để giọng nói truyền năng lượng ấm áp, tin cậy.",
+        tam: "Lắng nghe để thấu hiểu nỗi lòng phía sau lời nói, tạm gác mong muốn vội vàng phán xét hay sửa sai.",
+        tri: "Mỗi tối trước khi ngủ lưu lại 1 câu sách tâm đắc và chia sẻ giá trị ấy đến bạn bè, cộng đồng."
+      },
+      paragraphs: [
+        {
+          orig: "In a noisy age where everyone rushes to speak first, the person who listens deeply becomes a sanctuary of trust and clarity.",
+          vi: "Trong một thời đại ồn ào mà ai cũng vội vã lên tiếng trước, người biết lắng nghe sâu sắc bỗng trở thành một bến đỗ bình yên của niềm tin và sự sáng tỏ."
+        },
+        {
+          orig: "Silence between sentences is never wasted space; it is the sacred pause where scattered thoughts mature into wisdom and raw emotions settle into understanding.",
+          vi: "Khoảng lặng giữa những câu nói chưa bao giờ là khoảng trống thừa thãi. Đó chính là nhịp dừng quý giá để những suy nghĩ rời rạc chín muồi thành trí tuệ và cảm xúc xao động lắng xuống thành thấu hiểu."
+        },
+        {
+          orig: "Wisdom shared with love multiplies without ever diminishing. When you illuminate one lantern along the path, you brighten the journey for everyone walking beside you.",
+          vi: "Trí tuệ được sẻ chia bằng tình thương sẽ nhân lên mãi mà chẳng bao giờ vơi cạn. Khi bạn thắp sáng một ngọn đèn an nhiên trên con đường đi, bạn cũng đang soi dịu hành trình cho biết bao người đồng hành bên cạnh."
+        }
+      ]
+    }
+  ]
+};
+
+/* =====================================================================
+   TRẠNG THÁI ỨNG DỤNG & KHO SÁCH 375+ CUỐN
+   ===================================================================== */
+const STORAGE_KEY = "an_nhien_sach_tinh_hoa_trinh_an_v3";
+const API_KEYS_STORAGE = "an_nhien_ai_keys_trinh_an_v1";
+
+const DEFAULT_STATE = {
+  userBooks: [],
+  currentBookId: "book_an_nhien_sample",
+  currentChapterId: "ch_1",
+  currentSentenceIndex: 0,
+  activeShelf: "vi",
+  theme: "warm",
+  readMode: "vi",
+  fontSize: 19,
+  voiceStyle: "nu_nam",
+  speed: 1,
+  ambientMode: "alpha432",
+  ambientVolume: 28,
+  quotes: [
+    {
+      id: "q_seed_v3",
+      text: "Bình an không đợi đến lúc thế giới ngoài kia thôi ồn ã mới ghé thăm. Bình an nở hoa ngay khoảnh khắc ta chọn làm dịu nhịp thở và lắng nghe suối nguồn trí tuệ tĩnh lặng ở bên trong mình.",
+      bookTitle: "Nghệ Thuật Sống An Nhiên & Trí Tuệ Nhân Sinh",
+      savedAt: "14/12/2026"
+    }
+  ]
+};
+
+let state = loadLocalState();
+let driveCatalog = [];
+let loadedBooksCache = { [SAMPLE_BOOK.id]: SAMPLE_BOOK };
+let activeBookObj = SAMPLE_BOOK;
+let shelfDisplayLimit = 45;
+
+let serverBaseUrl = "";
+let serverOnline = false;
+
+let flatSentences = [];
+let isPlaying = false;
+let isPaused = false;
+let activeAudioEl = null;
+let speechToken = 0;
+
+let audioCtx = null;
+let ambientMasterGain = null;
+let ambientActive = false;
+let ambientStopFns = [];
+
+let sleepEndTimestamp = null;
+let sleepTickInterval = null;
+let sleepFading = false;
+
+let quoteStyle = "gold";
+let quoteAvatarImage = new Image();
+quoteAvatarImage.src = TRINH_AN_AVATAR;
+
+function normalizeVoiceStyle(v) {
+  const map = { south_female: "nu_nam", north_female: "nu_bac", warm_male: "nam_tram" };
+  const valid = ["nu_nam", "nu_bac", "nu_trung", "nam_tram", "nam_bac", "en_female"];
+  const mapped = map[v] || v;
+  return valid.includes(mapped) ? mapped : "nu_nam";
+}
+
+function loadLocalState() {
+  if (window.__GIFT_DATA__) {
+    const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), window.__GIFT_DATA__);
+    merged.voiceStyle = normalizeVoiceStyle(merged.voiceStyle);
+    if (window.__GIFT_DATA__.giftBook) {
+      merged.userBooks = [window.__GIFT_DATA__.giftBook];
+      merged.currentBookId = window.__GIFT_DATA__.giftBook.id;
+      merged.activeShelf = "sample";
+    }
+    return merged;
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      merged.voiceStyle = normalizeVoiceStyle(merged.voiceStyle);
+      return merged;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+let syncTimer = null;
+function saveState(syncToServer = true) {
+  try {
+    const lite = Object.assign({}, state);
+    // Tránh đầy localStorage nếu userBooks quá lớn
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lite));
+  } catch (e) {}
+  if (syncToServer && serverOnline) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      fetch(`${serverBaseUrl}/api/state`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentBookId: state.currentBookId,
+          currentChapterId: state.currentChapterId,
+          currentSentenceIndex: state.currentSentenceIndex,
+          activeShelf: state.activeShelf,
+          theme: state.theme,
+          readMode: state.readMode,
+          fontSize: state.fontSize,
+          voiceStyle: state.voiceStyle,
+          speed: state.speed,
+          quotes: state.quotes
+        })
+      }).catch(() => {});
+    }, 600);
+  }
+}
+
+function getAiKeys() {
+  try { return JSON.parse(localStorage.getItem(API_KEYS_STORAGE) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+
+function showToast(msg) {
+  const box = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 3200);
+}
+
+/* =====================================================================
+   NẠP DANH MỤC 375+ SÁCH TỪ BOOKS_INDEX.JS & SERVER CỤC BỘ
+   ===================================================================== */
+async function initCatalogAndServer() {
+  // 1. Nạp danh mục từ books_index.js (nếu đã nạp qua thẻ <script>)
+  if (window.TRINH_AN_BOOKS_META && Array.isArray(window.TRINH_AN_BOOKS_META.books)) {
+    driveCatalog = window.TRINH_AN_BOOKS_META.books;
+  }
+
+  // 2. Dò máy chủ cục bộ cổng 8088 trong 1.2 giây (bỏ qua nếu đang mở HTTPS trên GitHub Pages để tránh mixed-content)
+  const isPublicHttps = location.protocol === "https:" && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  const candidates = [];
+  if (!isPublicHttps) {
+    if (location.protocol === "http:") candidates.push(location.origin);
+    if (!candidates.includes("http://127.0.0.1:8088")) candidates.push("http://127.0.0.1:8088");
+  }
+
+  for (const base of candidates) {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 1200);
+      const res = await fetch(`${base}/api/info`, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok) {
+        const info = await res.json();
+        if (info && info.ok) {
+          serverBaseUrl = base;
+          serverOnline = true;
+          document.getElementById("serverDot").classList.add("online");
+          document.getElementById("serverStatusText").innerHTML =
+            `<span class="server-dot online"></span> Máy tính AI Neural (${info.lanIp}:${info.port}) • ${info.totalDriveBooks || driveCatalog.length} sách`;
+          if (!driveCatalog.length) {
+            const ir = await fetch(`${base}/data_books/_index.json`);
+            if (ir.ok) driveCatalog = await ir.json();
+          }
+          break;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!serverOnline) {
+    if (!driveCatalog.length) {
+      try {
+        const ir = await fetch("./data_books/_index.json");
+        if (ir.ok) driveCatalog = await ir.json();
+      } catch (e) {}
+    }
+    const dot = document.getElementById("serverDot");
+    if (dot) dot.classList.add("online");
+    const stEl = document.getElementById("serverStatusText");
+    if (stEl) {
+      stEl.innerHTML = `<span class="server-dot online"></span> Chế độ Online 24/7 (4G/5G) • ${driveCatalog.length + 1} sách`;
+    }
+  }
+
+  // Đưa các sách người dùng tự nạp vào cache
+  (state.userBooks || []).forEach(b => { loadedBooksCache[b.id] = b; });
+
+  updateShelfCounts();
+  renderBookShelf();
+
+  // Nếu có sách Drive sẵn và người dùng chưa chọn sách nào cụ thể -> mở sách đang nhớ hoặc giữ sách đầu tiên sẵn sàng
+  if (state.currentBookId && state.currentBookId !== SAMPLE_BOOK.id) {
+    await selectBookById(state.currentBookId, false);
+  } else if (driveCatalog.length > 0 && !window.__GIFT_DATA__) {
+    // Mặc định mở cuốn sách tiếng Việt tinh hoa có chữ đầu tiên trên kệ hoặc sách mẫu
+    const firstReadable = driveCatalog.find(b => b.shelf === "vi" && b.hasText);
+    if (firstReadable && !localStorage.getItem(STORAGE_KEY)) {
+      await selectBookById(firstReadable.id, false);
+    } else {
+      activeBookObj = loadedBooksCache[state.currentBookId] || SAMPLE_BOOK;
+      renderChapterList();
+      renderChapterContent();
+      renderReflectionArea();
+    }
+  } else {
+    activeBookObj = loadedBooksCache[state.currentBookId] || SAMPLE_BOOK;
+    renderChapterList();
+    renderChapterContent();
+    renderReflectionArea();
+  }
+}
+
+function updateShelfCounts() {
+  const viCount = driveCatalog.filter(b => b.shelf === "vi").length;
+  const enCount = driveCatalog.filter(b => b.shelf === "en").length;
+  const sampleCount = 1 + (state.userBooks || []).length;
+  document.getElementById("cntVi").textContent = String(viCount);
+  document.getElementById("cntEn").textContent = String(enCount);
+  document.getElementById("cntSample").textContent = String(sampleCount);
+  const total = viCount + enCount + sampleCount;
+  document.getElementById("shelfStatsLabel").textContent = `${total} cuốn`;
+  const badge = document.getElementById("libraryTotalBadge");
+  if (badge) badge.textContent = `${total} sách trên kệ`;
+}
+
+function getFilteredShelfBooks() {
+  const q = (document.getElementById("bookSearchInput").value || "").trim().toLowerCase();
+  let pool = [];
+  if (state.activeShelf === "vi") {
+    pool = driveCatalog.filter(b => b.shelf === "vi");
+  } else if (state.activeShelf === "en") {
+    pool = driveCatalog.filter(b => b.shelf === "en");
+  } else {
+    pool = [SAMPLE_BOOK, ...(state.userBooks || [])];
+  }
+  if (q) {
+    // Khi tìm kiếm, tìm trên toàn bộ các kệ để không bỏ sót sách!
+    const all = [SAMPLE_BOOK, ...(state.userBooks || []), ...driveCatalog];
+    return all.filter(b =>
+      (b.title || "").toLowerCase().includes(q) ||
+      (b.author || "").toLowerCase().includes(q)
+    );
+  }
+  return pool;
+}
+
+function renderBookShelf() {
+  document.querySelectorAll(".shelf-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.shelf === state.activeShelf);
+  });
+  const list = document.getElementById("bookList");
+  const books = getFilteredShelfBooks();
+  list.innerHTML = "";
+
+  if (!books.length) {
+    list.innerHTML = `<div style="padding:12px;text-align:center;font-size:0.78rem;color:var(--text-muted);">Không tìm thấy cuốn sách phù hợp.</div>`;
+    document.getElementById("btnShowMoreBooks").style.display = "none";
+    return;
+  }
+
+  const slice = books.slice(0, shelfDisplayLimit);
+  slice.forEach(b => {
+    const btn = document.createElement("button");
+    btn.className = "book-item" + (b.id === state.currentBookId ? " active" : "");
+    const statusTag = b.isScanPdf ? "📷 PDF Scan" : b.isMedia ? "🎬 Media" : `🎧 ${b.chapterCount || (b.chapters ? b.chapters.length : 1)} phần`;
+    const shelfBadge = b.shelf === "en" ? "🌐 EN" : b.shelf === "sample" ? "✦ Mẫu" : "🇻🇳 VN";
+    btn.innerHTML = `
+      <div class="item-title">${escapeHtml(b.title)}</div>
+      <div class="item-meta">
+        <span>${shelfBadge} • ${statusTag}</span>
+        <span>${b.estTotalMin ? "~" + b.estTotalMin + "p" : ""}</span>
+      </div>
+    `;
+    btn.onclick = () => selectBookById(b.id, true);
+    list.appendChild(btn);
+  });
+
+  const moreBtn = document.getElementById("btnShowMoreBooks");
+  if (books.length > shelfDisplayLimit) {
+    moreBtn.style.display = "inline-flex";
+    moreBtn.textContent = `Xem thêm (${books.length - shelfDisplayLimit} cuốn còn lại)...`;
+  } else {
+    moreBtn.style.display = "none";
+  }
+}
+
+async function selectBookById(bookId, resetChapter = true) {
+  stopPlayback(false);
+  let book = loadedBooksCache[bookId];
+  if (!book) {
+    // Tải tệp JSON chi tiết bằng đường dẫn tương đối ./data_books/ (tương thích 100% cả PC cục bộ lẫn GitHub Pages)
+    const dataUrl = serverOnline
+      ? `${serverBaseUrl}/data_books/${encodeURIComponent(bookId)}.json`
+      : `./data_books/${encodeURIComponent(bookId)}.json`;
+    try {
+      showToast("📖 Đang mở nội dung cuốn sách...");
+      const res = await fetch(dataUrl);
+      if (!res.ok) throw new Error("Không tải được nội dung sách.");
+      book = await res.json();
+      loadedBooksCache[bookId] = book;
+    } catch (err) {
+      showToast("⚠️ Không tải được nội dung sách ở chế độ ngoại tuyến. Chị mở trang Online hoặc chạy MO_APP_SACH_TRINH_AN.bat nhé!");
+      book = SAMPLE_BOOK;
+      bookId = SAMPLE_BOOK.id;
+    }
+  }
+
+  activeBookObj = book;
+  state.currentBookId = book.id;
+  if (resetChapter || !book.chapters.some(c => c.id === state.currentChapterId)) {
+    state.currentChapterId = book.chapters[0].id;
+    state.currentSentenceIndex = 0;
+  }
+
+  renderBookShelf();
+  renderChapterList();
+  renderChapterContent();
+  renderReflectionArea();
+  closeMobileDrawer();
+  saveState();
+}
+
+function getCurrentChapter() {
+  const chs = activeBookObj.chapters || SAMPLE_BOOK.chapters;
+  return chs.find(c => c.id === state.currentChapterId) || chs[0];
+}
+
+function renderChapterList() {
+  const chs = activeBookObj.chapters || [];
+  const cur = getCurrentChapter();
+  const list = document.getElementById("chapterList");
+  document.getElementById("chapterCountBadge").textContent = `${chs.length} phần`;
+  list.innerHTML = "";
+  chs.forEach((ch, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "chapter-item" + (ch.id === cur.id ? " active" : "");
+    btn.innerHTML = `
+      <div class="item-title">${escapeHtml(ch.title)}</div>
+      <div class="item-meta">
+        <span>🎧 ~${ch.durationMin || 5} phút</span>
+        <span>${idx + 1}/${chs.length}</span>
+      </div>
+    `;
+    btn.onclick = () => {
+      stopPlayback(false);
+      state.currentChapterId = ch.id;
+      state.currentSentenceIndex = 0;
+      renderChapterList();
+      renderChapterContent();
+      renderReflectionArea();
+      closeMobileDrawer();
+      saveState();
+    };
+    list.appendChild(btn);
+  });
+}
+
+function splitSentences(text) {
+  if (!text) return [];
+  return text.trim().split(/(?<=[\.\!\?\…\u3002])\s+/).map(s => s.trim()).filter(Boolean);
+}
+
+function renderChapterContent() {
+  const ch = getCurrentChapter();
+  document.getElementById("currentBookLabel").textContent = activeBookObj.title;
+  document.getElementById("currentChapterTitle").textContent = ch.title;
+  document.getElementById("currentChapterMeta").innerHTML = `
+    <span>✍️ ${escapeHtml(activeBookObj.author || "An Nhiên AI (TTA)")}</span>
+    <span>•</span>
+    <span>🎧 ~${ch.durationMin || 5} phút nghe</span>
+    <span>•</span>
+    <span>📖 ${ch.paragraphs.length} đoạn</span>
+  `;
+
+  const rawBtn = document.getElementById("btnOpenRawFile");
+  if (activeBookObj.relRawPath && serverOnline) {
+    rawBtn.style.display = "inline-flex";
+    rawBtn.href = `${serverBaseUrl}/raw_books/${encodeURI(activeBookObj.relRawPath)}`;
+  } else {
+    rawBtn.style.display = "none";
+  }
+
+  const container = document.getElementById("proseContainer");
+  container.innerHTML = "";
+  flatSentences = [];
+
+  let globalIdx = 0;
+  ch.paragraphs.forEach((p, pIdx) => {
+    const card = document.createElement("div");
+    card.className = "para-card";
+    const hasOrig = Boolean(p.orig && p.orig.trim());
+    const hasVi = Boolean(p.vi && p.vi.trim());
+    const mainText = hasVi ? p.vi.trim() : (p.orig || "").trim();
+    const isEnOnly = !hasVi && hasOrig;
+
+    if (state.readMode === "bilingual" && hasOrig && hasVi && p.orig.trim() !== p.vi.trim()) {
+      const origDiv = document.createElement("div");
+      origDiv.className = "para-orig";
+      origDiv.textContent = p.orig.trim();
+      card.appendChild(origDiv);
+    }
+
+    const bodyDiv = document.createElement("div");
+    const origSentences = hasOrig ? splitSentences(p.orig.trim()) : [];
+    splitSentences(mainText).forEach((sentText, localIdx) => {
+      const sIdx = globalIdx++;
+      const span = document.createElement("span");
+      span.className = "sentence-span";
+      span.textContent = sentText + " ";
+      span.title = "Chạm để nghe ngay từ câu này";
+      span.onclick = () => {
+        state.currentSentenceIndex = sIdx;
+        startPlaybackFrom(sIdx);
+      };
+      bodyDiv.appendChild(span);
+      flatSentences.push({
+        index: sIdx,
+        paraIdx: pIdx,
+        text: sentText,
+        viText: hasVi ? sentText : "",
+        origText: isEnOnly ? sentText : (origSentences[localIdx] || (localIdx === 0 && hasOrig ? p.orig.trim() : "")),
+        isEnOnly: isEnOnly,
+        el: span,
+        cardEl: card
+      });
+    });
+    card.appendChild(bodyDiv);
+
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "para-save-btn";
+    saveBtn.title = "Lưu đoạn tâm đắc & tạo ảnh Quote 4:5";
+    saveBtn.textContent = "💎";
+    saveBtn.onclick = (e) => { e.stopPropagation(); addQuote(mainText); };
+    card.appendChild(saveBtn);
+
+    container.appendChild(card);
+  });
+
+  if (state.currentSentenceIndex >= flatSentences.length) state.currentSentenceIndex = 0;
+  updateHighlight(state.currentSentenceIndex, false);
+  updateAudioProgressUI();
+}
+
+function updateHighlight(idx, shouldScroll = true) {
+  document.querySelectorAll(".sentence-span.karaoke-active").forEach(el => el.classList.remove("karaoke-active"));
+  document.querySelectorAll(".para-card.playing-para").forEach(el => el.classList.remove("playing-para"));
+  const item = flatSentences[idx];
+  if (!item) return;
+  item.el.classList.add("karaoke-active");
+  item.cardEl.classList.add("playing-para");
+  if (shouldScroll) item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function updateAudioProgressUI() {
+  const total = Math.max(1, flatSentences.length);
+  const cur = Math.min(state.currentSentenceIndex, total - 1);
+  document.getElementById("audioPosLabel").textContent = `Câu ${cur + 1} / ${total}`;
+  const sl = document.getElementById("audioProgress");
+  sl.max = String(Math.max(0, total - 1));
+  sl.value = String(cur);
+  document.getElementById("btnPlayPause").textContent = isPlaying ? "❚❚" : "▶";
+  document.getElementById("audioStatusLabel").textContent = isPlaying ? "Đang đọc truyền cảm..." : (isPaused ? "Đang tạm dừng" : "Sẵn sàng nghe");
+}
+
+/* =====================================================================
+   SỔ TAY TÂM ĐẮC & CHIÊM NGHIỆM THÂN - TÂM - TRÍ
+   ===================================================================== */
+function renderQuotes() {
+  const list = document.getElementById("quotesList");
+  document.getElementById("quoteCountTab").textContent = String(state.quotes.length);
+  if (!state.quotes.length) {
+    list.innerHTML = `<div class="summary-box" style="text-align:center;color:var(--text-muted);">Chưa có câu tâm đắc. Chạm 💎 bên cạnh đoạn văn hay để lưu!</div>`;
+    return;
+  }
+  list.innerHTML = "";
+  state.quotes.forEach(q => {
+    const card = document.createElement("div");
+    card.className = "quote-item";
+    card.innerHTML = `
+      <div class="quote-text">“${escapeHtml(q.text)}”</div>
+      <div class="quote-meta">${escapeHtml(q.bookTitle || "Sách Tinh Hoa")} • ${escapeHtml(q.savedAt || "")}</div>
+      <div class="quote-actions">
+        <button class="chip-btn active" data-make-card="${q.id}">🎨 Tạo Ảnh Quote</button>
+        <button class="chip-btn" data-copy-q="${q.id}">📋 Chép</button>
+        <button class="chip-btn rose" data-del-q="${q.id}">🗑️</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll("[data-make-card]").forEach(btn => {
+    btn.onclick = () => {
+      const q = state.quotes.find(x => x.id === btn.dataset.makeCard);
+      if (q) openQuoteStudio(q.text, q.bookTitle);
+    };
+  });
+  list.querySelectorAll("[data-copy-q]").forEach(btn => {
+    btn.onclick = () => {
+      const q = state.quotes.find(x => x.id === btn.dataset.copyQ);
+      if (q && navigator.clipboard) {
+        navigator.clipboard.writeText(`“${q.text}” — ${q.bookTitle}\nAn Nhiên AI (TTA) • Zalo: 0834133344`);
+        showToast("📋 Đã chép câu tâm đắc kèm Zalo 0834133344!");
+      }
+    };
+  });
+  list.querySelectorAll("[data-del-q]").forEach(btn => {
+    btn.onclick = () => {
+      state.quotes = state.quotes.filter(x => x.id !== btn.dataset.delQ);
+      renderQuotes(); saveState();
+    };
+  });
+}
+
+function addQuote(text) {
+  const clean = (text || "").trim();
+  if (!clean) return;
+  const now = new Date();
+  state.quotes.unshift({
+    id: "q_" + Date.now(),
+    text: clean,
+    bookTitle: activeBookObj.title,
+    savedAt: `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`
+  });
+  renderQuotes(); saveState(); switchStudioTab("quotes");
+  showToast("💎 Đã lưu câu tâm đắc! Bấm 'Tạo Ảnh Quote' để xuất ảnh 4:5.");
+}
+
+function renderReflectionArea() {
+  const ch = getCurrentChapter();
+  const sumBox = document.getElementById("summaryContainer");
+  const lesBox = document.getElementById("lessonsContainer");
+  if (ch.summary) {
+    sumBox.innerHTML = `
+      <div class="summary-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <strong style="color:var(--accent-wood);">🎙️ Tóm tắt 1 phút</strong>
+          <button class="chip-btn" id="btnSpeakSummary">🔊 Nghe</button>
+        </div>
+        <div>${escapeHtml(ch.summary)}</div>
+      </div>
+    `;
+    document.getElementById("btnSpeakSummary").onclick = () => speakStandaloneText(ch.summary);
+  } else sumBox.innerHTML = "";
+
+  if (ch.lessons) {
+    lesBox.innerHTML = `
+      <div class="lesson-card"><div class="lesson-tag">🌿 1. THÂN</div><div class="lesson-body">${escapeHtml(ch.lessons.than)}</div></div>
+      <div class="lesson-card tam"><div class="lesson-tag">💗 2. TÂM</div><div class="lesson-body">${escapeHtml(ch.lessons.tam)}</div></div>
+      <div class="lesson-card tri"><div class="lesson-tag">💡 3. TRÍ</div><div class="lesson-body">${escapeHtml(ch.lessons.tri)}</div></div>
+      <button class="chip-btn" id="btnSpeakLessons" style="align-self:flex-start;">🔊 Nghe 3 bài học Thân – Tâm – Trí</button>
+    `;
+    document.getElementById("btnSpeakLessons").onclick = () => {
+      speakStandaloneText(`Ba bài học Thân Tâm Trí dành cho chị Trịnh An. Về Thân: ${ch.lessons.than}. Về Tâm: ${ch.lessons.tam}. Về Trí: ${ch.lessons.tri}`);
+    };
+  } else lesBox.innerHTML = "";
+}
+
+/* =====================================================================
+   TRÌNH PHÁT SÁCH NÓI HYBRID V05:
+   1) Máy tính cục bộ (127.0.0.1:8088): Giọng AI Neural edge-tts (/api/tts MP3)
+   2) Online GitHub Pages / Điện thoại 4G-5G: Ép đúng giọng Tiếng Việt chuẩn (vi-VN / Google Tiếng Việt / Linh),
+      TUYỆT ĐỐI CẤM chọn giọng Tiếng Anh đọc chữ Tiếng Việt!
+   ===================================================================== */
+const ttsBlobUrlCache = new Map();
+const ttsInflightMap = new Map();
+let mobileVoicesCache = [];
+let mobileSpeechGuideShown = false;
+
+function refreshMobileVoices() {
+  if ("speechSynthesis" in window) {
+    mobileVoicesCache = window.speechSynthesis.getVoices() || [];
+  }
+}
+if ("speechSynthesis" in window) {
+  refreshMobileVoices();
+  window.speechSynthesis.onvoiceschanged = refreshMobileVoices;
+}
+
+function isMobileDevice() {
+  return /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || "");
+}
+
+function getStrictVietnameseVoice(profile) {
+  if (!mobileVoicesCache.length) refreshMobileVoices();
+  // Chỉ lọc duy nhất các giọng thực sự thuộc ngôn ngữ Tiếng Việt (vi / vi-VN)
+  const viPool = mobileVoicesCache.filter(v => {
+    const lang = (v.lang || "").toLowerCase();
+    const name = (v.name || "").toLowerCase();
+    return lang.startsWith("vi") || name.includes("tiếng việt") || name.includes("vietnam") || name.includes("hoaimy") || name.includes("namminh");
+  });
+  if (!viPool.length) return null;
+  if (profile === "nam_tram" || profile === "nam_bac") {
+    return viPool.find(v => /nam|minh|male/i.test(v.name)) || viPool[viPool.length - 1];
+  }
+  // Ưu tiên Google Tiếng Việt / Microsoft HoaiMy / Linh (iOS)
+  return (
+    viPool.find(v => /google|hoaimy|linh|tiếng việt|female/i.test(v.name)) ||
+    viPool[0]
+  );
+}
+
+function getStrictEnglishVoice() {
+  if (!mobileVoicesCache.length) refreshMobileVoices();
+  const enPool = mobileVoicesCache.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+  return enPool.find(v => /aria|samantha|google us english|natural|jenny/i.test(v.name)) || enPool[0] || null;
+}
+
+function getMobileVoiceTuning(profile) {
+  const map = {
+    nu_bac: { rateMul: 0.96, pitch: 1.02 },
+    nu_trung: { rateMul: 0.92, pitch: 0.96 },
+    nu_nam: { rateMul: 0.95, pitch: 0.98 },
+    nam_tram: { rateMul: 0.94, pitch: 0.86 },
+    nam_bac: { rateMul: 1.0, pitch: 0.92 },
+    en_female: { rateMul: 0.96, pitch: 1.0 }
+  };
+  return map[profile] || map.nu_nam;
+}
+
+function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, onDone, onFail) {
+  if (!("speechSynthesis" in window)) {
+    onFail("Trình duyệt này chưa hỗ trợ đọc giọng nói trực tiếp.");
+    return;
+  }
+  refreshMobileVoices();
+  const isEn = voiceProfile === "en_female";
+  const matchedVoice = isEn ? getStrictEnglishVoice() : getStrictVietnameseVoice(voiceProfile);
+
+  // TUYỆT ĐỐI CẤM chọn giọng Tiếng Anh đọc chữ Tiếng Việt trên PC chưa cài gói Tiếng Việt!
+  if (!isEn && !matchedVoice) {
+    if (!isMobileDevice()) {
+      onFail(
+        "Trình duyệt máy tính chưa có gói giọng Tiếng Việt (đã chặn giọng Tiếng Anh đọc méo chữ). Chị mở app bằng nút MO_APP_SACH_TRINH_AN.bat trên Desktop để nghe 5 giọng AI Neural chuẩn, hoặc mở đường link này trên điện thoại Android/iPhone nhé!"
+      );
+      return;
+    }
+    // Trên điện thoại Android/iOS: hệ thống vẫn tự định tuyến lang='vi-VN' sang Google Tiếng Việt dù danh sách getVoices chưa nạp kịp
+    if (!mobileSpeechGuideShown) {
+      mobileSpeechGuideShown = true;
+      showToast("💡 Mẹo Android: Nếu chưa nghe giọng Việt, vào Cài đặt → Chuyển văn bản thành giọng nói → chọn 'Google Tiếng Việt' nhé!");
+    }
+  }
+
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const utter = new SpeechSynthesisUtterance(text);
+  const tune = getMobileVoiceTuning(voiceProfile);
+  if (matchedVoice) utter.voice = matchedVoice;
+  utter.lang = isEn ? "en-US" : "vi-VN";
+  utter.rate = Math.max(0.65, Math.min(1.5, (Number(speed) || 1) * tune.rateMul));
+  utter.pitch = tune.pitch;
+  utter.volume = Math.max(0.05, Math.min(1, volFactor));
+  utter.onend = () => onDone && onDone();
+  utter.onerror = (ev) => {
+    if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+    onDone && onDone();
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function getTtsEndpoint() {
+  if (serverBaseUrl) return `${serverBaseUrl}/api/tts`;
+  return "http://127.0.0.1:8088/api/tts";
+}
+
+function getAudioPlayerEl() {
+  let el = document.getElementById("ttsAudioPlayer");
+  if (!el) {
+    el = document.createElement("audio");
+    el.id = "ttsAudioPlayer";
+    el.preload = "auto";
+    el.style.display = "none";
+    document.body.appendChild(el);
+  }
+  activeAudioEl = el;
+  return el;
+}
+
+function resolveSentenceSpeechPayload(item) {
+  const voiceProf = normalizeVoiceStyle(state.voiceStyle);
+  if (voiceProf === "en_female") {
+    const enText = (item.origText || item.text || "").trim();
+    return { text: enText, voiceProfile: "en_female", needsTranslation: false };
+  }
+  if (item.isEnOnly && !item.viText) {
+    return { text: "", voiceProfile: voiceProf, needsTranslation: true };
+  }
+  return { text: (item.viText || item.text || "").trim(), voiceProfile: voiceProf, needsTranslation: false };
+}
+
+function shouldUseMp3Backend() {
+  const keys = getAiKeys();
+  return Boolean(serverOnline || (keys.useOpenAiTts && keys.openai));
+}
+
+async function fetchNeuralTtsUrl(text, voiceProfile, speed) {
+  const cleanTxt = (text || "").trim();
+  if (!cleanTxt) return null;
+  const spd = Number(speed) || 1;
+  const cacheKey = `${voiceProfile}|${spd}|${cleanTxt}`;
+
+  if (ttsBlobUrlCache.has(cacheKey)) return ttsBlobUrlCache.get(cacheKey);
+  if (ttsInflightMap.has(cacheKey)) return ttsInflightMap.get(cacheKey);
+
+  const keys = getAiKeys();
+  const job = (async () => {
+    try {
+      if (keys.useOpenAiTts && keys.openai) {
+        const oaiMap = { nu_nam: "nova", nu_bac: "shimmer", nu_trung: "alloy", nam_tram: "onyx", nam_bac: "echo", en_female: "nova" };
+        const resp = await fetch("https://api.openai.com/v1/audio/speech", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${keys.openai}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "tts-1", voice: oaiMap[voiceProfile] || "nova", input: cleanTxt, speed: spd })
+        });
+        if (resp.ok) {
+          const url = URL.createObjectURL(await resp.blob());
+          storeTtsBlobUrl(cacheKey, url);
+          return url;
+        }
+      }
+
+      if (!serverOnline) return null;
+      const resp = await fetch(getTtsEndpoint(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: cleanTxt, voice_profile: voiceProfile, speed: spd })
+      });
+      if (!resp.ok) {
+        let errMsg = "Tạm thời không kết nối được máy chủ giọng đọc AI Tiếng Việt.";
+        try { const j = await resp.json(); if (j && j.error) errMsg = j.error; } catch (e) {}
+        throw new Error(errMsg);
+      }
+      const ct = (resp.headers.get("content-type") || "").toLowerCase();
+      if (!ct.includes("audio")) throw new Error("Dữ liệu trả về không phải định dạng MP3.");
+      const url = URL.createObjectURL(await resp.blob());
+      storeTtsBlobUrl(cacheKey, url);
+      return url;
+    } finally {
+      ttsInflightMap.delete(cacheKey);
+    }
+  })();
+
+  ttsInflightMap.set(cacheKey, job);
+  return job;
+}
+
+function storeTtsBlobUrl(key, url) {
+  ttsBlobUrlCache.set(key, url);
+  if (ttsBlobUrlCache.size > 36) {
+    const oldestKey = ttsBlobUrlCache.keys().next().value;
+    const oldestUrl = ttsBlobUrlCache.get(oldestKey);
+    ttsBlobUrlCache.delete(oldestKey);
+    try { URL.revokeObjectURL(oldestUrl); } catch (e) {}
+  }
+}
+
+function prefetchNextSentences(fromIdx) {
+  if (!shouldUseMp3Backend()) return;
+  for (let offset = 1; offset <= 2; offset++) {
+    const nextItem = flatSentences[fromIdx + offset];
+    if (!nextItem) break;
+    const p = resolveSentenceSpeechPayload(nextItem);
+    if (!p.needsTranslation && p.text) {
+      fetchNeuralTtsUrl(p.text, p.voiceProfile, state.speed).catch(() => {});
+    }
+  }
+}
+
+function stopPlayback(markPaused = false) {
+  speechToken++;
+  isPlaying = false;
+  isPaused = markPaused;
+  const audio = document.getElementById("ttsAudioPlayer");
+  if (audio) {
+    audio.onended = null;
+    audio.onerror = null;
+    try { audio.pause(); } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  updateAudioProgressUI();
+}
+
+function startPlaybackFrom(index) {
+  if (!flatSentences.length) return;
+  const clamped = Math.max(0, Math.min(index, flatSentences.length - 1));
+  stopPlayback(false);
+  isPlaying = true;
+  isPaused = false;
+  state.currentSentenceIndex = clamped;
+  saveState();
+  const tok = ++speechToken;
+  speakSequence(clamped, tok);
+}
+
+async function speakSequence(idx, token) {
+  if (token !== speechToken || !isPlaying) return;
+  if (idx >= flatSentences.length) {
+    const chs = activeBookObj.chapters || [];
+    const ci = chs.findIndex(c => c.id === state.currentChapterId);
+    if (ci >= 0 && ci + 1 < chs.length) {
+      state.currentChapterId = chs[ci + 1].id;
+      state.currentSentenceIndex = 0;
+      renderChapterList(); renderChapterContent(); renderReflectionArea();
+      showToast("Chuyển sang phần tiếp theo...");
+      startPlaybackFrom(0);
+    } else {
+      stopPlayback(false);
+      showToast("✨ Chị Trịnh An đã nghe trọn vẹn cuốn sách này!");
+    }
+    return;
+  }
+
+  state.currentSentenceIndex = idx;
+  updateHighlight(idx, true);
+  updateAudioProgressUI();
+  saveState();
+
+  const item = flatSentences[idx];
+  const payload = resolveSentenceSpeechPayload(item);
+
+  if (payload.needsTranslation) {
+    stopPlayback(false);
+    showToast("📖 Chương này đang là bản gốc Tiếng Anh. Chị bấm '✨ Dịch Truyền Cảm' để nghe bằng Tiếng Việt, hoặc chọn '🇬🇧 Nghe bản gốc Tiếng Anh' ở thanh giọng đọc nhé!");
+    return;
+  }
+
+  // CHẾ ĐỘ 1: Máy tính cục bộ (/api/tts edge-tts Neural) hoặc có OpenAI TTS Key
+  if (shouldUseMp3Backend()) {
+    document.getElementById("audioStatusLabel").textContent = "Đang tạo giọng AI chuẩn...";
+    prefetchNextSentences(idx);
+    try {
+      const mp3Url = await fetchNeuralTtsUrl(payload.text, payload.voiceProfile, state.speed);
+      if (token !== speechToken || !isPlaying || !mp3Url) return;
+      const audio = getAudioPlayerEl();
+      audio.onended = null;
+      audio.onerror = null;
+      audio.src = mp3Url;
+      audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
+      document.getElementById("audioStatusLabel").textContent = "Đang đọc AI truyền cảm...";
+      audio.onended = () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 90); };
+      audio.onerror = () => { if (token === speechToken && isPlaying) { stopPlayback(true); showToast("⚠️ Lỗi phát âm thanh MP3. Chị nhấn ▶ để phát lại nhé!"); } };
+      await audio.play();
+      return;
+    } catch (err) {
+      if (token !== speechToken) return;
+      stopPlayback(true);
+      showToast("⚠️ " + ((err && err.message) || "Không kết nối được giọng AI Tiếng Việt (/api/tts)."));
+      document.getElementById("audioStatusLabel").textContent = "Mất kết nối giọng AI";
+      return;
+    }
+  }
+
+  // CHẾ ĐỘ 2: Online GitHub Pages / Điện thoại 4G-5G (Ép đúng giọng Tiếng Việt vi-VN chuẩn, cấm giọng Anh)
+  document.getElementById("audioStatusLabel").textContent = "Đang đọc Tiếng Việt (Online)...";
+  speakViaStrictMobileVoice(
+    payload.text,
+    payload.voiceProfile,
+    state.speed,
+    getSleepVolumeFactor(),
+    () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 120); },
+    (errMsg) => {
+      if (token !== speechToken) return;
+      stopPlayback(false);
+      showToast("⚠️ " + errMsg);
+      document.getElementById("audioStatusLabel").textContent = "Cần gói giọng Việt / PC AI";
+    }
+  );
+}
+
+async function speakStandaloneText(text) {
+  stopPlayback(false);
+  const clean = (text || "").trim();
+  if (!clean) return;
+  const tok = ++speechToken;
+  const voiceProf = state.voiceStyle === "en_female" ? "nu_nam" : normalizeVoiceStyle(state.voiceStyle);
+  showToast("🔊 Đang phát giọng Tiếng Việt truyền cảm...");
+  if (shouldUseMp3Backend()) {
+    try {
+      const mp3Url = await fetchNeuralTtsUrl(clean, voiceProf, state.speed);
+      if (tok !== speechToken || !mp3Url) return;
+      const audio = getAudioPlayerEl();
+      audio.onended = null; audio.onerror = null; audio.src = mp3Url;
+      audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
+      await audio.play();
+      return;
+    } catch (err) {
+      showToast("⚠️ " + ((err && err.message) || "Không kết nối được giọng AI Tiếng Việt."));
+      return;
+    }
+  }
+  speakViaStrictMobileVoice(clean, voiceProf, state.speed, getSleepVolumeFactor(), null, (m) => showToast("⚠️ " + m));
+}
+
+/* =====================================================================
+   NHẠC NỀN THIỀN ĐỊNH 432HZ / MƯA / PIANO (WEB AUDIO API) & HẸN GIỜ NGỦ
+   ===================================================================== */
+function ensureAudioContext() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    ambientMasterGain = audioCtx.createGain();
+    ambientMasterGain.gain.value = 0.0001;
+    ambientMasterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function stopAmbientNodes() { ambientStopFns.forEach(fn => { try { fn(); } catch (e) {} }); ambientStopFns = []; }
+
+function startAmbientSound(mode) {
+  ensureAudioContext(); stopAmbientNodes();
+  const vol = (Number(state.ambientVolume) / 100) * 0.24;
+  const now = audioCtx.currentTime;
+  ambientMasterGain.gain.cancelScheduledValues(now);
+  ambientMasterGain.gain.setValueAtTime(Math.max(0.0001, ambientMasterGain.gain.value), now);
+  ambientMasterGain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 1.1);
+
+  if (mode === "alpha432") {
+    [216, 432, 440].forEach((f, i) => {
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain(), lp = audioCtx.createBiquadFilter();
+      osc.type = i === 0 ? "sine" : "triangle"; osc.frequency.value = f;
+      lp.type = "lowpass"; lp.frequency.value = 620; g.gain.value = i === 0 ? 0.22 : 0.08;
+      osc.connect(lp); lp.connect(g); g.connect(ambientMasterGain); osc.start();
+      ambientStopFns.push(() => { osc.stop(); osc.disconnect(); });
+    });
+    const pent = [432, 486, 540, 648, 729];
+    const playBell = () => {
+      if (!ambientActive || !audioCtx) return;
+      const t = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = pent[Math.floor(Math.random() * pent.length)];
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.18, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 4.3);
+      osc.connect(g); g.connect(ambientMasterGain); osc.start(t); osc.stop(t + 4.5);
+    };
+    playBell(); const tid = setInterval(playBell, 5200);
+    ambientStopFns.push(() => clearInterval(tid));
+  } else if (mode === "rain") {
+    const bs = audioCtx.sampleRate * 3, buf = audioCtx.createBuffer(1, bs, audioCtx.sampleRate), d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < bs; i++) { const w = Math.random() * 2 - 1; d[i] = (last + 0.03 * w) / 1.03; last = d[i]; d[i] *= 2.8; }
+    const noise = audioCtx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+    const flt = audioCtx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = 540; flt.Q.value = 0.55;
+    const g = audioCtx.createGain(); g.gain.value = 0.65;
+    noise.connect(flt); flt.connect(g); g.connect(ambientMasterGain); noise.start();
+    ambientStopFns.push(() => { noise.stop(); noise.disconnect(); });
+  } else {
+    const chords = [[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+    let step = 0;
+    const playC = () => {
+      if (!ambientActive || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      chords[step++ % chords.length].forEach((n, idx) => {
+        const osc = audioCtx.createOscillator(), lp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        osc.type = "triangle"; osc.frequency.value = n; lp.type = "lowpass"; lp.frequency.value = 780;
+        const on = t + idx * 0.25;
+        g.gain.setValueAtTime(0.0001, on); g.gain.linearRampToValueAtTime(0.14, on + 0.06); g.gain.exponentialRampToValueAtTime(0.0001, on + 3.8);
+        osc.connect(lp); lp.connect(g); g.connect(ambientMasterGain); osc.start(on); osc.stop(on + 4.0);
+      });
+    };
+    playC(); const tid = setInterval(playC, 4200);
+    ambientStopFns.push(() => clearInterval(tid));
+  }
+}
+
+function toggleAmbient(forceState) {
+  ambientActive = typeof forceState === "boolean" ? forceState : !ambientActive;
+  document.getElementById("ambientBox").classList.toggle("on", ambientActive);
+  document.getElementById("ambientBtnLabel").textContent = ambientActive ? "Nhạc Thiền: Bật" : "Nhạc Thiền: Tắt";
+  if (ambientActive) { startAmbientSound(state.ambientMode); showToast("🎵 Đã bật nhạc nền Thiền định."); }
+  else if (audioCtx && ambientMasterGain) {
+    const now = audioCtx.currentTime;
+    ambientMasterGain.gain.cancelScheduledValues(now);
+    ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+    setTimeout(() => { if (!ambientActive) stopAmbientNodes(); }, 450);
+  } else stopAmbientNodes();
+}
+
+function updateAmbientVolumeUI() {
+  if (ambientActive && audioCtx && ambientMasterGain) {
+    const vol = (Number(state.ambientVolume) / 100) * 0.24 * getSleepVolumeFactor();
+    ambientMasterGain.gain.setTargetAtTime(Math.max(0.0001, vol), audioCtx.currentTime, 0.08);
+  }
+}
+
+function getSleepVolumeFactor() {
+  if (!sleepEndTimestamp) return 1.0;
+  const rem = (sleepEndTimestamp - Date.now()) / 1000;
+  if (rem <= 0) return 0.02;
+  if (rem <= 10) return Math.max(0.05, rem / 10);
+  return 1.0;
+}
+
+function startSleepTimerMs(ms) {
+  clearInterval(sleepTickInterval);
+  sleepEndTimestamp = Date.now() + ms;
+  sleepFading = false;
+  document.getElementById("btnOpenSleep").classList.add("active");
+  const tick = () => {
+    const rem = Math.ceil((sleepEndTimestamp - Date.now()) / 1000);
+    if (rem <= 0) {
+      cancelSleepTimer(false); stopPlayback(true); if (ambientActive) toggleAmbient(false); saveState(true);
+      showToast("🌙 Đã tắt ngủ êm ái và lưu đúng vị trí nghe. Chúc chị Trịnh An ngủ ngon!");
+      return;
+    }
+    document.getElementById("sleepBtnLabel").textContent = `${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`;
+    if (rem <= 10) {
+      const f = Math.max(0.04, rem / 10);
+      if (ambientActive && audioCtx && ambientMasterGain) {
+        ambientMasterGain.gain.setTargetAtTime(Math.max(0.0001, (Number(state.ambientVolume)/100)*0.24*f), audioCtx.currentTime, 0.2);
+      }
+      if (activeAudioEl) activeAudioEl.volume = f;
+      if (!sleepFading) { sleepFading = true; document.getElementById("audioStatusLabel").textContent = "Đang nhỏ dần (Fade-out)..."; }
+    }
+  };
+  tick(); sleepTickInterval = setInterval(tick, 1000);
+}
+
+function cancelSleepTimer(notify = true) {
+  clearInterval(sleepTickInterval); sleepEndTimestamp = null; sleepFading = false;
+  document.getElementById("btnOpenSleep").classList.remove("active");
+  document.getElementById("sleepBtnLabel").textContent = "Hẹn giờ ngủ";
+  updateAmbientVolumeUI();
+  if (notify) showToast("Đã hủy hẹn giờ tắt ngủ.");
+}
+
+/* =====================================================================
+   AI ENGINE (DỊCH SONG NGỮ, TÓM TẮT 1P, 3 BÀI HỌC THÂN-TÂM-TRÍ, HỎI SÁCH)
+   ===================================================================== */
+async function callAiModel(sysPrompt, userPrompt) {
+  const keys = getAiKeys();
+  const order = [keys.provider || "gemini", "gemini", "deepseek", "openai"].filter((v, i, a) => a.indexOf(v) === i);
+  for (const prov of order) {
+    if (prov === "gemini" && keys.gemini) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keys.gemini)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ parts: [{ text: userPrompt }] }] })
+      });
+      if (r.ok) { const d = await r.json(); const t = (d.candidates?.[0]?.content?.parts || []).map(x => x.text || "").join("\n").trim(); if (t) return t; }
+    }
+    if (prov === "deepseek" && keys.deepseek) {
+      const r = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${keys.deepseek}` },
+        body: JSON.stringify({ model: "deepseek-chat", messages: [{ role: "system", content: sysPrompt }, { role: "user", content: userPrompt }] })
+      });
+      if (r.ok) { const d = await r.json(); const t = d.choices?.[0]?.message?.content?.trim(); if (t) return t; }
+    }
+    if (prov === "openai" && keys.openai) {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${keys.openai}` },
+        body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "system", content: sysPrompt }, { role: "user", content: userPrompt }] })
+      });
+      if (r.ok) { const d = await r.json(); const t = d.choices?.[0]?.message?.content?.trim(); if (t) return t; }
+    }
+  }
+  return null;
+}
+
+function getChapterPlainText(ch) { return ch.paragraphs.map(p => p.vi || p.orig).join("\n\n"); }
+
+async function handleSummary1Min() {
+  const ch = getCurrentChapter();
+  if (ch.summary) { renderReflectionArea(); speakStandaloneText(ch.summary); return; }
+  showToast("✨ Đang chắt lọc tóm tắt 1 phút...");
+  const txt = getChapterPlainText(ch).slice(0, 6800);
+  const ai = await callAiModel("Bạn là An Nhiên AI (TTA) của chị Trịnh An. Tóm tắt chương sách thành 1 đoạn tiếng Việt truyền cảm khoảng 110 từ (đọc 1 phút).", `${ch.title}\n\n${txt}`);
+  if (ai) ch.summary = ai;
+  else {
+    const ss = splitSentences(txt);
+    ch.summary = `Tinh hoa của "${ch.title}": ${[ss[0], ss[Math.floor(ss.length/2)], ss[ss.length-1]].filter(Boolean).join(" ")}`;
+  }
+  renderReflectionArea(); saveState(); speakStandaloneText(ch.summary);
+}
+
+async function handleDistill3Lessons() {
+  const ch = getCurrentChapter();
+  if (ch.lessons) { renderReflectionArea(); showToast("🪷 Đã hiển thị 3 bài học Thân – Tâm – Trí!"); return; }
+  showToast("🪷 Đang đúc kết 3 bài học Thân – Tâm – Trí...");
+  const txt = getChapterPlainText(ch).slice(0, 6800);
+  const ai = await callAiModel('Bạn là An Nhiên AI (TTA). Trả về đúng JSON thuần {"than":"...","tam":"...","tri":"..."} bằng tiếng Việt ấm áp, sâu lắng từ chương sách.', `${ch.title}\n\n${txt}`);
+  let parsed = null;
+  if (ai) { try { const m = ai.match(/\{[\s\S]*\}/); if (m) parsed = JSON.parse(m[0]); } catch (e) {} }
+  ch.lessons = (parsed && parsed.than && parsed.tam && parsed.tri) ? parsed : {
+    than: `Chậm lại một nhịp trong ngày để chăm sóc sức khỏe và nhịp thở tỉnh thức theo tinh thần "${ch.title}".`,
+    tam: "Giữ lòng bao dung, quan sát cảm xúc nhẹ nhàng để nội tâm luôn bình an và trong trẻo.",
+    tri: "Chắt lọc 1 bài học giá trị nhất từ chương này để thực hành và chia sẻ cùng cộng đồng An Nhiên AI."
+  };
+  renderReflectionArea(); saveState(); showToast("🪷 Đã đúc kết xong 3 bài học Thân – Tâm – Trí!");
+}
+
+async function handleTranslateChapter() {
+  const ch = getCurrentChapter();
+  const needsVi = ch.paragraphs.some(p => p.orig && (!p.vi || !p.vi.trim()));
+  if (!needsVi && ch.paragraphs.every(p => p.vi)) {
+    applyReadMode(state.readMode === "vi" ? "bilingual" : "vi");
+    showToast(state.readMode === "bilingual" ? "🌐 Đã bật chế độ Song ngữ!" : "🇻🇳 Đã chuyển về Tiếng Việt!");
+    return;
+  }
+  const keys = getAiKeys();
+  if (!keys.gemini && !keys.deepseek && !keys.openai) {
+    openModal("modalSettings");
+    showToast("🔑 Chị dán khóa Gemini / DeepSeek / OpenAI vào Cài đặt để AI dịch sách ngoại văn sang tiếng Việt cực truyền cảm nhé!");
+    return;
+  }
+  showToast("✨ An Nhiên AI đang dịch truyền cảm chương sách...");
+  const origList = ch.paragraphs.map((p, i) => `[${i}] ${p.orig || p.vi}`).join("\n\n");
+  const ai = await callAiModel("Bạn là dịch giả An Nhiên AI (TTA). Dịch từng đoạn [0], [1]... sang tiếng Việt truyền cảm, sâu lắng, giữ nguyên nhãn [0], [1]...", origList);
+  if (!ai) { showToast("⚠️ Không kết nối được API dịch."); return; }
+  const re = /\[(\d+)\]\s*([\s\S]*?)(?=\n\[\d+\]|$)/g;
+  let m, cnt = 0;
+  while ((m = re.exec(ai)) !== null) { const i = Number(m[1]); if (ch.paragraphs[i]) { ch.paragraphs[i].vi = m[2].trim(); cnt++; } }
+  if (!cnt) ch.paragraphs[0].vi = ai.trim();
+  applyReadMode("bilingual");
+  saveState();
+  showToast(`✨ Đã dịch truyền cảm xong ${cnt || 1} đoạn!`);
+}
+
+async function handleSendChat(customPrompt) {
+  const inp = document.getElementById("chatInput");
+  const q = (customPrompt || inp.value || "").trim();
+  if (!q) return;
+  if (!customPrompt) inp.value = "";
+  const box = document.getElementById("chatMessages");
+  const uDiv = document.createElement("div"); uDiv.className = "chat-bubble user"; uDiv.textContent = q; box.appendChild(uDiv);
+  const aDiv = document.createElement("div"); aDiv.className = "chat-bubble ai"; aDiv.textContent = "🌿 An Nhiên AI đang chiêm nghiệm..."; box.appendChild(aDiv);
+  box.scrollTop = box.scrollHeight;
+
+  const ch = getCurrentChapter();
+  const ctx = getChapterPlainText(ch).slice(0, 6200);
+  const ai = await callAiModel(`Bạn là Trợ lý Sách Tinh Hoa của chị Trịnh An (An Nhiên AI - TTA, Zalo: 0834133344). Trả lời sâu sắc, ấm áp bám sát cuốn "${activeBookObj.title}" — ${ch.title}.`, `Nội dung:\n${ctx}\n\nCâu hỏi: ${q}`);
+  if (ai) aDiv.innerHTML = escapeHtml(ai).replace(/\n/g, "<br>");
+  else {
+    const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+    let best = ch.paragraphs[0]?.vi || ch.paragraphs[0]?.orig || "", bestSc = -1;
+    ch.paragraphs.forEach(p => {
+      const t = (p.vi || p.orig || "").toLowerCase();
+      let sc = 0; words.forEach(w => { if (t.includes(w)) sc++; });
+      if (sc > bestSc) { bestSc = sc; best = p.vi || p.orig; }
+    });
+    aDiv.innerHTML = escapeHtml(`Từ "${ch.title}", em gửi chị Trịnh An đoạn tinh hoa chạm nhất:\n\n“${best}”\n\n🌿 Chị có thể nhập thêm khóa Gemini API ở nút 🔑 Khóa AI để đối thoại chuyên sâu không giới hạn nhé!`).replace(/\n/g, "<br>");
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+/* =====================================================================
+   TẠO ẢNH QUOTE NGHỆ THUẬT 4:5 (CÓ ẢNH CHÂN DUNG + AN NHIÊN AI + ZALO 0834133344)
+   ===================================================================== */
+function openQuoteStudio(text, source) {
+  document.getElementById("quoteEditorText").value = text || "";
+  document.getElementById("quoteEditorSource").value = source || activeBookObj.title;
+  openModal("modalQuote");
+  drawQuoteCanvas();
+}
+
+function wrapCanvasText(ctx, text, maxW) {
+  const words = text.split(/\s+/), lines = [];
+  let line = "";
+  for (const w of words) {
+    const t = line ? `${line} ${w}` : w;
+    if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+    else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawQuoteCanvas() {
+  const canvas = document.getElementById("quoteCanvas"), ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const quoteText = (document.getElementById("quoteEditorText").value || "Sống an nhiên là biết lắng nghe sự tĩnh lặng bên trong chính mình.").trim();
+  const sourceText = (document.getElementById("quoteEditorSource").value || "Sách Tinh Hoa").trim();
+
+  const pals = {
+    gold: { bg1: "#FFF9EC", bg2: "#F6E2B8", bg3: "#E7C482", text: "#3B2618", accent: "#B87A1E", sub: "#6E5038", frame: "rgba(184,122,30,0.45)" },
+    wood: { bg1: "#4B3022", bg2: "#2E1C13", bg3: "#1E110B", text: "#FDF4E3", accent: "#E9B962", sub: "#D8BEA3", frame: "rgba(233,185,98,0.48)" },
+    lotus: { bg1: "#FFF6F3", bg2: "#FBE3DA", bg3: "#F0C5B7", text: "#3E231D", accent: "#BA5849", sub: "#744A40", frame: "rgba(186,88,73,0.42)" }
+  };
+  const pal = pals[quoteStyle] || pals.gold;
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, pal.bg1); grad.addColorStop(0.55, pal.bg2); grad.addColorStop(1, pal.bg3);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.42, 540);
+  glow.addColorStop(0, quoteStyle === "wood" ? "rgba(233,185,98,0.16)" : "rgba(255,255,255,0.65)");
+  glow.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = pal.frame; ctx.lineWidth = 4; ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.lineWidth = 1.5; ctx.strokeRect(66, 66, W - 132, H - 132);
+
+  ctx.strokeStyle = pal.accent; ctx.lineWidth = 3.5;
+  [[66,66,1,1],[W-66,66,-1,1],[66,H-66,1,-1],[W-66,H-66,-1,-1]].forEach(([x,y,dx,dy]) => {
+    ctx.beginPath(); ctx.moveTo(x, y + dy * 42); ctx.lineTo(x, y); ctx.lineTo(x + dx * 42, y); ctx.stroke();
+  });
+
+  ctx.fillStyle = pal.accent; ctx.font = "600 29px 'Be Vietnam Pro', sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("✦  CHIÊM NGHIỆM TINH HOA  ✦", W / 2, 158);
+
+  ctx.globalAlpha = 0.3; ctx.font = "italic 700 175px 'Playfair Display', Georgia, serif";
+  ctx.fillText("“", W / 2, 326); ctx.globalAlpha = 1;
+
+  let fs = quoteText.length > 220 ? 37 : quoteText.length > 140 ? 43 : 50;
+  ctx.font = `italic 600 ${fs}px 'Lora', 'Playfair Display', Georgia, serif`;
+  let lines = wrapCanvasText(ctx, quoteText, W - 210);
+  while (lines.length > 10 && fs > 29) {
+    fs -= 3; ctx.font = `italic 600 ${fs}px 'Lora', 'Playfair Display', Georgia, serif`;
+    lines = wrapCanvasText(ctx, quoteText, W - 210);
+  }
+  const lh = fs * 1.54, totalH = lines.length * lh;
+  const startY = Math.max(350, (H - 270 - totalH) / 2 + 110);
+  ctx.fillStyle = pal.text; ctx.textAlign = "center";
+  lines.forEach((ln, i) => ctx.fillText(ln, W / 2, startY + i * lh));
+
+  const afterY = Math.min(H - 320, startY + lines.length * lh + 32);
+  ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 90, afterY); ctx.lineTo(W / 2 + 90, afterY); ctx.stroke();
+
+  ctx.fillStyle = pal.sub; ctx.font = "500 27px 'Be Vietnam Pro', sans-serif";
+  wrapCanvasText(ctx, `— ${sourceText} —`, W - 220).slice(0, 2).forEach((sl, i) => ctx.fillText(sl, W / 2, afterY + 50 + i * 36));
+
+  // Chân dung tròn Trịnh An + Chữ ký An Nhiên AI (TTA) + Zalo 0834133344
+  const footY = H - 154;
+  if (quoteAvatarImage.complete && quoteAvatarImage.naturalWidth > 0) {
+    ctx.save(); ctx.beginPath(); ctx.arc(W / 2 - 235, footY, 48, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    ctx.drawImage(quoteAvatarImage, W / 2 - 283, footY - 48, 96, 96); ctx.restore();
+    ctx.strokeStyle = pal.accent; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(W / 2 - 235, footY, 50, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.textAlign = "left";
+  ctx.fillStyle = pal.accent; ctx.font = "700 35px 'Playfair Display', Georgia, serif";
+  ctx.fillText("An Nhiên AI (TTA) — Trịnh An", W / 2 - 164, footY - 8);
+  ctx.fillStyle = pal.sub; ctx.font = "600 26px 'Be Vietnam Pro', sans-serif";
+  ctx.fillText("💬 Zalo kết nối: 0834133344", W / 2 - 164, footY + 32);
+}
+
+/* =====================================================================
+   NẠP FILE CÁ NHÂN, XUẤT WORD, QR ANDROID & ĐÓNG GÓI TẶNG BẠN BÈ
+   ===================================================================== */
+async function handleFileUpload(file) {
+  if (!file) return;
+  showToast(`📖 Đang xử lý "${file.name}"...`);
+  if (serverOnline) {
+    try {
+      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
+      const resp = await fetch(`${serverBaseUrl}/api/parse`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, content_b64: b64, segment_minutes: 7, skip_front_matter: true, gemini_api_key: getAiKeys().gemini || "" })
+      });
+      const d = await resp.json();
+      if (!d.ok) { showToast("⚠️ " + d.error); return; }
+      addUserBook(d.book); return;
+    } catch (e) {}
+  }
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (ext === "txt" || ext === "md") {
+    const txt = await file.text();
+    const book = makeSimpleClientBook(file.name.replace(/\.[^.]+$/, ""), txt);
+    addUserBook(book);
+  } else {
+    showToast("💡 Mở ứng dụng bằng nút 'MO_APP_SACH_TRINH_AN.bat' để đọc PDF/Word/PPTX/EPUB/OCR nhé!");
+  }
+}
+
+function makeSimpleClientBook(title, text) {
+  const paras = text.split(/\n\s*\n/).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+  return {
+    id: "u_" + Date.now(), title: title || "Bài Đọc Của Trịnh An", author: "Nhập bởi Trịnh An",
+    shelf: "sample", sourceType: "local", hasText: true, isForeign: false, chapterCount: 1, estTotalMin: Math.max(1, Math.round(text.split(/\s+/).length / 155)),
+    chapters: [{ id: "ch_1", title, durationMin: Math.max(1, Math.round(text.split(/\s+/).length / 155)), paragraphs: paras.map(p => ({ orig: "", vi: p })), summary: "", lessons: null }]
+  };
+}
+
+function addUserBook(book) {
+  book.shelf = "sample";
+  loadedBooksCache[book.id] = book;
+  state.userBooks = [book, ...(state.userBooks || []).filter(b => b.id !== book.id)];
+  state.activeShelf = "sample";
+  updateShelfCounts();
+  selectBookById(book.id, true);
+  showToast(`✨ Đã nạp "${book.title}" lên kệ!`);
+}
+
+function exportQuotesTxt() {
+  if (!state.quotes.length) { showToast("Sổ Tay Tâm Đắc đang trống!"); return; }
+  const lines = ["SỔ TAY TÂM ĐẮC — AN NHIÊN AI (TTA)", "Chủ nhân: Trịnh An  •  Zalo: 0834133344", "========================================\n"];
+  state.quotes.forEach((q, i) => { lines.push(`${i+1}. “${q.text}”\n   Nguồn: ${q.bookTitle} (${q.savedAt||""})\n`); });
+  downloadBlob(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" }), "So_Tay_Tam_Dac_Trinh_An.txt");
+  showToast("📄 Đã tải Sổ Tay Tâm Đắc (.txt)!");
+}
+
+async function exportQuotesDocx() {
+  if (!state.quotes.length) { showToast("Sổ Tay Tâm Đắc đang trống!"); return; }
+  if (serverOnline) {
+    try {
+      const r = await fetch(`${serverBaseUrl}/api/export-quotes-docx`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quotes: state.quotes })
+      });
+      if (r.ok) { downloadBlob(await r.blob(), "So_Tay_Tam_Dac_Trinh_An.docx"); showToast("📘 Đã xuất file Word (.docx)!"); return; }
+    } catch (e) {}
+  }
+  const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:'Times New Roman',serif;font-size:13pt;line-height:1.6;}h1{text-align:center;color:#8B4513;}</style></head><body><h1>SỔ TAY TÂM ĐẮC — AN NHIÊN AI (TTA)</h1><p style="text-align:center;"><em>Trịnh An • Zalo: 0834133344</em></p>${state.quotes.map((q,i)=>`<p><strong>${i+1}. “${escapeHtml(q.text)}”</strong><br><em>Nguồn: ${escapeHtml(q.bookTitle)}</em></p>`).join("")}</body></html>`;
+  downloadBlob(new Blob(["\uFEFF" + htmlDoc], { type: "application/msword;charset=utf-8" }), "So_Tay_Tam_Dac_Trinh_An.docx");
+  showToast("📘 Đã xuất Sổ Tay Tâm Đắc (.docx)!");
+}
+
+async function openQrModal() {
+  openModal("modalQR");
+  const img = document.getElementById("qrImgServer");
+  const canvas = document.getElementById("qrCanvasFallback");
+  const urlEl = document.getElementById("qrUrlText");
+  const hint = document.getElementById("qrServerHint");
+
+  // Mặc định hiển thị Mã QR trỏ thẳng tới trang Web Online 24/7 trên GitHub Pages (mở mọi lúc mọi nơi bằng 4G/5G!)
+  img.src = GITHUB_PAGES_QR_DATA_URI;
+  img.style.display = "block";
+  canvas.style.display = "none";
+  urlEl.textContent = GITHUB_PAGES_URL;
+
+  if (serverOnline) {
+    try {
+      const r = await fetch(`${serverBaseUrl}/api/info`);
+      if (r.ok) {
+        const info = await r.json();
+        hint.innerHTML = `✅ <strong>Link Online 24/7 (4G/5G):</strong> Hoạt động kể cả khi tắt máy tính!<br>📶 <em>Tùy chọn Wi-Fi nội bộ (dùng giọng Neural PC):</em> <code>${info.mobileUrl}</code>`;
+        return;
+      }
+    } catch (e) {}
+  }
+  hint.innerHTML = `✅ <strong>Trạng thái Online 24/7:</strong> Quét mã trên bằng điện thoại Android/iPhone bất kỳ lúc nào (4G/5G/Wi-Fi) để đọc &amp; nghe trọn bộ 376 cuốn sách Tinh Hoa!`;
+}
+
+function exportGiftHtml() {
+  const giftPayload = {
+    giftBook: activeBookObj,
+    theme: state.theme, readMode: state.readMode, fontSize: state.fontSize,
+    quotes: state.quotes.slice(0, 20)
+  };
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const inject = `<script>window.__GIFT_DATA__ = ${JSON.stringify(giftPayload).replace(/<\//g, "<\\/")};<\/script>`;
+  const finalHtml = docHtml.replace("</head>", `${inject}\n</head>`);
+  const safe = activeBookObj.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 34);
+  downloadBlob(new Blob([finalHtml], { type: "text/html;charset=utf-8" }), `Qua_Tang_Trinh_An_AnNhienAI_${safe}.html`);
+  showToast("🎁 Đã đóng gói bản Quà Tặng kèm ảnh chân dung & Zalo 0834133344 (đã ẩn khóa AI riêng)!");
+}
+
+/* =====================================================================
+   TIỆN ÍCH & GẮN SỰ KIỆN
+   ===================================================================== */
+function downloadBlob(blob, fn) { const a = document.createElement("a"); const u = URL.createObjectURL(blob); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 400); }
+function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function switchStudioTab(t) { document.querySelectorAll(".studio-tab").forEach(x => x.classList.toggle("active", x.dataset.tab === t)); document.querySelectorAll(".studio-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${t}`)); }
+function applyTheme(t) { state.theme = t; document.documentElement.setAttribute("data-theme", t); document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("active", b.dataset.themeSet === t)); saveState(); }
+function applyFontSize(sz) { state.fontSize = Number(sz) || 19; document.documentElement.style.setProperty("--reading-font-size", `${state.fontSize}px`); document.querySelectorAll("[data-font]").forEach(b => b.classList.toggle("active", Number(b.dataset.font) === state.fontSize)); document.getElementById("btnMobileFontCycle").textContent = state.fontSize <= 17 ? "A" : state.fontSize <= 19 ? "A+" : "A++"; saveState(); }
+function applyReadMode(m) { state.readMode = m; document.getElementById("modeViBtn").classList.toggle("active", m === "vi"); document.getElementById("modeBiBtn").classList.toggle("active", m === "bilingual"); renderChapterContent(); saveState(); }
+function openMobileDrawer() { document.getElementById("sidebarLeft").classList.add("drawer-open"); document.getElementById("drawerScrim").classList.add("open"); document.getElementById("btnCloseDrawer").style.display = "inline-flex"; }
+function closeMobileDrawer() { document.getElementById("sidebarLeft").classList.remove("drawer-open"); document.getElementById("drawerScrim").classList.remove("open"); document.getElementById("btnCloseDrawer").style.display = "none"; }
+
+function bindEvents() {
+  document.querySelectorAll("[data-theme-set]").forEach(b => b.onclick = () => applyTheme(b.dataset.themeSet));
+  document.querySelectorAll("[data-font]").forEach(b => b.onclick = () => applyFontSize(b.dataset.font));
+  document.getElementById("btnMobileFontCycle").onclick = () => applyFontSize(state.fontSize <= 17 ? 19 : state.fontSize <= 19 ? 22 : 17);
+  document.querySelectorAll("[data-read-mode]").forEach(b => b.onclick = () => applyReadMode(b.dataset.readMode));
+
+  document.getElementById("btnOpenDrawer").onclick = openMobileDrawer;
+  document.getElementById("btnCloseDrawer").onclick = closeMobileDrawer;
+  document.getElementById("drawerScrim").onclick = closeMobileDrawer;
+
+  document.querySelectorAll(".shelf-tab").forEach(btn => {
+    btn.onclick = () => { state.activeShelf = btn.dataset.shelf; shelfDisplayLimit = 45; renderBookShelf(); saveState(); };
+  });
+  document.getElementById("bookSearchInput").oninput = () => { shelfDisplayLimit = 45; renderBookShelf(); };
+  document.getElementById("btnShowMoreBooks").onclick = () => { shelfDisplayLimit += 60; renderBookShelf(); };
+
+  const dz = document.getElementById("dropzone"), fi = document.getElementById("fileInput");
+  dz.onclick = () => fi.click();
+  fi.onchange = e => { if (e.target.files[0]) handleFileUpload(e.target.files[0]); fi.value = ""; };
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add("dragover"); };
+  dz.ondragleave = () => dz.classList.remove("dragover");
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]); };
+
+  document.getElementById("btnPasteTextModal").onclick = () => openModal("modalPasteText");
+  document.getElementById("btnConfirmPaste").onclick = () => {
+    const t = document.getElementById("pasteTitleInput").value.trim() || "Bài Đọc Của Trịnh An";
+    const c = document.getElementById("pasteContentInput").value.trim();
+    if (!c) { showToast("Chị dán nội dung trước nhé!"); return; }
+    addUserBook(makeSimpleClientBook(t, c));
+    document.getElementById("pasteTitleInput").value = ""; document.getElementById("pasteContentInput").value = "";
+    closeModal("modalPasteText");
+  };
+
+  document.getElementById("btnPrevChapter").onclick = () => {
+    const chs = activeBookObj.chapters || [], i = chs.findIndex(c => c.id === state.currentChapterId);
+    if (i > 0) { stopPlayback(false); state.currentChapterId = chs[i-1].id; state.currentSentenceIndex = 0; renderChapterList(); renderChapterContent(); renderReflectionArea(); saveState(); window.scrollTo({top:0,behavior:"smooth"}); }
+  };
+  document.getElementById("btnNextChapter").onclick = () => {
+    const chs = activeBookObj.chapters || [], i = chs.findIndex(c => c.id === state.currentChapterId);
+    if (i + 1 < chs.length) { stopPlayback(false); state.currentChapterId = chs[i+1].id; state.currentSentenceIndex = 0; renderChapterList(); renderChapterContent(); renderReflectionArea(); saveState(); window.scrollTo({top:0,behavior:"smooth"}); }
+  };
+
+  const togglePlay = () => { if (isPlaying) stopPlayback(true); else startPlaybackFrom(state.currentSentenceIndex || 0); };
+  document.getElementById("btnPlayPause").onclick = togglePlay;
+  document.getElementById("btnHeroListen").onclick = togglePlay;
+  document.getElementById("btnBack15").onclick = () => { const t = Math.max(0, (state.currentSentenceIndex||0)-2); state.currentSentenceIndex = t; if (isPlaying) startPlaybackFrom(t); else { updateHighlight(t,true); updateAudioProgressUI(); } };
+  document.getElementById("btnFwd15").onclick = () => { const t = Math.min(flatSentences.length-1, (state.currentSentenceIndex||0)+2); state.currentSentenceIndex = t; if (isPlaying) startPlaybackFrom(t); else { updateHighlight(t,true); updateAudioProgressUI(); } };
+  document.getElementById("audioProgress").oninput = e => { state.currentSentenceIndex = Number(e.target.value); updateHighlight(state.currentSentenceIndex, true); updateAudioProgressUI(); };
+  document.getElementById("audioProgress").onchange = e => { if (isPlaying) startPlaybackFrom(Number(e.target.value)); };
+
+  state.voiceStyle = normalizeVoiceStyle(state.voiceStyle);
+  document.getElementById("voiceStyleSelect").value = state.voiceStyle;
+  document.getElementById("voiceStyleSelect").onchange = e => { state.voiceStyle = normalizeVoiceStyle(e.target.value); saveState(); if (isPlaying) startPlaybackFrom(state.currentSentenceIndex); };
+  document.getElementById("speedSelect").value = String(Number(state.speed) || 1);
+  document.getElementById("speedSelect").onchange = e => { state.speed = Number(e.target.value); saveState(); if (isPlaying) startPlaybackFrom(state.currentSentenceIndex); };
+
+  document.getElementById("ambientModeSelect").value = state.ambientMode;
+  document.getElementById("ambientVolume").value = String(state.ambientVolume);
+  document.getElementById("btnToggleAmbient").onclick = () => toggleAmbient();
+  document.getElementById("ambientModeSelect").onchange = e => { state.ambientMode = e.target.value; saveState(); if (ambientActive) startAmbientSound(state.ambientMode); };
+  document.getElementById("ambientVolume").oninput = e => { state.ambientVolume = Number(e.target.value); updateAmbientVolumeUI(); saveState(); };
+
+  document.getElementById("btnOpenSleep").onclick = () => openModal("modalSleep");
+  document.querySelectorAll("[data-sleep-min]").forEach(b => b.onclick = () => { startSleepTimerMs(Number(b.dataset.sleepMin)*60000); closeModal("modalSleep"); showToast(`🌙 Đã hẹn tắt ngủ sau ${b.dataset.sleepMin} phút.`); });
+  document.getElementById("btnSetSleepClock").onclick = () => {
+    const val = document.getElementById("sleepClockInput").value; if (!val) return;
+    const [hh, mm] = val.split(":").map(Number), now = new Date(), tgt = new Date(now);
+    tgt.setHours(hh, mm, 0, 0); if (tgt <= now) tgt.setDate(tgt.getDate() + 1);
+    startSleepTimerMs(tgt.getTime() - now.getTime()); closeModal("modalSleep"); showToast(`🌙 Đã hẹn tắt ngủ lúc ${val}!`);
+  };
+  document.getElementById("btnCancelSleep").onclick = () => { cancelSleepTimer(true); closeModal("modalSleep"); };
+
+  document.querySelectorAll(".studio-tab").forEach(b => b.onclick = () => switchStudioTab(b.dataset.tab));
+  document.getElementById("btnSummary1Min").onclick = handleSummary1Min;
+  document.getElementById("btnDistill3Lessons").onclick = handleDistill3Lessons;
+  document.getElementById("btnTranslateChapter").onclick = handleTranslateChapter;
+  document.getElementById("btnSendChat").onclick = () => handleSendChat();
+  document.getElementById("chatInput").onkeydown = e => { if (e.key === "Enter") handleSendChat(); };
+  document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => handleSendChat(b.dataset.ask));
+
+  const quickSave = () => {
+    const sel = (window.getSelection ? window.getSelection().toString() : "").trim();
+    if (sel.length >= 10) addQuote(sel);
+    else if (flatSentences[state.currentSentenceIndex]) addQuote(flatSentences[state.currentSentenceIndex].text);
+  };
+  document.getElementById("btnQuickSaveQuote").onclick = quickSave;
+  document.getElementById("btnMobileSaveQuote").onclick = quickSave;
+  document.getElementById("btnExportQuotesTxt").onclick = exportQuotesTxt;
+  document.getElementById("btnExportQuotesDocx").onclick = exportQuotesDocx;
+
+  document.getElementById("quoteEditorText").oninput = drawQuoteCanvas;
+  document.getElementById("quoteEditorSource").oninput = drawQuoteCanvas;
+  document.querySelectorAll("[data-qstyle]").forEach(b => b.onclick = () => { quoteStyle = b.dataset.qstyle; document.querySelectorAll("[data-qstyle]").forEach(x => x.classList.toggle("active", x === b)); drawQuoteCanvas(); });
+  document.getElementById("btnDownloadQuotePng").onclick = () => {
+    drawQuoteCanvas();
+    document.getElementById("quoteCanvas").toBlob(blob => { if (blob) { downloadBlob(blob, `Quote_An_Nhien_AI_Trinh_An_${Date.now()}.png`); showToast("🎨 Đã tải ảnh Quote 4:5 (có ảnh Trịnh An & Zalo 0834133344)!"); } }, "image/png");
+  };
+
+  document.getElementById("btnOpenQR").onclick = openQrModal;
+  document.getElementById("btnCopyQrUrl").onclick = () => { const u = document.getElementById("qrUrlText").textContent; if (navigator.clipboard) navigator.clipboard.writeText(u); showToast("📋 Đã sao chép đường dẫn!"); };
+
+  document.getElementById("btnOpenSettings").onclick = () => {
+    const k = getAiKeys();
+    document.getElementById("aiProviderSelect").value = k.provider || "gemini";
+    document.getElementById("keyGemini").value = k.gemini || "";
+    document.getElementById("keyDeepSeek").value = k.deepseek || "";
+    document.getElementById("keyOpenAI").value = k.openai || "";
+    document.getElementById("chkUseOpenAiTts").checked = Boolean(k.useOpenAiTts);
+    openModal("modalSettings");
+  };
+  document.getElementById("btnSaveSettings").onclick = () => {
+    localStorage.setItem(API_KEYS_STORAGE, JSON.stringify({
+      provider: document.getElementById("aiProviderSelect").value,
+      gemini: document.getElementById("keyGemini").value.trim(),
+      deepseek: document.getElementById("keyDeepSeek").value.trim(),
+      openai: document.getElementById("keyOpenAI").value.trim(),
+      useOpenAiTts: document.getElementById("chkUseOpenAiTts").checked
+    }));
+    closeModal("modalSettings"); showToast("🔑 Đã lưu an toàn Khóa AI Dự phòng!");
+  };
+
+  document.getElementById("btnGiftExport").onclick = exportGiftHtml;
+  document.querySelectorAll("[data-close-modal]").forEach(b => b.onclick = () => closeModal(b.dataset.closeModal));
+  document.querySelectorAll(".modal-backdrop").forEach(bg => bg.onclick = e => { if (e.target === bg) bg.classList.remove("open"); });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  // Nhúng ảnh chân dung Base64 vào toàn bộ vị trí thương hiệu & Favicon
+  document.getElementById("brandAvatarImg").src = TRINH_AN_AVATAR;
+  document.getElementById("ownerCardAvatar").src = TRINH_AN_AVATAR;
+  document.getElementById("footerAvatarImg").src = TRINH_AN_AVATAR;
+  const fav = document.getElementById("faviconLink");
+  if (fav) fav.href = TRINH_AN_AVATAR;
+
+  applyTheme(state.theme || "warm");
+  applyFontSize(state.fontSize || 19);
+  document.getElementById("modeViBtn").classList.toggle("active", state.readMode === "vi");
+  document.getElementById("modeBiBtn").classList.toggle("active", state.readMode === "bilingual");
+
+  bindEvents();
+  renderQuotes();
+  initCatalogAndServer();
+});
+</script>
+</body>
+</html>
