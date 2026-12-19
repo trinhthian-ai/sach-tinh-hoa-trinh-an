@@ -270,14 +270,34 @@ a { text-decoration: none; color: inherit; }
   background: var(--bg-accent-soft); border-color: var(--accent-gold);
   box-shadow: 0 5px 14px -5px rgba(201, 138, 40, 0.28);
 }
-.item-title { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); line-height: 1.32; }
-.item-meta { font-size: 0.7rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.item-title { font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.48; letter-spacing: 0.005em; }
+.item-meta { font-size: 0.73rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
 
 .dropzone {
-  border: 1.6px dashed var(--border-strong); border-radius: 14px;
-  padding: 10px; text-align: center; background: var(--bg-surface-soft); cursor: pointer;
+  border: 1.8px dashed var(--border-strong); border-radius: 14px;
+  padding: 12px 10px; text-align: center; background: var(--bg-surface-soft); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
 }
-.dropzone:hover, .dropzone.dragover { border-color: var(--accent-gold); background: var(--bg-accent-soft); }
+.dropzone:hover, .dropzone.dragover { border-color: #EC4899; background: linear-gradient(135deg, #FEF3C7 0%, #FCE7F3 100%); transform: scale(1.01); }
+.dropzone-status { margin-top: 6px; font-size: 0.74rem; font-weight: 700; color: #047857; min-height: 0; }
+.topic-chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.topic-chip {
+  padding: 5px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+  border: 1px solid var(--border-soft); background: var(--bg-surface-soft); color: var(--text-secondary);
+}
+.topic-chip:hover { border-color: #EC4899; color: #BE185D; }
+.topic-chip.active { background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%); color: #FFF; border-color: transparent; box-shadow: 0 4px 12px -3px rgba(124,58,237,0.45); }
+.pdf-viewer-wrap {
+  margin-top: 10px; border-radius: 16px; overflow: hidden;
+  border: 2px solid var(--border-strong); background: #FFFFFF;
+  box-shadow: 0 10px 26px -12px rgba(42, 26, 18, 0.2);
+}
+.pdf-viewer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 13px; background: linear-gradient(135deg, #FEF3C7 0%, #FCE7F3 100%);
+  font-size: 0.8rem; font-weight: 700; color: #7C2D12;
+}
+.pdf-viewer-frame { width: 100%; height: 72vh; min-height: 520px; border: none; display: block; background: #F8FAFC; }
 
 /* CENTER READING STAGE */
 .reading-stage { padding: 22px 26px 28px; min-height: 70vh; }
@@ -288,8 +308,8 @@ a { text-decoration: none; color: inherit; }
   padding: 16px 18px; margin-bottom: 16px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
 }
-.reading-book-kicker { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-rose); margin-bottom: 3px; }
-.reading-chapter-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.48rem; font-weight: 700; line-height: 1.3; }
+.reading-book-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-rose); margin-bottom: 4px; }
+.reading-chapter-title { font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; font-size: 1.42rem; font-weight: 800; line-height: 1.38; letter-spacing: -0.01em; }
 .reading-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 7px; font-size: 0.77rem; color: var(--text-secondary); }
 
 .reading-toolbar {
@@ -702,6 +722,9 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
   </div>
 
   <div class="top-actions">
+    <button class="pill-btn" id="btnTopSearchBooks" title="Tìm nhanh sách theo tên, tác giả hoặc sở thích" style="background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%);color:#FFF;border-color:transparent;box-shadow:0 5px 14px -3px rgba(124,58,237,0.45);">
+      🔍 <span>Tìm Sách</span>
+    </button>
     <a class="pill-btn zalo" href="https://zalo.me/0834133344" target="_blank" rel="noopener noreferrer" title="Nhắn tin Zalo trực tiếp với Trịnh An — 0834133344">
       💬 <span>Zalo: 0834133344</span>
     </a>
@@ -754,7 +777,7 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
       <div class="shelf-tabs" id="shelfTabs">
         <button class="shelf-tab active" data-shelf="vi">🇻🇳 Việt (<span id="cntVi">0</span>)</button>
         <button class="shelf-tab" data-shelf="en">🌐 Song ngữ (<span id="cntEn">0</span>)</button>
-        <button class="shelf-tab" data-shelf="sample">✦ Mẫu (<span id="cntSample">1</span>)</button>
+        <button class="shelf-tab" data-shelf="sample">✦ Của Tôi (<span id="cntSample">1</span>)</button>
       </div>
 
       <input type="search" class="input-warm" id="bookSearchInput" placeholder="🔍 Tìm nhanh tên sách hoặc tác giả..." style="margin-bottom:8px;">
@@ -781,8 +804,9 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
         <button class="chip-btn" id="btnPasteTextModal" style="padding:2px 7px;font-size:0.7rem;">+ Dán chữ</button>
       </div>
       <div class="dropzone" id="dropzone">
-        <div style="font-size:0.8rem;font-weight:700;">📖 Kéo thả hoặc chọn tệp sách</div>
-        <div style="font-size:0.7rem;color:var(--text-muted);">.PDF, .DOCX, .PPTX, .EPUB, .TXT &amp; Ảnh OCR</div>
+        <div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">📖 Kéo thả hoặc bấm chọn tệp sách</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Hỗ trợ .PDF (kể cả PDF bản quét), .DOCX, .PPTX, .EPUB, .TXT</div>
+        <div class="dropzone-status" id="dropzoneStatus"></div>
         <input type="file" id="fileInput" accept=".txt,.md,.docx,.pptx,.pdf,.epub,.jpg,.jpeg,.png,.webp" hidden>
       </div>
     </div>
@@ -796,11 +820,16 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
       <button class="close-x" id="btnCloseZaloTip" style="width:28px;height:28px;flex-shrink:0;" aria-label="Ẩn">✕</button>
     </div>
 
-    <!-- THANH CHỌN DANH MỤC SÁCH & CHUYỂN CHƯƠNG NHANH (LUÔN HIỆN NGAY ĐẦU TRANG TRÊN CẢ ĐIỆN THOẠI & PC) -->
+    <!-- THANH CHỌN DANH MỤC SÁCH, TÌM SÁCH THEO SỞ THÍCH & CHUYỂN CHƯƠNG NHANH -->
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#FEF9C3 0%,#FCE7F3 52%,#E0F2FE 100%);border:1px solid rgba(236,72,153,0.22);">
-      <button class="pill-btn" id="btnOpenCatalog" style="background:linear-gradient(135deg,#F97316 0%,#EC4899 100%);color:#FFF;border-color:transparent;box-shadow:0 5px 14px -3px rgba(236,72,153,0.42);">
-        📚 <span>Danh Mục Sách (<span id="catalogBtnCount">376</span>)</span>
-      </button>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <button class="pill-btn" id="btnOpenCatalog" style="background:linear-gradient(135deg,#F97316 0%,#EC4899 100%);color:#FFF;border-color:transparent;box-shadow:0 5px 14px -3px rgba(236,72,153,0.42);">
+          📚 <span>Danh Mục Sách (<span id="catalogBtnCount">376</span>)</span>
+        </button>
+        <button class="pill-btn" id="btnOpenSearchFocus" style="background:linear-gradient(135deg,#7C3AED 0%,#0EA5E9 100%);color:#FFF;border-color:transparent;box-shadow:0 5px 14px -3px rgba(124,58,237,0.38);">
+          🔍 <span>Tìm Sách Theo Sở Thích</span>
+        </button>
+      </div>
       <div style="display:flex;align-items:center;gap:6px;flex:1;justify-content:flex-end;flex-wrap:wrap;min-width:220px;">
         <button class="chip-btn" id="btnTopPrevChapter" title="Chuyển về chương trước">⏮ Trước</button>
         <select class="dock-select" id="chapterQuickSelect" title="Chọn nhanh chương / phần đọc" style="max-width:240px;flex:1;min-width:130px;"></select>
@@ -1233,18 +1262,35 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
      MODAL 7: DANH MỤC SÁCH TINH HOA ĐỂ NGƯỜI ĐỌC BẤM CHỌN (PC & DI ĐỘNG)
      =================================================================== -->
 <div class="modal-backdrop" id="modalCatalog">
-  <div class="modal-box" style="width:min(780px, 100%);">
+  <div class="modal-box" style="width:min(820px, 100%);">
     <div class="modal-head">
-      <div class="modal-title">📚 Danh Mục Sách Tinh Hoa — Trịnh An (<span id="catalogModalTotal">376</span> cuốn)</div>
+      <div class="modal-title">🔍 Tìm Sách Theo Sở Thích &amp; Danh Mục (<span id="catalogModalTotal">376</span> cuốn)</div>
       <button class="close-x" data-close-modal="modalCatalog">✕</button>
     </div>
-    <div class="shelf-tabs" id="catalogShelfTabs" style="margin-bottom:10px;">
-      <button class="shelf-tab active" data-catshelf="vi">🇻🇳 Tiếng Việt (<span id="catCntVi">0</span>)</button>
-      <button class="shelf-tab" data-catshelf="en">🌐 Song ngữ EN (<span id="catCntEn">0</span>)</button>
-      <button class="shelf-tab" data-catshelf="sample">✦ Sách Mẫu (<span id="catCntSample">1</span>)</button>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input type="search" class="input-warm" id="catalogSearchInput" placeholder="🔍 Gõ tên sách, tác giả hoặc sở thích (VD: thiền, hạnh phúc, giàu có, lãnh đạo, nuôi dạy con)..." style="font-size:0.9rem;padding:10px 14px;border-width:1.6px;">
+      <button class="chip-btn" id="btnClearCatalogSearch" style="flex-shrink:0;">✕ Xóa</button>
     </div>
-    <input type="search" class="input-warm" id="catalogSearchInput" placeholder="🔍 Gõ tên sách hoặc tác giả muốn đọc / nghe (VD: Đắc Nhân Tâm, Brian Tracy, Thiền)..." style="margin-bottom:10px;">
-    <div id="catalogGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:58vh;overflow-y:auto;padding-right:3px;"></div>
+    <div class="topic-chips-row" id="catalogTopicChips">
+      <button class="topic-chip active" data-topic="all">✨ Tất cả</button>
+      <button class="topic-chip" data-topic="thien">🌿 Thiền &amp; An Nhiên</button>
+      <button class="topic-chip" data-topic="tamly">💗 Tâm Lý &amp; Hạnh Phúc</button>
+      <button class="topic-chip" data-topic="kinhdoanh">💰 Kinh Doanh &amp; Giàu Có</button>
+      <button class="topic-chip" data-topic="lanhdao">👑 Lãnh Đạo &amp; Thành Công</button>
+      <button class="topic-chip" data-topic="tuduy">🧠 Tư Duy &amp; Thói Quen</button>
+      <button class="topic-chip" data-topic="suckhoe">💪 Sức Khỏe</button>
+      <button class="topic-chip" data-topic="giaotiep">🗣️ Giao Tiếp</button>
+      <button class="topic-chip" data-topic="giadinh">👶 Gia Đình &amp; Con Cái</button>
+      <button class="topic-chip" data-topic="cuatoi">📥 Sách Của Tôi</button>
+    </div>
+    <div class="shelf-tabs" id="catalogShelfTabs" style="margin-bottom:8px;">
+      <button class="shelf-tab active" data-catshelf="all">📚 Tất cả (<span id="catCntAll">376</span>)</button>
+      <button class="shelf-tab" data-catshelf="vi">🇻🇳 Tiếng Việt (<span id="catCntVi">0</span>)</button>
+      <button class="shelf-tab" data-catshelf="en">🌐 Song ngữ EN (<span id="catCntEn">0</span>)</button>
+      <button class="shelf-tab" data-catshelf="sample">✦ Của Tôi (<span id="catCntSample">1</span>)</button>
+    </div>
+    <div id="catalogResultCount" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;"></div>
+    <div id="catalogGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px;max-height:52vh;overflow-y:auto;padding-right:3px;"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap;">
       <button class="chip-btn" id="btnCatalogMore" style="display:none;">Xem thêm sách...</button>
       <button class="pill-btn" data-close-modal="modalCatalog" style="margin-left:auto;">Đóng</button>
@@ -1426,9 +1472,29 @@ let syncTimer = null;
 function saveState(syncToServer = true) {
   try {
     const lite = Object.assign({}, state);
-    // Tránh đầy localStorage nếu userBooks quá lớn
+    // Tránh đầy giới hạn 5MB localStorage khi nạp file PDF dung lượng lớn:
+    // chỉ lưu sách nhỏ nguyên vẹn, sách lớn lưu thông tin tóm tắt (bản đầy đủ đã lưu ở máy chủ Kho_Sach_Ca_Nhan/)
+    lite.userBooks = (state.userBooks || []).map(b => {
+      try {
+        const s = JSON.stringify(b);
+        if (s.length <= 140000) return b;
+      } catch (e) {}
+      return {
+        id: b.id, title: b.title, author: b.author, shelf: "sample",
+        sourceType: b.sourceType || "upload", fileType: b.fileType || "pdf",
+        hasText: b.hasText, isScanPdf: b.isScanPdf, pageCount: b.pageCount || 0,
+        relRawPath: b.relRawPath || "", isForeign: b.isForeign,
+        chapterCount: b.chapterCount || (b.chapters ? b.chapters.length : 1),
+        estTotalMin: b.estTotalMin || 1, createdAt: b.createdAt || ""
+      };
+    });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lite));
-  } catch (e) {}
+  } catch (e) {
+    try {
+      const ultraLite = Object.assign({}, state, { userBooks: [] });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ultraLite));
+    } catch (e2) {}
+  }
   if (syncToServer && serverOnline) {
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
@@ -1501,6 +1567,18 @@ async function initCatalogAndServer() {
             const ir = await fetch(`${base}/data_books/_index.json`);
             if (ir.ok) driveCatalog = await ir.json();
           }
+          try {
+            const ur = await fetch(`${base}/api/user-books`);
+            if (ur.ok) {
+              const uj = await ur.json();
+              if (uj && uj.ok && Array.isArray(uj.books)) {
+                const byId = new Map();
+                uj.books.forEach(b => byId.set(b.id, b));
+                (state.userBooks || []).forEach(b => { if (b && b.id && !byId.has(b.id)) byId.set(b.id, b); });
+                state.userBooks = Array.from(byId.values());
+              }
+            }
+          } catch (e) {}
           break;
         }
       }
@@ -1565,28 +1643,57 @@ function updateShelfCounts() {
   if (cBtn) cBtn.textContent = String(total);
   const cTot = document.getElementById("catalogModalTotal");
   if (cTot) cTot.textContent = String(total);
+  const ca = document.getElementById("catCntAll"); if (ca) ca.textContent = String(total);
   const cv = document.getElementById("catCntVi"); if (cv) cv.textContent = String(viCount);
   const ce = document.getElementById("catCntEn"); if (ce) ce.textContent = String(enCount);
   const cs = document.getElementById("catCntSample"); if (cs) cs.textContent = String(sampleCount);
 }
 
+function normalizeSearchStr(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const TOPIC_RULES = {
+  thien: /(thien|an lac|tinh lang|tinh thuc|hien tai|hieu ve trai tim|duong xua|hoa troi|chuyen hoa|tro ve khong|ho oponopono|chua lanh|ban nga|tu te|buoc cham|an nhien|tuyet son|dong song|ngay thu ba|morrie)/i,
+  tamly: /(hanh phuc|tam ly|cam xuc|tinh yeu|tu huyet|chua lanh|le song|doi thay doi|phien nao|tam the|huong noi|bon thoa uoc|quang ganh lo|sao hoa|sao kim|tu te|phi ly tri|diem tinh|suy tuong|nghich ly)/i,
+  kinhdoanh: /(kinh doanh|giau|tien|dau tu|khoi nghiep|marketing|ban hang|thuong truong|tai chinh|trieu phu|millionaire|rich dad|startup|business|nike|giay|100|loi the|san pham|giai phap|lam giau|kinh te)/i,
+  lanhdao: /(lanh dao|thanh cong|quyen luc|binh phap|quy luat|nguyen tac|thoi quen|leader|habit|success|vi dai|xuat chung|10x|phung su|giam doc|steve jobs|tu si|ferrari|dam thanh cong|diem bung phat)/i,
+  tuduy: /(tu duy|tap trung|lam viec|sang tao|thong minh|hoc tap|ky luat|toi gian|dong luc|deep work|atomic|mindset|thinking|essentialism|ranh mach|thong minh|4 gio|buoi sang|miracle|grit|vuot gioi han|duoc hoc)/i,
+  suckhoe: /(enzyme|suc khoe|co the|tre hoa|body|lanh manh|benh tat|nuoc|ngu|than tam tri|heal)/i,
+  giaotiep: /(dac nhan tam|giao tiep|an noi|lang nghe|thuyet phuc|dam phan|ngon tu|ngon ngu|quyen ru|influence|noi truoc|ket noi|thoi mien|che lung)/i,
+  giadinh: /(nuoi day|dua tre|ong bo|cha|me|gia dinh|tuoi teen|parenting|con cai)/i
+};
+
+function matchesSearchQuery(book, rawQ) {
+  const nq = normalizeSearchStr(rawQ);
+  if (!nq) return true;
+  const hay = normalizeSearchStr(`${book.title || ""} ${book.author || ""} ${book.fileType || ""}`);
+  if (hay.includes(nq)) return true;
+  const words = nq.split(" ").filter(Boolean);
+  return words.every(w => hay.includes(w));
+}
+
 function getFilteredShelfBooks() {
-  const q = (document.getElementById("bookSearchInput").value || "").trim().toLowerCase();
+  const q = (document.getElementById("bookSearchInput").value || "").trim();
   let pool = [];
   if (state.activeShelf === "vi") {
     pool = driveCatalog.filter(b => b.shelf === "vi");
   } else if (state.activeShelf === "en") {
     pool = driveCatalog.filter(b => b.shelf === "en");
   } else {
-    pool = [SAMPLE_BOOK, ...(state.userBooks || [])];
+    pool = [...(state.userBooks || []), SAMPLE_BOOK];
   }
   if (q) {
-    // Khi tìm kiếm, tìm trên toàn bộ các kệ để không bỏ sót sách!
-    const all = [SAMPLE_BOOK, ...(state.userBooks || []), ...driveCatalog];
-    return all.filter(b =>
-      (b.title || "").toLowerCase().includes(q) ||
-      (b.author || "").toLowerCase().includes(q)
-    );
+    // Khi tìm kiếm (hỗ trợ cả có dấu & không dấu), tìm trên toàn bộ các kệ để không bỏ sót sách!
+    const all = [...(state.userBooks || []), SAMPLE_BOOK, ...driveCatalog];
+    return all.filter(b => matchesSearchQuery(b, q));
   }
   return pool;
 }
@@ -1740,9 +1847,12 @@ function renderChapterContent() {
   `;
 
   const rawBtn = document.getElementById("btnOpenRawFile");
-  if (activeBookObj.relRawPath && serverOnline) {
+  const resolvedRawUrl = activeBookObj.localBlobUrl
+    ? activeBookObj.localBlobUrl
+    : (activeBookObj.relRawPath && serverOnline ? `${serverBaseUrl}/raw_books/${encodeURI(activeBookObj.relRawPath)}` : "");
+  if (resolvedRawUrl) {
     rawBtn.style.display = "inline-flex";
-    rawBtn.href = `${serverBaseUrl}/raw_books/${encodeURI(activeBookObj.relRawPath)}`;
+    rawBtn.href = resolvedRawUrl;
   } else {
     rawBtn.style.display = "none";
   }
@@ -1806,6 +1916,19 @@ function renderChapterContent() {
     container.appendChild(card);
   });
 
+  if (activeBookObj.isScanPdf && resolvedRawUrl) {
+    const wrap = document.createElement("div");
+    wrap.className = "pdf-viewer-wrap";
+    wrap.innerHTML = `
+      <div class="pdf-viewer-bar">
+        <span>📄 Xem trực tiếp bản PDF gốc (${activeBookObj.pageCount ? activeBookObj.pageCount + " trang" : "Bản quét ảnh"})</span>
+        <a class="chip-btn active" href="${resolvedRawUrl}" target="_blank" rel="noopener noreferrer">🔍 Mở toàn màn hình</a>
+      </div>
+      <iframe class="pdf-viewer-frame" src="${resolvedRawUrl}#toolbar=1&view=FitH" title="Xem sách PDF"></iframe>
+    `;
+    container.appendChild(wrap);
+  }
+
   if (state.currentSentenceIndex >= flatSentences.length) state.currentSentenceIndex = 0;
   updateHighlight(state.currentSentenceIndex, false);
   updateAudioProgressUI();
@@ -1829,7 +1952,8 @@ function updateAudioProgressUI() {
   sl.max = String(Math.max(0, total - 1));
   sl.value = String(cur);
   document.getElementById("btnPlayPause").textContent = isPlaying ? "❚❚" : "▶";
-  document.getElementById("audioStatusLabel").textContent = isPlaying ? "Đang đọc truyền cảm..." : (isPaused ? "Đang tạm dừng" : "Sẵn sàng nghe");
+  const activeVLabel = VOICE_LABELS[state.voiceStyle] || "AI Tiếng Việt";
+  document.getElementById("audioStatusLabel").textContent = isPlaying ? `Đang đọc: ${activeVLabel}` : (isPaused ? "Đang tạm dừng" : "Sẵn sàng nghe");
 }
 
 /* =====================================================================
@@ -2769,37 +2893,191 @@ function drawQuoteCanvas() {
 /* =====================================================================
    NẠP FILE CÁ NHÂN, XUẤT WORD, QR ANDROID & ĐÓNG GÓI TẶNG BẠN BÈ
    ===================================================================== */
+function setDropzoneStatus(msg, isError = false) {
+  const el = document.getElementById("dropzoneStatus");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.style.color = isError ? "#BE123C" : "#047857";
+}
+
+let pdfJsLoadPromise = null;
+function ensurePdfJsLoaded() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (pdfJsLoadPromise) return pdfJsLoadPromise;
+  pdfJsLoadPromise = new Promise((resolve, reject) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      } else reject(new Error("Không nạp được bộ đọc PDF.js"));
+    };
+    sc.onerror = () => reject(new Error("Không kết nối được CDN PDF.js"));
+    document.head.appendChild(sc);
+  });
+  return pdfJsLoadPromise;
+}
+
+async function parsePdfClientSide(file) {
+  const stem = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || "Sách PDF Cá Nhân";
+  const localBlobUrl = URL.createObjectURL(file);
+  let extracted = "";
+  let pageCount = 0;
+  try {
+    const pdfjs = await ensurePdfJsLoaded();
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjs.getDocument({ data: buf }).promise;
+    pageCount = pdf.numPages || 0;
+    const maxPages = Math.min(pageCount, 300);
+    const pagesText = [];
+    for (let i = 1; i <= maxPages; i++) {
+      if (i % 15 === 0) setDropzoneStatus(`⏳ Đang đọc PDF (${i}/${maxPages} trang)...`);
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      const str = (tc.items || []).map(it => it.str || "").join(" ").replace(/\s+/g, " ").trim();
+      if (str) pagesText.push(str);
+    }
+    extracted = pagesText.join("\n\n").trim();
+  } catch (e) {
+    extracted = "";
+  }
+
+  if (extracted.length < 40) {
+    return {
+      id: "u_" + Date.now(),
+      title: stem,
+      author: "Sách PDF cá nhân — Trịnh An",
+      shelf: "sample",
+      sourceType: "upload",
+      fileType: "pdf",
+      hasText: false,
+      isScanPdf: true,
+      pageCount: pageCount,
+      localBlobUrl: localBlobUrl,
+      isForeign: false,
+      chapterCount: 1,
+      estTotalMin: Math.max(1, pageCount || 1),
+      chapters: [{
+        id: "ch_1",
+        title: stem,
+        durationMin: Math.max(1, pageCount || 1),
+        paragraphs: [
+          { orig: "", vi: `Cuốn sách “${stem}” là tệp PDF dạng bản quét hình ảnh${pageCount ? ` (${pageCount} trang)` : ""}.` },
+          { orig: "", vi: "Chị Trịnh An có thể xem trực tiếp trọn vẹn cuốn PDF ngay khung phía dưới hoặc bấm nút “📄 Tệp gốc” để phóng to toàn màn hình." }
+        ],
+        summary: "",
+        lessons: null
+      }]
+    };
+  }
+
+  const book = makeSimpleClientBook(stem, extracted);
+  book.fileType = "pdf";
+  book.pageCount = pageCount;
+  book.localBlobUrl = localBlobUrl;
+  return book;
+}
+
 async function handleFileUpload(file) {
   if (!file) return;
-  showToast(`📖 Đang xử lý "${file.name}"...`);
+  const mb = (file.size / (1024 * 1024)).toFixed(1);
+  setDropzoneStatus(`⏳ Đang nạp "${file.name}" (${mb} MB)...`);
+  showToast(`📖 Đang xử lý "${file.name}" (${mb} MB)...`);
+
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+  // 1) Ưu tiên gửi trực tiếp dữ liệu nhị phân (không qua Base64) tới máy chủ cục bộ /api/parse-raw (nhanh & chịu được PDF 60MB+)
   if (serverOnline) {
     try {
-      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
-      const resp = await fetch(`${serverBaseUrl}/api/parse`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filename: file.name, content_b64: b64, segment_minutes: 7, skip_front_matter: true, gemini_api_key: getAiKeys().gemini || "" })
+      const resp = await fetch(`${serverBaseUrl}/api/parse-raw`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/octet-stream",
+          "X-Filename": encodeURIComponent(file.name),
+          "X-Gemini-Key": getAiKeys().gemini || "",
+          "X-Segment-Minutes": "7"
+        },
+        body: file
       });
       const d = await resp.json();
-      if (!d.ok) { showToast("⚠️ " + d.error); return; }
-      addUserBook(d.book); return;
-    } catch (e) {}
+      if (d && d.ok && d.book) {
+        addUserBook(d.book);
+        setDropzoneStatus(`✅ Đã nạp "${d.book.title}" lên kệ!`);
+        return;
+      }
+      if (d && d.error) {
+        setDropzoneStatus(`⚠️ ${d.error}`, true);
+        showToast("⚠️ " + d.error);
+      }
+    } catch (e) {
+      // Nếu máy chủ cục bộ bận/lỗi mạng -> tự động chuyển sang đọc trực tiếp trên trình duyệt!
+    }
   }
-  const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+  // 2) Đọc trực tiếp ngay trên trình duyệt (hoạt động 100% cả trên GitHub Pages Online & Điện thoại!)
+  if (ext === "pdf") {
+    try {
+      const book = await parsePdfClientSide(file);
+      addUserBook(book);
+      setDropzoneStatus(`✅ Đã nạp "${book.title}" lên kệ!`);
+      return;
+    } catch (err) {
+      setDropzoneStatus(`⚠️ Không đọc được PDF: ${err.message || err}`, true);
+      showToast("⚠️ Không đọc được tệp PDF này: " + (err.message || err));
+      return;
+    }
+  }
+
   if (ext === "txt" || ext === "md") {
     const txt = await file.text();
     const book = makeSimpleClientBook(file.name.replace(/\.[^.]+$/, ""), txt);
     addUserBook(book);
-  } else {
-    showToast("💡 Mở ứng dụng bằng nút 'MO_APP_SACH_TRINH_AN.bat' để đọc PDF/Word/PPTX/EPUB/OCR nhé!");
+    setDropzoneStatus(`✅ Đã nạp "${book.title}" lên kệ!`);
+    return;
   }
+
+  setDropzoneStatus("⚠️ Định dạng này cần chạy trên máy tính (MO_APP_SACH_TRINH_AN.bat).", true);
+  showToast("💡 Mở bằng 'MO_APP_SACH_TRINH_AN.bat' để nạp .DOCX / .PPTX / .EPUB / Ảnh OCR nhé! (.PDF & .TXT nạp được mọi nơi!)");
 }
 
 function makeSimpleClientBook(title, text) {
+  const cleanTitle = (title || "Bài Đọc Của Trịnh An").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
   const paras = text.split(/\n\s*\n/).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const wordsPerMin = 155, targetWords = 7 * wordsPerMin;
+  const buckets = [];
+  let cur = [], cw = 0;
+  paras.forEach(p => {
+    const w = p.split(/\s+/).length;
+    if (cur.length && cw + w > targetWords * 1.25) {
+      buckets.push(cur); cur = [p]; cw = w;
+    } else {
+      cur.push(p); cw += w;
+    }
+  });
+  if (cur.length) buckets.push(cur);
+  const chapters = (buckets.length ? buckets : [[text.trim() || cleanTitle]]).map((bp, i, arr) => {
+    const bw = bp.reduce((acc, s) => acc + s.split(/\s+/).length, 0);
+    return {
+      id: `ch_${i + 1}`,
+      title: arr.length === 1 ? cleanTitle : `${cleanTitle} (Phần ${i + 1}/${arr.length})`,
+      durationMin: Math.max(1, Math.round(bw / wordsPerMin)),
+      paragraphs: bp.map(p => ({ orig: "", vi: p })),
+      summary: "",
+      lessons: null
+    };
+  });
   return {
-    id: "u_" + Date.now(), title: title || "Bài Đọc Của Trịnh An", author: "Nhập bởi Trịnh An",
-    shelf: "sample", sourceType: "local", hasText: true, isForeign: false, chapterCount: 1, estTotalMin: Math.max(1, Math.round(text.split(/\s+/).length / 155)),
-    chapters: [{ id: "ch_1", title, durationMin: Math.max(1, Math.round(text.split(/\s+/).length / 155)), paragraphs: paras.map(p => ({ orig: "", vi: p })), summary: "", lessons: null }]
+    id: "u_" + Date.now(),
+    title: cleanTitle,
+    author: "Sách cá nhân — Trịnh An",
+    shelf: "sample",
+    sourceType: "upload",
+    hasText: true,
+    isForeign: false,
+    chapterCount: chapters.length,
+    estTotalMin: chapters.reduce((acc, c) => acc + c.durationMin, 0),
+    chapters
   };
 }
 
@@ -2808,9 +3086,12 @@ function addUserBook(book) {
   loadedBooksCache[book.id] = book;
   state.userBooks = [book, ...(state.userBooks || []).filter(b => b.id !== book.id)];
   state.activeShelf = "sample";
+  document.getElementById("bookSearchInput").value = "";
   updateShelfCounts();
   selectBookById(book.id, true);
-  showToast(`✨ Đã nạp "${book.title}" lên kệ!`);
+  const listEl = document.getElementById("bookList");
+  if (listEl) listEl.scrollTop = 0;
+  showToast(`✨ Đã nạp "${book.title}" lên kệ "✦ Của Tôi" và mở sẵn để đọc!`);
 }
 
 function exportQuotesTxt() {
@@ -2910,9 +3191,33 @@ function bindEvents() {
   const dz = document.getElementById("dropzone"), fi = document.getElementById("fileInput");
   dz.onclick = () => fi.click();
   fi.onchange = e => { if (e.target.files[0]) handleFileUpload(e.target.files[0]); fi.value = ""; };
-  dz.ondragover = e => { e.preventDefault(); dz.classList.add("dragover"); };
+  dz.ondragover = e => { e.preventDefault(); e.stopPropagation(); dz.classList.add("dragover"); };
   dz.ondragleave = () => dz.classList.remove("dragover");
-  dz.ondrop = e => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]); };
+  dz.ondrop = e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dz.classList.remove("dragover");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFileUpload(f);
+  };
+  // Chống việc trình duyệt mở đè tab mới nếu chị kéo thả file PDF hơi lệch ra ngoài ô kéo thả
+  window.addEventListener("dragover", e => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+      e.preventDefault();
+      dz.classList.add("dragover");
+    }
+  });
+  window.addEventListener("dragleave", e => {
+    if (e.clientX <= 0 || e.clientY <= 0) dz.classList.remove("dragover");
+  });
+  window.addEventListener("drop", e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      handleFileUpload(f);
+    }
+  });
 
   document.getElementById("btnPasteTextModal").onclick = () => openModal("modalPasteText");
   document.getElementById("btnConfirmPaste").onclick = () => {
@@ -2941,34 +3246,54 @@ function bindEvents() {
   if (topNextBtn) topNextBtn.onclick = goNextChap;
   if (quickChapSel) quickChapSel.onchange = e => switchToChapterById(e.target.value);
 
-  // Danh mục sách dạng bảng chọn lớn (dễ bấm trên cả Điện thoại & Máy tính)
-  let catalogShelf = state.activeShelf || "vi";
+  // Danh mục sách & Tìm sách theo sở thích (hỗ trợ gõ không dấu + chủ đề 1-Click trên cả PC & Điện thoại)
+  let catalogShelf = "all";
+  let catalogTopic = "all";
   let catalogLimit = 60;
   function renderCatalogModal() {
     document.querySelectorAll("[data-catshelf]").forEach(t => t.classList.toggle("active", t.dataset.catshelf === catalogShelf));
-    const q = (document.getElementById("catalogSearchInput").value || "").trim().toLowerCase();
-    let pool = catalogShelf === "vi"
-      ? driveCatalog.filter(b => b.shelf === "vi")
-      : catalogShelf === "en"
-        ? driveCatalog.filter(b => b.shelf === "en")
-        : [SAMPLE_BOOK, ...(state.userBooks || [])];
-    if (q) {
-      pool = [SAMPLE_BOOK, ...(state.userBooks || []), ...driveCatalog].filter(b =>
-        (b.title || "").toLowerCase().includes(q) || (b.author || "").toLowerCase().includes(q)
-      );
+    document.querySelectorAll("[data-topic]").forEach(t => t.classList.toggle("active", t.dataset.topic === catalogTopic));
+    const q = (document.getElementById("catalogSearchInput").value || "").trim();
+
+    let allBooks = [...(state.userBooks || []), SAMPLE_BOOK, ...driveCatalog];
+    let pool = catalogShelf === "all"
+      ? allBooks
+      : catalogShelf === "vi"
+        ? driveCatalog.filter(b => b.shelf === "vi")
+        : catalogShelf === "en"
+          ? driveCatalog.filter(b => b.shelf === "en")
+          : [...(state.userBooks || []), SAMPLE_BOOK];
+
+    if (catalogTopic === "cuatoi") {
+      pool = [...(state.userBooks || []), SAMPLE_BOOK];
+    } else if (catalogTopic !== "all" && TOPIC_RULES[catalogTopic]) {
+      const rx = TOPIC_RULES[catalogTopic];
+      pool = allBooks.filter(b => rx.test(normalizeSearchStr(`${b.title || ""} ${b.author || ""}`)));
     }
+
+    if (q) {
+      pool = (catalogTopic === "all" ? allBooks : pool).filter(b => matchesSearchQuery(b, q));
+    }
+
+    const resCnt = document.getElementById("catalogResultCount");
+    if (resCnt) {
+      resCnt.textContent = q
+        ? `🔎 Tìm thấy ${pool.length} cuốn sách khớp với "${q}"`
+        : `📚 Đang hiển thị ${pool.length} cuốn sách`;
+    }
+
     const grid = document.getElementById("catalogGrid");
     grid.innerHTML = "";
     if (!pool.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-muted);">Không tìm thấy cuốn sách phù hợp.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:22px;color:var(--text-muted);">Không tìm thấy cuốn sách nào phù hợp. Chị thử gõ từ khóa ngắn hơn (VD: <em>thiền, hạnh phúc, giàu, lãnh đạo</em>) hoặc bấm "✨ Tất cả" nhé!</div>`;
       document.getElementById("btnCatalogMore").style.display = "none";
       return;
     }
     pool.slice(0, catalogLimit).forEach(b => {
       const card = document.createElement("button");
       card.className = "book-item" + (b.id === state.currentBookId ? " active" : "");
-      const statusTag = b.isScanPdf ? "📷 PDF Scan" : b.isMedia ? "🎬 Media" : `🎧 ${b.chapterCount || (b.chapters ? b.chapters.length : 1)} phần`;
-      const shelfBadge = b.shelf === "en" ? "🌐 EN" : b.shelf === "sample" ? "✦ Mẫu" : "🇻🇳 VN";
+      const statusTag = b.isScanPdf ? "📄 PDF Xem trực tiếp" : b.isMedia ? "🎬 Media" : `🎧 ${b.chapterCount || (b.chapters ? b.chapters.length : 1)} phần`;
+      const shelfBadge = b.shelf === "en" ? "🌐 EN" : b.shelf === "sample" ? "✦ Của Tôi" : "🇻🇳 VN";
       card.innerHTML = `
         <div class="item-title">${escapeHtml(b.title)}</div>
         <div class="item-meta"><span>${shelfBadge} • ${statusTag}</span><span>${b.estTotalMin ? "~" + b.estTotalMin + "p" : ""}</span></div>
@@ -2984,10 +3309,37 @@ function bindEvents() {
       moreBtn.style.display = "none";
     }
   }
+  function openSearchCatalogModal(focusInput = false) {
+    catalogShelf = "all";
+    catalogTopic = "all";
+    catalogLimit = 60;
+    openModal("modalCatalog");
+    renderCatalogModal();
+    if (focusInput) {
+      const inp = document.getElementById("catalogSearchInput");
+      if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 80);
+    }
+  }
   const btnCat = document.getElementById("btnOpenCatalog");
-  if (btnCat) btnCat.onclick = () => { catalogShelf = state.activeShelf || "vi"; catalogLimit = 60; openModal("modalCatalog"); renderCatalogModal(); };
+  if (btnCat) btnCat.onclick = () => openSearchCatalogModal(false);
+  const btnTopSearch = document.getElementById("btnTopSearchBooks");
+  if (btnTopSearch) btnTopSearch.onclick = () => openSearchCatalogModal(true);
+  const btnHeroSearch = document.getElementById("btnOpenSearchFocus");
+  if (btnHeroSearch) btnHeroSearch.onclick = () => openSearchCatalogModal(true);
+  const btnClearSearch = document.getElementById("btnClearCatalogSearch");
+  if (btnClearSearch) btnClearSearch.onclick = () => {
+    const inp = document.getElementById("catalogSearchInput");
+    if (inp) { inp.value = ""; inp.focus(); }
+    catalogTopic = "all";
+    catalogShelf = "all";
+    catalogLimit = 60;
+    renderCatalogModal();
+  };
+  document.querySelectorAll("[data-topic]").forEach(btn => {
+    btn.onclick = () => { catalogTopic = btn.dataset.topic; catalogLimit = 60; renderCatalogModal(); };
+  });
   document.querySelectorAll("[data-catshelf]").forEach(btn => {
-    btn.onclick = () => { catalogShelf = btn.dataset.catshelf; catalogLimit = 60; renderCatalogModal(); };
+    btn.onclick = () => { catalogShelf = btn.dataset.catshelf; catalogTopic = "all"; catalogLimit = 60; renderCatalogModal(); };
   });
   const catSearch = document.getElementById("catalogSearchInput");
   if (catSearch) catSearch.oninput = () => { catalogLimit = 60; renderCatalogModal(); };

@@ -1,0 +1,26 @@
+{
+  "currentBookId": "bk_aa172cedc33f",
+  "currentChapterId": "ch_3",
+  "currentSentenceIndex": 25,
+  "activeShelf": "en",
+  "theme": "warm",
+  "readMode": "vi",
+  "fontSize": 19,
+  "voiceStyle": "nu_bac",
+  "speed": 1,
+  "quotes": [
+    {
+      "id": "q_1797226153634",
+      "text": "C LỜI GIỚI THIỆU ách đây đã nhiều năm, tôi quyết định khởi đầu cuộc hành trình có chiều dài cả một đời người để tìm hiểu cách thức thế giới này vận hành và hoạt động.",
+      "bookTitle": "100 Quy Luat Bat Bien De Thanh Cong Trong Kinh Doanh",
+      "savedAt": "14/12/2026"
+    },
+    {
+      "id": "q_seed_v3",
+      "text": "Bình an không đợi đến lúc thế giới ngoài kia thôi ồn ã mới ghé thăm. Bình an nở hoa ngay khoảnh khắc ta chọn làm dịu nhịp thở và lắng nghe suối nguồn trí tuệ tĩnh lặng ở bên trong mình.",
+      "bookTitle": "Nghệ Thuật Sống An Nhiên & Trí Tuệ Nhân Sinh",
+      "savedAt": "14/12/2026"
+    }
+  ],
+  "updatedAt": "19/12/2026 18:42:50"
+}
