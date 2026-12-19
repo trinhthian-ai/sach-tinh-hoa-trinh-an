@@ -17,33 +17,36 @@
 <script src="books_index.js"></script>
 <style>
 /* =====================================================================
-   BẢNG MÀU TƯƠI SÁNG, ẤM ÁP & CHIỀU SÂU 3D — AN NHIÊN AI (TTA) V03
+   BẢNG MÀU TƯƠI SÁNG RỰC RỠ ĐA SẮC & CHIỀU SÂU 3D — AN NHIÊN AI (TTA) V07
    ===================================================================== */
 :root,
 html[data-theme="warm"] {
-  --bg-page: radial-gradient(circle at 12% 8%, #FFFDF8 0%, #FDF6E9 45%, #F5E7CE 100%);
+  --bg-page: linear-gradient(135deg, #FFFDF6 0%, #FFF2D6 26%, #FFE8F3 56%, #E5FAF5 84%, #EAF3FF 100%);
   --bg-surface: #FFFFFF;
-  --bg-surface-soft: #FFFBF3;
-  --bg-surface-elevated: linear-gradient(145deg, #FFFFFF 0%, #FFF9EE 100%);
-  --bg-accent-soft: #FEF2DA;
-  --bg-rose-soft: #FCECE8;
-  --bg-highlight: linear-gradient(120deg, #FFEBB7 0%, #FFDFA0 100%);
-  --text-primary: #38251B;
-  --text-secondary: #6B4F3F;
-  --text-muted: #927564;
-  --accent-gold: #C98A28;
-  --accent-gold-bright: #E4A945;
-  --accent-rose: #C86A5B;
-  --accent-wood: #7B4B32;
-  --accent-sage: #5D8266;
+  --bg-surface-soft: #FFFDF9;
+  --bg-surface-elevated: linear-gradient(155deg, #FFFFFF 0%, #FFFDF8 68%, #FFF7EE 100%);
+  --bg-accent-soft: #FEF3C7;
+  --bg-rose-soft: #FCE7F3;
+  --bg-highlight: linear-gradient(120deg, #FFE66D 0%, #FFB703 100%);
+  --text-primary: #221A33;
+  --text-secondary: #534666;
+  --text-muted: #7C6E90;
+  --accent-gold: #F59E0B;
+  --accent-gold-bright: #F97316;
+  --accent-rose: #EC4899;
+  --accent-coral: #F43F5E;
+  --accent-wood: #B45309;
+  --accent-sage: #10B981;
+  --accent-ocean: #0284C7;
+  --accent-violet: #7C3AED;
   --zalo-blue: #0068FF;
-  --border-soft: rgba(168, 120, 62, 0.18);
-  --border-strong: rgba(168, 120, 62, 0.34);
-  --shadow-card: 0 14px 34px -10px rgba(126, 78, 32, 0.16), 0 3px 10px -2px rgba(126, 78, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-float: 0 18px 42px -10px rgba(96, 56, 22, 0.24), 0 4px 12px rgba(96, 56, 22, 0.10);
-  --shadow-btn: 0 6px 16px -4px rgba(201, 138, 40, 0.36);
-  --dock-bg: rgba(255, 252, 245, 0.95);
-  --header-bg: rgba(255, 251, 243, 0.92);
+  --border-soft: rgba(139, 92, 246, 0.16);
+  --border-strong: rgba(245, 158, 11, 0.38);
+  --shadow-card: 0 14px 36px -10px rgba(99, 64, 158, 0.14), 0 4px 12px -2px rgba(245, 158, 11, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-float: 0 18px 46px -10px rgba(79, 46, 138, 0.24), 0 4px 14px rgba(245, 158, 11, 0.14);
+  --shadow-btn: 0 6px 18px -4px rgba(244, 63, 94, 0.42);
+  --dock-bg: rgba(255, 255, 255, 0.94);
+  --header-bg: rgba(255, 255, 255, 0.92);
 }
 
 html[data-theme="paper"] {
@@ -464,6 +467,181 @@ html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
 }
 .tts-tips-box ol { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
 @media (max-width: 680px) { .tts-hub-grid { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   ĐIỂM NHẤN ĐA SẮC MÀU NỔI BẬT & TƯƠI SÁNG (V07 RADIANT PALETTE)
+   ===================================================================== */
+.topbar {
+  border-top: 4px solid transparent;
+  background-image: linear-gradient(var(--header-bg), var(--header-bg)), linear-gradient(90deg, #F59E0B 0%, #EC4899 30%, #7C3AED 58%, #0EA5E9 82%, #10B981 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 6px 22px -8px rgba(99, 64, 158, 0.16);
+}
+.avatar-medallion,
+.owner-card-avatar {
+  background: linear-gradient(135deg, #F59E0B 0%, #EC4899 52%, #7C3AED 100%);
+  box-shadow: 0 6px 16px -3px rgba(236, 72, 153, 0.42);
+}
+.brand-badge {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FCE7F3 100%);
+  color: #BE185D;
+  border-color: rgba(236, 72, 153, 0.28);
+}
+.pill-btn.primary {
+  background: linear-gradient(135deg, #F97316 0%, #EC4899 100%);
+  color: #FFFFFF;
+  box-shadow: 0 7px 18px -4px rgba(236, 72, 153, 0.48);
+}
+#btnOpenQR {
+  background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.42);
+}
+#btnOpenSettings {
+  background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -4px rgba(124, 58, 237, 0.40);
+}
+#btnTranslateChapter {
+  background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.42);
+}
+#btnOpenVoiceHub {
+  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -4px rgba(192, 38, 211, 0.40);
+}
+#btnOpenVoiceHub:hover, #btnOpenQR:hover, #btnOpenSettings:hover, #btnTranslateChapter:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+html[data-theme="warm"] .owner-card {
+  background: linear-gradient(135deg, #FFF4CC 0%, #FFE4F0 52%, #E0FAF4 100%);
+  border-color: rgba(236, 72, 153, 0.25);
+}
+html[data-theme="warm"] .reading-hero {
+  background: linear-gradient(135deg, #FFF3CC 0%, #FFE3F0 48%, #DCFCE7 100%);
+  border-color: rgba(245, 158, 11, 0.30);
+}
+html[data-theme="warm"] .reading-book-kicker { color: #DB2777; }
+html[data-theme="warm"] .reading-chapter-title { color: #1E1B4B; }
+html[data-theme="warm"] .brand-footer {
+  background: linear-gradient(135deg, #FEF9E7 0%, #FDF2F8 55%, #ECFDF5 100%);
+  border-color: rgba(236, 72, 153, 0.22);
+}
+
+/* 3 Kệ Sách Đa Sắc Nổi Bật */
+.shelf-tab[data-shelf="vi"].active {
+  background: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);
+  box-shadow: 0 5px 14px -3px rgba(249, 115, 22, 0.45);
+}
+.shelf-tab[data-shelf="en"].active {
+  background: linear-gradient(135deg, #0284C7 0%, #6366F1 100%);
+  box-shadow: 0 5px 14px -3px rgba(99, 102, 241, 0.45);
+}
+.shelf-tab[data-shelf="sample"].active {
+  background: linear-gradient(135deg, #EC4899 0%, #F43F5E 100%);
+  box-shadow: 0 5px 14px -3px rgba(236, 72, 153, 0.45);
+}
+
+.book-item.active, .chapter-item.active {
+  border-left: 4px solid #F97316;
+  background: linear-gradient(90deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+html[data-theme="night"] .book-item.active,
+html[data-theme="night"] .chapter-item.active {
+  background: rgba(228, 169, 69, 0.18);
+}
+
+/* Thanh công cụ đọc đa sắc */
+#modeViBtn.active {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  box-shadow: 0 5px 14px -3px rgba(16, 185, 129, 0.42);
+}
+#modeBiBtn.active {
+  background: linear-gradient(135deg, #0284C7 0%, #6366F1 100%);
+  box-shadow: 0 5px 14px -3px rgba(2, 132, 199, 0.42);
+}
+.chip-btn.rose {
+  background: linear-gradient(135deg, #FCE7F3 0%, #FFE4E6 100%);
+  color: #BE185D;
+  border-color: rgba(236, 72, 153, 0.32);
+}
+.chip-btn.rose:hover {
+  background: linear-gradient(135deg, #EC4899 0%, #F43F5E 100%);
+  color: #FFFFFF;
+}
+
+/* Tiêu đề phần in hoa trong văn bản sách nổi bật sắc nét */
+.para-card.is-section-heading {
+  background: linear-gradient(90deg, rgba(254, 243, 199, 0.65) 0%, rgba(252, 231, 243, 0.45) 100%);
+  border-left: 4px solid #EC4899;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #831843;
+}
+html[data-theme="night"] .para-card.is-section-heading {
+  background: rgba(236, 72, 153, 0.16);
+  color: #FBCFE8;
+}
+
+/* Tab & Thẻ Chiêm Nghiệm 3 Màu Thân - Tâm - Trí */
+.studio-tab[data-tab="reflection"].active { color: #059669; border-bottom-color: #10B981; }
+.studio-tab[data-tab="chat"].active { color: #4F46E5; border-bottom-color: #6366F1; }
+.studio-tab[data-tab="quotes"].active { color: #E11D48; border-bottom-color: #EC4899; }
+
+html[data-theme="warm"] .lesson-card { background: #ECFDF5; border-left: 4px solid #10B981; }
+html[data-theme="warm"] .lesson-card .lesson-tag { color: #047857; }
+html[data-theme="warm"] .lesson-card.tam { background: #FFF1F2; border-left-color: #F43F5E; }
+html[data-theme="warm"] .lesson-card.tam .lesson-tag { color: #BE123C; }
+html[data-theme="warm"] .lesson-card.tri { background: #EEF2FF; border-left-color: #6366F1; }
+html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
+
+.insight-icon {
+  background: linear-gradient(135deg, #FDE68A 0%, #FBCFE8 55%, #C7D2FE 100%);
+  box-shadow: 0 4px 10px -3px rgba(124, 58, 237, 0.24);
+}
+.chat-sug-btn {
+  background: linear-gradient(135deg, #EEF2FF 0%, #FCE7F3 100%);
+  color: #4338CA;
+  border-color: rgba(99, 102, 241, 0.25);
+}
+.chat-bubble.user {
+  background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
+}
+
+/* Audio Dock rực rỡ, tươi sáng */
+.audio-dock {
+  border-top: 3px solid transparent;
+  background-image: linear-gradient(var(--dock-bg), var(--dock-bg)), linear-gradient(90deg, #F59E0B 0%, #EC4899 35%, #7C3AED 68%, #10B981 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.play-btn-hero {
+  background: linear-gradient(135deg, #F97316 0%, #F43F5E 55%, #EC4899 100%);
+  box-shadow: 0 8px 22px -4px rgba(244, 63, 94, 0.54);
+}
+.ambient-box.on {
+  background: linear-gradient(135deg, #D1FAE5 0%, #CFFAFE 100%);
+  border-color: #10B981;
+}
+.sleep-badge.active {
+  background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.tts-tool-badge {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FCE7F3 100%);
+  color: #9D174D;
+}
 
 /* =====================================================================
    ANDROID MOBILE-FIRST RESPONSIVE OPTIMIZATION
@@ -1513,6 +1691,9 @@ function renderChapterContent() {
     const hasVi = Boolean(p.vi && p.vi.trim());
     const mainText = hasVi ? p.vi.trim() : (p.orig || "").trim();
     const isEnOnly = !hasVi && hasOrig;
+    if (mainText.length <= 68 && mainText === mainText.toUpperCase() && /[A-ZÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]{3,}/.test(mainText)) {
+      card.classList.add("is-section-heading");
+    }
 
     if (state.readMode === "bilingual" && hasOrig && hasVi && p.orig.trim() !== p.vi.trim()) {
       const origDiv = document.createElement("div");
