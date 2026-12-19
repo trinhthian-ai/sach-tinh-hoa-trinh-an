@@ -445,6 +445,26 @@ html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
 .drawer-scrim { display: none; position: fixed; inset: 0; background: rgba(24, 15, 10, 0.45); z-index: 80; }
 .drawer-scrim.open { display: block; }
 
+/* KHO GIỌNG ĐỌC AI NÂNG CAO (VOICESTUDIO & 5 GITHUB TTS — V06) */
+.tts-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+.tts-tool-card {
+  background: var(--bg-surface-soft); border: 1px solid var(--border-soft); border-radius: 15px;
+  padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 4px 12px -4px rgba(120, 74, 30, 0.10);
+}
+.tts-tool-card:hover { border-color: var(--accent-gold); background: var(--bg-surface); }
+.tts-tool-name { font-size: 0.87rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tts-tool-badge { font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--bg-accent-soft); color: var(--accent-wood); white-space: nowrap; }
+.tts-tool-desc { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.52; flex: 1; }
+.tts-tool-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tts-tips-box {
+  background: linear-gradient(135deg, rgba(217, 155, 56, 0.14) 0%, rgba(200, 106, 91, 0.09) 100%);
+  border: 1px solid var(--border-strong); border-radius: 16px; padding: 13px 15px;
+  font-size: 0.8rem; color: var(--text-primary); line-height: 1.62;
+}
+.tts-tips-box ol { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 680px) { .tts-hub-grid { grid-template-columns: 1fr; } }
+
 /* =====================================================================
    ANDROID MOBILE-FIRST RESPONSIVE OPTIMIZATION
    ===================================================================== */
@@ -752,6 +772,10 @@ html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
         <input type="range" id="ambientVolume" min="0" max="100" value="28" style="width:62px;accent-color:var(--accent-gold);" title="Âm lượng nhạc nền">
       </div>
 
+      <button class="sleep-badge" id="btnOpenVoiceHub" title="Kho Giọng AI & Nhân Bản (VoiceStudio & 5 GitHub TTS)">
+        🎙️ <span>Kho Giọng AI</span>
+      </button>
+
       <button class="sleep-badge" id="btnOpenSleep" title="Hẹn giờ tắt ngủ êm ái">
         🌙 <span id="sleepBtnLabel">Hẹn giờ ngủ</span>
       </button>
@@ -886,6 +910,10 @@ html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
         <input type="checkbox" id="chkUseOpenAiTts"> Dùng giọng đọc AI cao cấp OpenAI (khi có OpenAI Key)
       </label>
     </div>
+    <div style="margin:12px 0;padding:10px 12px;border-radius:14px;background:var(--bg-accent-soft);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:0.79rem;font-weight:600;color:var(--accent-wood);">🎙️ Muốn nhân bản giọng thật hoặc dùng 5 kho GitHub TTS miễn phí?</span>
+      <button class="chip-btn active" id="btnSettingsToVoiceHub">Mở Kho Giọng AI &amp; Nhân Bản →</button>
+    </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
       <button class="pill-btn" data-close-modal="modalSettings">Đóng</button>
       <button class="pill-btn primary" id="btnSaveSettings">💾 Lưu Cài Đặt</button>
@@ -913,6 +941,94 @@ html[data-theme="night"] .sentence-span.karaoke-active { color: #FFF6E4; }
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button class="pill-btn" data-close-modal="modalPasteText">Hủy</button>
       <button class="pill-btn primary" id="btnConfirmPaste">✨ Nạp Vào Kệ Sách</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MODAL 6: KHO GIỌNG ĐỌC AI NÂNG CAO (VOICESTUDIO & 5 GITHUB TTS — V06)
+     =================================================================== -->
+<div class="modal-backdrop" id="modalVoiceHub">
+  <div class="modal-box" style="width:min(760px, 100%);">
+    <div class="modal-head">
+      <div class="modal-title">🎙️ Kho Giọng Đọc AI Nâng Cao — VoiceStudio &amp; 5 GitHub TTS</div>
+      <button class="close-x" data-close-modal="modalVoiceHub">✕</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-size:0.8rem;color:var(--text-secondary);">Chạy miễn phí trực tiếp trên trình duyệt (không cần cài mô hình nặng vào ổ C:)</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="chip-btn" id="btnCopyChunk23" title="Chép sẵn đoạn 2-3 câu đang đọc có dấu ngắt nhịp chuẩn để dán vào VoiceStudio / F5-TTS">📋 Chép đoạn 2–3 câu đang đọc</button>
+        <a class="pill-btn primary" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">🤗 Mở Hugging Face Spaces</a>
+      </div>
+    </div>
+
+    <div class="tts-hub-grid">
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>🌟 VoiceStudio</span><span class="tts-tool-badge">Clone 5–10s</span></div>
+        <div class="tts-tool-desc">Chỉnh tốc độ, cao độ, nhịp ngừng nghỉ; nhân bản giọng thật chỉ từ <strong>5–10 giây</strong> audio mẫu; xuất trực tiếp file <strong>WAV / MP3</strong> phòng thu.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=voice+cloning+tts" target="_blank" rel="noopener noreferrer">🤗 Thử trên Spaces</a>
+        </div>
+      </div>
+
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>1. F5-TTS</span><span class="tts-tool-badge">Có Tiếng Việt</span></div>
+        <div class="tts-tool-desc"><strong>Zero-Shot Voice Cloning</strong> siêu tự nhiên, lấy hơi như người thật; có các bản fine-tune Tiếng Việt mượt mà cho sách nói &amp; video dài.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn" href="https://github.com/SWivid/F5-TTS" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=F5-TTS" target="_blank" rel="noopener noreferrer">🤗 Chạy trên Spaces</a>
+        </div>
+      </div>
+
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>2. Chatterbox TTS</span><span class="tts-tool-badge">Cảm xúc sâu</span></div>
+        <div class="tts-tool-desc">Chỉnh sắc thái cảm xúc linh hoạt (<strong>trầm ấm, phấn khích, nhấn mạnh</strong> câu chốt) — cực hợp mở đầu Reels &amp; bài chia sẻ chạm cảm xúc.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn" href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=chatterbox-tts" target="_blank" rel="noopener noreferrer">🤗 Chạy trên Spaces</a>
+        </div>
+      </div>
+
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>3. Kokoro-82M</span><span class="tts-tool-badge">Siêu nhẹ CPU</span></div>
+        <div class="tts-tool-desc">Chỉ <strong>82M tham số</strong>, tốc độ cực nhanh ngay trên laptop thường &amp; CPU văn phòng không cần GPU; rất hợp tài liệu ngoại văn &amp; song ngữ.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn" href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=Kokoro-82M" target="_blank" rel="noopener noreferrer">🤗 Chạy trên Spaces</a>
+        </div>
+      </div>
+
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>4. Fish Speech / OpenAudio</span><span class="tts-tool-badge">Đa ngôn ngữ</span></div>
+        <div class="tts-tool-desc">Đọc mượt đa ngôn ngữ (pha trộn Việt – Anh) và kiểm soát <strong>nhịp lấy hơi trên câu dài</strong> cực kỳ ổn định cho bài giảng &amp; YouTube.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn" href="https://github.com/fishaudio/fish-speech" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=fish-speech" target="_blank" rel="noopener noreferrer">🤗 Chạy trên Spaces</a>
+        </div>
+      </div>
+
+      <div class="tts-tool-card">
+        <div class="tts-tool-name"><span>5. Dia TTS</span><span class="tts-tool-badge">Podcast 2 người</span></div>
+        <div class="tts-tool-desc">Tạo <strong>hội thoại 2 người tự nhiên</strong> như Podcast thật, có biểu cảm sống động: tiếng cười nhẹ, tiếng thở dài, hắng giọng chân thật.</div>
+        <div class="tts-tool-links">
+          <a class="chip-btn" href="https://github.com/nari-labs/dia" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+          <a class="chip-btn active" href="https://huggingface.co/spaces?q=nari-labs+dia" target="_blank" rel="noopener noreferrer">🤗 Chạy trên Spaces</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tts-tips-box">
+      <strong>✨ 3 Mẹo Thực Chiến Giúp Giọng AI Giống Người Thật 99% (An Nhiên AI — TTA):</strong>
+      <ol>
+        <li><strong>Ngắt nghỉ đúng chỗ lấy hơi:</strong> Thêm dấu phẩy <code>,</code>, dấu ba chấm <code>...</code> và xuống dòng ở các đoạn lắng đọng để giọng AI có nhịp thở tự nhiên.</li>
+        <li><strong>Chọn audio mẫu 8–12 giây sạch tạp âm:</strong> Thu giọng trong phòng yên tĩnh (không nhạc nền, không tiếng quạt) khi clone giọng trên VoiceStudio / F5-TTS.</li>
+        <li><strong>Tách kịch bản dài thành cụm 2–3 câu rồi ghép lại:</strong> Giúp giữ cảm xúc ổn định từ đầu đến cuối — <em>mẹo này đã được tích hợp tự động vào bộ đọc V06 của App!</em></li>
+      </ol>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="pill-btn" data-close-modal="modalVoiceHub">Đóng</button>
     </div>
   </div>
 </div>
@@ -1646,7 +1762,7 @@ function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, onDone,
   }
 
   try { window.speechSynthesis.cancel(); } catch (e) {}
-  const utter = new SpeechSynthesisUtterance(text);
+  const utter = new SpeechSynthesisUtterance(normalizeExpressiveTtsText(text));
   const tune = getMobileVoiceTuning(voiceProfile);
   if (matchedVoice) utter.voice = matchedVoice;
   utter.lang = isEn ? "en-US" : "vi-VN";
@@ -1659,6 +1775,15 @@ function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, onDone,
     onDone && onDone();
   };
   window.speechSynthesis.speak(utter);
+}
+
+function normalizeExpressiveTtsText(raw) {
+  let s = String(raw || "").replace(/[*#_|~^=<>{}\[\]\\]+/g, " ");
+  s = s.replace(/…/g, "...").replace(/[—–;]/g, ", ").replace(/\.{3,}/g, "...");
+  s = s.replace(/\s*\.\.\.\s*/g, "... ").replace(/\s*([,!?])\s*/g, "$1 ");
+  s = s.replace(/(,\s*){2,}/g, ", ").replace(/\s+/g, " ").trim();
+  if (s && !/(\.\.\.|[.!?])$/.test(s)) s += ".";
+  return s;
 }
 
 function getTtsEndpoint() {
@@ -1697,7 +1822,7 @@ function shouldUseMp3Backend() {
 }
 
 async function fetchNeuralTtsUrl(text, voiceProfile, speed) {
-  const cleanTxt = (text || "").trim();
+  const cleanTxt = normalizeExpressiveTtsText(text);
   if (!cleanTxt) return null;
   const spd = Number(speed) || 1;
   const cacheKey = `${voiceProfile}|${spd}|${cleanTxt}`;
@@ -2423,6 +2548,19 @@ function bindEvents() {
   document.getElementById("btnToggleAmbient").onclick = () => toggleAmbient();
   document.getElementById("ambientModeSelect").onchange = e => { state.ambientMode = e.target.value; saveState(); if (ambientActive) startAmbientSound(state.ambientMode); };
   document.getElementById("ambientVolume").oninput = e => { state.ambientVolume = Number(e.target.value); updateAmbientVolumeUI(); saveState(); };
+
+  document.getElementById("btnOpenVoiceHub").onclick = () => openModal("modalVoiceHub");
+  const btnSetHub = document.getElementById("btnSettingsToVoiceHub");
+  if (btnSetHub) btnSetHub.onclick = () => { closeModal("modalSettings"); openModal("modalVoiceHub"); };
+  const btnCopy23 = document.getElementById("btnCopyChunk23");
+  if (btnCopy23) btnCopy23.onclick = () => {
+    const start = state.currentSentenceIndex || 0;
+    const picked = flatSentences.slice(start, start + 3).map(x => normalizeExpressiveTtsText(x.viText || x.text)).filter(Boolean);
+    const out = picked.join(" ");
+    if (!out) { showToast("Chưa có đoạn văn để chép!"); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(out);
+    showToast("📋 Đã chép cụm 2–3 câu chuẩn nhịp thở — sẵn sàng dán vào VoiceStudio / Hugging Face Spaces!");
+  };
 
   document.getElementById("btnOpenSleep").onclick = () => openModal("modalSleep");
   document.querySelectorAll("[data-sleep-min]").forEach(b => b.onclick = () => { startSleepTimerMs(Number(b.dataset.sleepMin)*60000); closeModal("modalSleep"); showToast(`🌙 Đã hẹn tắt ngủ sau ${b.dataset.sleepMin} phút.`); });
