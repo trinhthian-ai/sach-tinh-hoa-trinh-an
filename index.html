@@ -538,15 +538,15 @@ html[data-theme="warm"] .brand-footer {
 }
 
 /* 3 Kệ Sách Đa Sắc Nổi Bật */
-.shelf-tab[data-shelf="vi"].active {
+.shelf-tab[data-shelf="vi"].active, .shelf-tab[data-catshelf="vi"].active {
   background: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);
   box-shadow: 0 5px 14px -3px rgba(249, 115, 22, 0.45);
 }
-.shelf-tab[data-shelf="en"].active {
+.shelf-tab[data-shelf="en"].active, .shelf-tab[data-catshelf="en"].active {
   background: linear-gradient(135deg, #0284C7 0%, #6366F1 100%);
   box-shadow: 0 5px 14px -3px rgba(99, 102, 241, 0.45);
 }
-.shelf-tab[data-shelf="sample"].active {
+.shelf-tab[data-shelf="sample"].active, .shelf-tab[data-catshelf="sample"].active {
   background: linear-gradient(135deg, #EC4899 0%, #F43F5E 100%);
   box-shadow: 0 5px 14px -3px rgba(236, 72, 153, 0.45);
 }
@@ -790,6 +790,24 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
 
   <!-- CENTER: READING CANVAS -->
   <section class="card-3d reading-stage">
+    <!-- Mẹo thân thiện khi mở trong trình duyệt Zalo/Facebook -->
+    <div id="zaloTipBanner" style="display:none;margin-bottom:12px;padding:10px 13px;border-radius:14px;background:linear-gradient(135deg,#DBEAFE 0%,#E0F2FE 100%);border:1px solid rgba(2,132,199,0.3);font-size:0.8rem;color:#0C4A6E;align-items:center;justify-content:space-between;gap:10px;">
+      <span>💡 <strong>Mẹo nghe trên Zalo:</strong> App đã tự bật giọng MP3 Tiếng Việt để chị nghe ngay! Để cài biểu tượng ra màn hình chính, bấm dấu <strong>⋮</strong> (góc trên phải) → <strong>Mở bằng Chrome / Safari</strong>.</span>
+      <button class="close-x" id="btnCloseZaloTip" style="width:28px;height:28px;flex-shrink:0;" aria-label="Ẩn">✕</button>
+    </div>
+
+    <!-- THANH CHỌN DANH MỤC SÁCH & CHUYỂN CHƯƠNG NHANH (LUÔN HIỆN NGAY ĐẦU TRANG TRÊN CẢ ĐIỆN THOẠI & PC) -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#FEF9C3 0%,#FCE7F3 52%,#E0F2FE 100%);border:1px solid rgba(236,72,153,0.22);">
+      <button class="pill-btn" id="btnOpenCatalog" style="background:linear-gradient(135deg,#F97316 0%,#EC4899 100%);color:#FFF;border-color:transparent;box-shadow:0 5px 14px -3px rgba(236,72,153,0.42);">
+        📚 <span>Danh Mục Sách (<span id="catalogBtnCount">376</span>)</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:6px;flex:1;justify-content:flex-end;flex-wrap:wrap;min-width:220px;">
+        <button class="chip-btn" id="btnTopPrevChapter" title="Chuyển về chương trước">⏮ Trước</button>
+        <select class="dock-select" id="chapterQuickSelect" title="Chọn nhanh chương / phần đọc" style="max-width:240px;flex:1;min-width:130px;"></select>
+        <button class="chip-btn active" id="btnTopNextChapter" title="Chuyển sang chương tiếp theo" style="background:linear-gradient(135deg,#059669 0%,#0EA5E9 100%);">Sau ⏭</button>
+      </div>
+    </div>
+
     <div class="reading-hero">
       <div style="flex:1;min-width:220px;">
         <div class="reading-book-kicker" id="currentBookLabel">KHO SÁCH TINH HOA — TRỊNH AN</div>
@@ -1211,6 +1229,29 @@ html[data-theme="warm"] .lesson-card.tri .lesson-tag { color: #4338CA; }
   </div>
 </div>
 
+<!-- ===================================================================
+     MODAL 7: DANH MỤC SÁCH TINH HOA ĐỂ NGƯỜI ĐỌC BẤM CHỌN (PC & DI ĐỘNG)
+     =================================================================== -->
+<div class="modal-backdrop" id="modalCatalog">
+  <div class="modal-box" style="width:min(780px, 100%);">
+    <div class="modal-head">
+      <div class="modal-title">📚 Danh Mục Sách Tinh Hoa — Trịnh An (<span id="catalogModalTotal">376</span> cuốn)</div>
+      <button class="close-x" data-close-modal="modalCatalog">✕</button>
+    </div>
+    <div class="shelf-tabs" id="catalogShelfTabs" style="margin-bottom:10px;">
+      <button class="shelf-tab active" data-catshelf="vi">🇻🇳 Tiếng Việt (<span id="catCntVi">0</span>)</button>
+      <button class="shelf-tab" data-catshelf="en">🌐 Song ngữ EN (<span id="catCntEn">0</span>)</button>
+      <button class="shelf-tab" data-catshelf="sample">✦ Sách Mẫu (<span id="catCntSample">1</span>)</button>
+    </div>
+    <input type="search" class="input-warm" id="catalogSearchInput" placeholder="🔍 Gõ tên sách hoặc tác giả muốn đọc / nghe (VD: Đắc Nhân Tâm, Brian Tracy, Thiền)..." style="margin-bottom:10px;">
+    <div id="catalogGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:58vh;overflow-y:auto;padding-right:3px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap;">
+      <button class="chip-btn" id="btnCatalogMore" style="display:none;">Xem thêm sách...</button>
+      <button class="pill-btn" data-close-modal="modalCatalog" style="margin-left:auto;">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
@@ -1520,6 +1561,13 @@ function updateShelfCounts() {
   document.getElementById("shelfStatsLabel").textContent = `${total} cuốn`;
   const badge = document.getElementById("libraryTotalBadge");
   if (badge) badge.textContent = `${total} sách trên kệ`;
+  const cBtn = document.getElementById("catalogBtnCount");
+  if (cBtn) cBtn.textContent = String(total);
+  const cTot = document.getElementById("catalogModalTotal");
+  if (cTot) cTot.textContent = String(total);
+  const cv = document.getElementById("catCntVi"); if (cv) cv.textContent = String(viCount);
+  const ce = document.getElementById("catCntEn"); if (ce) ce.textContent = String(enCount);
+  const cs = document.getElementById("catCntSample"); if (cs) cs.textContent = String(sampleCount);
 }
 
 function getFilteredShelfBooks() {
@@ -1627,9 +1675,13 @@ function getCurrentChapter() {
 function renderChapterList() {
   const chs = activeBookObj.chapters || [];
   const cur = getCurrentChapter();
+  const curIdx = Math.max(0, chs.findIndex(c => c.id === cur.id));
   const list = document.getElementById("chapterList");
   document.getElementById("chapterCountBadge").textContent = `${chs.length} phần`;
   list.innerHTML = "";
+  const quickSel = document.getElementById("chapterQuickSelect");
+  if (quickSel) quickSel.innerHTML = "";
+
   chs.forEach((ch, idx) => {
     const btn = document.createElement("button");
     btn.className = "chapter-item" + (ch.id === cur.id ? " active" : "");
@@ -1640,18 +1692,34 @@ function renderChapterList() {
         <span>${idx + 1}/${chs.length}</span>
       </div>
     `;
-    btn.onclick = () => {
-      stopPlayback(false);
-      state.currentChapterId = ch.id;
-      state.currentSentenceIndex = 0;
-      renderChapterList();
-      renderChapterContent();
-      renderReflectionArea();
-      closeMobileDrawer();
-      saveState();
-    };
+    btn.onclick = () => switchToChapterById(ch.id);
     list.appendChild(btn);
+
+    if (quickSel) {
+      const opt = document.createElement("option");
+      opt.value = ch.id;
+      opt.textContent = `Phần ${idx + 1}/${chs.length}: ${ch.title.slice(0, 42)}`;
+      if (ch.id === cur.id) opt.selected = true;
+      quickSel.appendChild(opt);
+    }
   });
+
+  const topPrev = document.getElementById("btnTopPrevChapter");
+  const topNext = document.getElementById("btnTopNextChapter");
+  if (topPrev) topPrev.disabled = curIdx <= 0;
+  if (topNext) topNext.disabled = curIdx >= chs.length - 1;
+}
+
+function switchToChapterById(chapId) {
+  stopPlayback(false);
+  state.currentChapterId = chapId;
+  state.currentSentenceIndex = 0;
+  renderChapterList();
+  renderChapterContent();
+  renderReflectionArea();
+  closeMobileDrawer();
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function splitSentences(text) {
@@ -1918,48 +1986,117 @@ function getMobileVoiceTuning(profile) {
   return map[profile] || map.nu_nam;
 }
 
-function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, onDone, onFail) {
-  if (!("speechSynthesis" in window)) {
-    onFail("Trình duyệt này chưa hỗ trợ đọc giọng nói trực tiếp.");
-    return;
-  }
-  refreshMobileVoices();
-  const isEn = voiceProfile === "en_female";
-  const matchedVoice = isEn ? getStrictEnglishVoice() : getStrictVietnameseVoice(voiceProfile);
+function isPublisherNoiseText(txt) {
+  const s = String(txt || "").trim();
+  if (!s) return true;
+  return /(chịu\s+trách\s+nhiệm\s+(xuất\s+bản|nội\s+dung)|giám\s+đốc\s*[-–—]\s*tổng\s+biên\s+tập|số\s+xác\s+nhận\s+đăng\s+ký\s+(kế\s+hoạch\s+)?xuất\s+bản|in\s+xong\s+và\s+nộp\s+lưu\s+chiểu|in\s+[\d\.,]+\s*(bản|cuốn)\s*,?\s*khổ|nxbthanhnien\.vn|nxbtre\.com|vinadataxa|sửa\s+bản\s+in\s*:|bản\s+quyền\s+(tiếng\s+việt|dịch)\s+thuộc|all\s+rights\s+reserved|copyright\s*©|\bisbn[\s:\-]*[\d\-x]{9,})/i.test(s);
+}
 
-  // TUYỆT ĐỐI CẤM chọn giọng Tiếng Anh đọc chữ Tiếng Việt trên PC chưa cài gói Tiếng Việt!
-  if (!isEn && !matchedVoice) {
-    if (!isMobileDevice()) {
-      onFail(
-        "Trình duyệt máy tính chưa có gói giọng Tiếng Việt (đã chặn giọng Tiếng Anh đọc méo chữ). Chị mở app bằng nút MO_APP_SACH_TRINH_AN.bat trên Desktop để nghe 5 giọng AI Neural chuẩn, hoặc mở đường link này trên điện thoại Android/iPhone nhé!"
-      );
+function splitCloudTtsPhrases(text, maxLen = 168) {
+  const clean = normalizeExpressiveTtsText(text);
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+  const parts = [];
+  const clauses = clean.split(/(?<=[,\.\!\?…])\s+/);
+  let cur = "";
+  for (const cl of clauses) {
+    if (cur && cur.length + 1 + cl.length > maxLen) {
+      parts.push(cur.trim());
+      cur = cl;
+    } else {
+      cur = cur ? `${cur} ${cl}` : cl;
+    }
+    while (cur.length > maxLen) {
+      let cut = cur.lastIndexOf(" ", maxLen);
+      if (cut < 40) cut = maxLen;
+      parts.push(cur.slice(0, cut).trim());
+      cur = cur.slice(cut).trim();
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+async function speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail) {
+  const phrases = splitCloudTtsPhrases(text, 168);
+  if (!phrases.length) { onDone && onDone(); return; }
+  const audio = getAudioPlayerEl();
+  audio.referrerPolicy = "no-referrer";
+  audio.setAttribute("referrerpolicy", "no-referrer");
+  const tl = isEn ? "en" : "vi";
+  const playPhrase = (pIdx) => {
+    if (token !== speechToken || !isPlaying) return;
+    if (pIdx >= phrases.length) { onDone && onDone(); return; }
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tl}&client=tw-ob&q=${encodeURIComponent(phrases[pIdx])}`;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.src = url;
+    audio.playbackRate = Math.max(0.75, Math.min(1.4, Number(speed) || 1));
+    audio.volume = Math.max(0.05, Math.min(1, volFactor));
+    audio.onended = () => { if (token === speechToken && isPlaying) playPhrase(pIdx + 1); };
+    audio.onerror = () => {
+      if (token === speechToken && isPlaying) {
+        onFail("Tạm thời không tải được luồng giọng MP3 Tiếng Việt. Chị kiểm tra mạng 4G/Wi-Fi hoặc mở bằng Chrome/Safari rồi nhấn ▶ nhé!");
+      }
+    };
+    const pr = audio.play();
+    if (pr && typeof pr.catch === "function") {
+      pr.catch(() => {
+        if (token === speechToken && isPlaying) {
+          onFail("Chị hãy chạm trực tiếp nút ▶ Phát để điện thoại mở tiếng nhé!");
+        }
+      });
+    }
+  };
+  playPhrase(0);
+}
+
+function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, token, onDone, onFail) {
+  const isEn = voiceProfile === "en_female";
+  const hasSynth = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+  const isInAppWebView = /zalo|fbav|fban|instagram|line/i.test(navigator.userAgent || "");
+
+  if (hasSynth && !isInAppWebView) {
+    refreshMobileVoices();
+    const matchedVoice = isEn ? getStrictEnglishVoice() : getStrictVietnameseVoice(voiceProfile);
+    if (matchedVoice) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      const utter = new SpeechSynthesisUtterance(normalizeExpressiveTtsText(text));
+      const tune = getMobileVoiceTuning(voiceProfile);
+      utter.voice = matchedVoice;
+      utter.lang = isEn ? "en-US" : "vi-VN";
+      utter.rate = Math.max(0.65, Math.min(1.5, (Number(speed) || 1) * tune.rateMul));
+      utter.pitch = tune.pitch;
+      utter.volume = Math.max(0.05, Math.min(1, volFactor));
+      utter.onend = () => onDone && onDone();
+      utter.onerror = (ev) => {
+        if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+        speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail);
+      };
+      window.speechSynthesis.speak(utter);
       return;
     }
-    // Trên điện thoại Android/iOS: hệ thống vẫn tự định tuyến lang='vi-VN' sang Google Tiếng Việt dù danh sách getVoices chưa nạp kịp
-    if (!mobileSpeechGuideShown) {
-      mobileSpeechGuideShown = true;
-      showToast("💡 Mẹo Android: Nếu chưa nghe giọng Việt, vào Cài đặt → Chuyển văn bản thành giọng nói → chọn 'Google Tiếng Việt' nhé!");
-    }
   }
 
-  try { window.speechSynthesis.cancel(); } catch (e) {}
-  const utter = new SpeechSynthesisUtterance(normalizeExpressiveTtsText(text));
-  const tune = getMobileVoiceTuning(voiceProfile);
-  if (matchedVoice) utter.voice = matchedVoice;
-  utter.lang = isEn ? "en-US" : "vi-VN";
-  utter.rate = Math.max(0.65, Math.min(1.5, (Number(speed) || 1) * tune.rateMul));
-  utter.pitch = tune.pitch;
-  utter.volume = Math.max(0.05, Math.min(1, volFactor));
-  utter.onend = () => onDone && onDone();
-  utter.onerror = (ev) => {
-    if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
-    onDone && onDone();
-  };
-  window.speechSynthesis.speak(utter);
+  // Hoạt động mượt 100% NGAY CẢ TRONG ZALO / FACEBOOK WEBVIEW / MÁY CHƯA CÀI GÓI TIẾNG VIỆT!
+  speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail);
 }
 
 function normalizeExpressiveTtsText(raw) {
-  let s = String(raw || "").replace(/[*#_|~^=<>{}\[\]\\]+/g, " ");
+  let s = String(raw || "");
+  // Chuẩn hóa từ viết tắt Tiếng Việt trước khi đọc (VD: ĐT -> Điện thoại, KHÔNG đọc "Đội tuyển")
+  s = s.replace(/\bS\.?\s*Đ\.?\s*T\.?(?=\s*[:\.\-\(\d]|$)/gi, "Số điện thoại");
+  s = s.replace(/\bĐ\.?\s*T\.?(?=\s*[:\.\-\(\d])/gi, "Điện thoại");
+  s = s.replace(/\bĐT\s*:/gi, "Điện thoại:");
+  s = s.replace(/\bNXB\b/gi, "Nhà xuất bản");
+  s = s.replace(/\bTP\.\s*/g, "Thành phố ");
+  s = s.replace(/\bPGS\.\s*TS\.\s*/g, "Phó giáo sư Tiến sĩ ");
+  s = s.replace(/\bPGS\.\s*/g, "Phó giáo sư ");
+  s = s.replace(/\bGS\.\s*/g, "Giáo sư ");
+  s = s.replace(/\bTS\.\s*/g, "Tiến sĩ ");
+  s = s.replace(/\bThS\.\s*/g, "Thạc sĩ ");
+  s = s.replace(/\bBS\.\s*/g, "Bác sĩ ");
+  s = s.replace(/[*#_|~^=<>{}\[\]\\]+/g, " ");
   s = s.replace(/…/g, "...").replace(/[—–;]/g, ", ").replace(/\.{3,}/g, "...");
   s = s.replace(/\s*\.\.\.\s*/g, "... ").replace(/\s*([,!?])\s*/g, "$1 ");
   s = s.replace(/(,\s*){2,}/g, ", ").replace(/\s+/g, " ").trim();
@@ -2129,6 +2266,12 @@ async function speakSequence(idx, token) {
   const item = flatSentences[idx];
   const payload = resolveSentenceSpeechPayload(item);
 
+  // Tự động bỏ qua nếu câu chứa thông tin nhà xuất bản / bản quyền / ISBN
+  if (payload.text && isPublisherNoiseText(payload.text)) {
+    setTimeout(() => speakSequence(idx + 1, token), 20);
+    return;
+  }
+
   if (payload.needsTranslation) {
     stopPlayback(false);
     showToast("📖 Chương này đang là bản gốc Tiếng Anh. Chị bấm '✨ Dịch Truyền Cảm' để nghe bằng Tiếng Việt, hoặc chọn '🇬🇧 Nghe bản gốc Tiếng Anh' ở thanh giọng đọc nhé!");
@@ -2146,6 +2289,7 @@ async function speakSequence(idx, token) {
       audio.onended = null;
       audio.onerror = null;
       audio.src = mp3Url;
+      audio.playbackRate = 1.0;
       audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
       document.getElementById("audioStatusLabel").textContent = "Đang đọc AI truyền cảm...";
       audio.onended = () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 90); };
@@ -2161,19 +2305,20 @@ async function speakSequence(idx, token) {
     }
   }
 
-  // CHẾ ĐỘ 2: Online GitHub Pages / Điện thoại 4G-5G (Ép đúng giọng Tiếng Việt vi-VN chuẩn, cấm giọng Anh)
+  // CHẾ ĐỘ 2: Online GitHub Pages / Điện thoại 4G-5G / Zalo WebView (Luôn phát Tiếng Việt chuẩn!)
   document.getElementById("audioStatusLabel").textContent = "Đang đọc Tiếng Việt (Online)...";
   speakViaStrictMobileVoice(
     payload.text,
     payload.voiceProfile,
     state.speed,
     getSleepVolumeFactor(),
-    () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 120); },
+    token,
+    () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 110); },
     (errMsg) => {
       if (token !== speechToken) return;
       stopPlayback(false);
       showToast("⚠️ " + errMsg);
-      document.getElementById("audioStatusLabel").textContent = "Cần gói giọng Việt / PC AI";
+      document.getElementById("audioStatusLabel").textContent = "Sẵn sàng nghe";
     }
   );
 }
@@ -2182,6 +2327,7 @@ async function speakStandaloneText(text) {
   stopPlayback(false);
   const clean = (text || "").trim();
   if (!clean) return;
+  isPlaying = true;
   const tok = ++speechToken;
   const voiceProf = state.voiceStyle === "en_female" ? "nu_nam" : normalizeVoiceStyle(state.voiceStyle);
   showToast("🔊 Đang phát giọng Tiếng Việt truyền cảm...");
@@ -2191,15 +2337,22 @@ async function speakStandaloneText(text) {
       if (tok !== speechToken || !mp3Url) return;
       const audio = getAudioPlayerEl();
       audio.onended = null; audio.onerror = null; audio.src = mp3Url;
+      audio.playbackRate = 1.0;
       audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
+      audio.onended = () => { if (tok === speechToken) { isPlaying = false; updateAudioProgressUI(); } };
       await audio.play();
       return;
     } catch (err) {
+      isPlaying = false;
       showToast("⚠️ " + ((err && err.message) || "Không kết nối được giọng AI Tiếng Việt."));
       return;
     }
   }
-  speakViaStrictMobileVoice(clean, voiceProf, state.speed, getSleepVolumeFactor(), null, (m) => showToast("⚠️ " + m));
+  speakViaStrictMobileVoice(
+    clean, voiceProf, state.speed, getSleepVolumeFactor(), tok,
+    () => { if (tok === speechToken) { isPlaying = false; updateAudioProgressUI(); } },
+    (m) => { isPlaying = false; showToast("⚠️ " + m); }
+  );
 }
 
 /* =====================================================================
@@ -2701,14 +2854,83 @@ function bindEvents() {
     closeModal("modalPasteText");
   };
 
-  document.getElementById("btnPrevChapter").onclick = () => {
+  const goPrevChap = () => {
     const chs = activeBookObj.chapters || [], i = chs.findIndex(c => c.id === state.currentChapterId);
-    if (i > 0) { stopPlayback(false); state.currentChapterId = chs[i-1].id; state.currentSentenceIndex = 0; renderChapterList(); renderChapterContent(); renderReflectionArea(); saveState(); window.scrollTo({top:0,behavior:"smooth"}); }
+    if (i > 0) switchToChapterById(chs[i - 1].id);
   };
-  document.getElementById("btnNextChapter").onclick = () => {
+  const goNextChap = () => {
     const chs = activeBookObj.chapters || [], i = chs.findIndex(c => c.id === state.currentChapterId);
-    if (i + 1 < chs.length) { stopPlayback(false); state.currentChapterId = chs[i+1].id; state.currentSentenceIndex = 0; renderChapterList(); renderChapterContent(); renderReflectionArea(); saveState(); window.scrollTo({top:0,behavior:"smooth"}); }
+    if (i + 1 < chs.length) switchToChapterById(chs[i + 1].id);
   };
+  document.getElementById("btnPrevChapter").onclick = goPrevChap;
+  document.getElementById("btnNextChapter").onclick = goNextChap;
+  const topPrevBtn = document.getElementById("btnTopPrevChapter");
+  const topNextBtn = document.getElementById("btnTopNextChapter");
+  const quickChapSel = document.getElementById("chapterQuickSelect");
+  if (topPrevBtn) topPrevBtn.onclick = goPrevChap;
+  if (topNextBtn) topNextBtn.onclick = goNextChap;
+  if (quickChapSel) quickChapSel.onchange = e => switchToChapterById(e.target.value);
+
+  // Danh mục sách dạng bảng chọn lớn (dễ bấm trên cả Điện thoại & Máy tính)
+  let catalogShelf = state.activeShelf || "vi";
+  let catalogLimit = 60;
+  function renderCatalogModal() {
+    document.querySelectorAll("[data-catshelf]").forEach(t => t.classList.toggle("active", t.dataset.catshelf === catalogShelf));
+    const q = (document.getElementById("catalogSearchInput").value || "").trim().toLowerCase();
+    let pool = catalogShelf === "vi"
+      ? driveCatalog.filter(b => b.shelf === "vi")
+      : catalogShelf === "en"
+        ? driveCatalog.filter(b => b.shelf === "en")
+        : [SAMPLE_BOOK, ...(state.userBooks || [])];
+    if (q) {
+      pool = [SAMPLE_BOOK, ...(state.userBooks || []), ...driveCatalog].filter(b =>
+        (b.title || "").toLowerCase().includes(q) || (b.author || "").toLowerCase().includes(q)
+      );
+    }
+    const grid = document.getElementById("catalogGrid");
+    grid.innerHTML = "";
+    if (!pool.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-muted);">Không tìm thấy cuốn sách phù hợp.</div>`;
+      document.getElementById("btnCatalogMore").style.display = "none";
+      return;
+    }
+    pool.slice(0, catalogLimit).forEach(b => {
+      const card = document.createElement("button");
+      card.className = "book-item" + (b.id === state.currentBookId ? " active" : "");
+      const statusTag = b.isScanPdf ? "📷 PDF Scan" : b.isMedia ? "🎬 Media" : `🎧 ${b.chapterCount || (b.chapters ? b.chapters.length : 1)} phần`;
+      const shelfBadge = b.shelf === "en" ? "🌐 EN" : b.shelf === "sample" ? "✦ Mẫu" : "🇻🇳 VN";
+      card.innerHTML = `
+        <div class="item-title">${escapeHtml(b.title)}</div>
+        <div class="item-meta"><span>${shelfBadge} • ${statusTag}</span><span>${b.estTotalMin ? "~" + b.estTotalMin + "p" : ""}</span></div>
+      `;
+      card.onclick = () => { closeModal("modalCatalog"); selectBookById(b.id, true); };
+      grid.appendChild(card);
+    });
+    const moreBtn = document.getElementById("btnCatalogMore");
+    if (pool.length > catalogLimit) {
+      moreBtn.style.display = "inline-flex";
+      moreBtn.textContent = `Xem thêm (${pool.length - catalogLimit} cuốn nữa)...`;
+    } else {
+      moreBtn.style.display = "none";
+    }
+  }
+  const btnCat = document.getElementById("btnOpenCatalog");
+  if (btnCat) btnCat.onclick = () => { catalogShelf = state.activeShelf || "vi"; catalogLimit = 60; openModal("modalCatalog"); renderCatalogModal(); };
+  document.querySelectorAll("[data-catshelf]").forEach(btn => {
+    btn.onclick = () => { catalogShelf = btn.dataset.catshelf; catalogLimit = 60; renderCatalogModal(); };
+  });
+  const catSearch = document.getElementById("catalogSearchInput");
+  if (catSearch) catSearch.oninput = () => { catalogLimit = 60; renderCatalogModal(); };
+  const catMore = document.getElementById("btnCatalogMore");
+  if (catMore) catMore.onclick = () => { catalogLimit += 80; renderCatalogModal(); };
+
+  // Hiển thị mẹo thân thiện nếu người dùng mở trong trình duyệt tích hợp Zalo / Facebook
+  if (/zalo|fbav|fban/i.test(navigator.userAgent || "")) {
+    const zBanner = document.getElementById("zaloTipBanner");
+    if (zBanner) zBanner.style.display = "flex";
+  }
+  const zClose = document.getElementById("btnCloseZaloTip");
+  if (zClose) zClose.onclick = () => { const z = document.getElementById("zaloTipBanner"); if (z) z.style.display = "none"; };
 
   const togglePlay = () => { if (isPlaying) stopPlayback(true); else startPlaybackFrom(state.currentSentenceIndex || 0); };
   document.getElementById("btnPlayPause").onclick = togglePlay;
