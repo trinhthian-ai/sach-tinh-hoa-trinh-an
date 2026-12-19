@@ -1976,11 +1976,11 @@ function getStrictEnglishVoice() {
 
 function getMobileVoiceTuning(profile) {
   const map = {
-    nu_bac: { rateMul: 0.96, pitch: 1.02 },
-    nu_trung: { rateMul: 0.92, pitch: 0.96 },
-    nu_nam: { rateMul: 0.95, pitch: 0.98 },
-    nam_tram: { rateMul: 0.94, pitch: 0.86 },
-    nam_bac: { rateMul: 1.0, pitch: 0.92 },
+    nu_bac: { rateMul: 1.03, pitch: 1.12 },
+    nu_trung: { rateMul: 0.91, pitch: 0.88 },
+    nu_nam: { rateMul: 0.96, pitch: 0.98 },
+    nam_tram: { rateMul: 0.90, pitch: 0.70 },
+    nam_bac: { rateMul: 0.98, pitch: 0.78 },
     en_female: { rateMul: 0.96, pitch: 1.0 }
   };
   return map[profile] || map.nu_nam;
@@ -2017,13 +2017,36 @@ function splitCloudTtsPhrases(text, maxLen = 168) {
   return parts;
 }
 
-async function speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail) {
+const VOICE_LABELS = {
+  nu_nam: "Nữ miền Nam ấm áp",
+  nu_bac: "Nữ miền Bắc nhẹ nhàng",
+  nu_trung: "Nữ miền Trung sâu lắng",
+  nam_tram: "Nam trầm ấm tự sự",
+  nam_bac: "Nam miền Bắc đĩnh đạc",
+  en_female: "English Native (Aria)"
+};
+
+async function speakViaCloudPureMp3(text, voiceProfile, speed, volFactor, token, onDone, onFail) {
   const phrases = splitCloudTtsPhrases(text, 168);
   if (!phrases.length) { onDone && onDone(); return; }
   const audio = getAudioPlayerEl();
   audio.referrerPolicy = "no-referrer";
   audio.setAttribute("referrerpolicy", "no-referrer");
+  const isEn = voiceProfile === "en_female";
   const tl = isEn ? "en" : "vi";
+  // Tinh chỉnh sắc thái & cao độ khác biệt rõ rệt giữa 5 giọng khi chạy Online / Zalo / Điện thoại
+  const cloudRateMap = {
+    nu_bac: 1.05,
+    nu_nam: 0.96,
+    nu_trung: 0.90,
+    nam_tram: 0.80,
+    nam_bac: 0.86,
+    en_female: 1.0
+  };
+  const pitchFactor = cloudRateMap[voiceProfile] || 0.96;
+  const userSpd = Math.max(0.82, Math.min(1.3, Number(speed) || 1));
+  const finalRate = Math.max(0.72, Math.min(1.35, pitchFactor * (0.65 + 0.35 * userSpd)));
+
   const playPhrase = (pIdx) => {
     if (token !== speechToken || !isPlaying) return;
     if (pIdx >= phrases.length) { onDone && onDone(); return; }
@@ -2031,7 +2054,12 @@ async function speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone,
     audio.onended = null;
     audio.onerror = null;
     audio.src = url;
-    audio.playbackRate = Math.max(0.75, Math.min(1.4, Number(speed) || 1));
+    try {
+      audio.preservesPitch = isEn;
+      audio.mozPreservesPitch = isEn;
+      audio.webkitPreservesPitch = isEn;
+    } catch (e) {}
+    audio.playbackRate = finalRate;
     audio.volume = Math.max(0.05, Math.min(1, volFactor));
     audio.onended = () => { if (token === speechToken && isPlaying) playPhrase(pIdx + 1); };
     audio.onerror = () => {
@@ -2056,30 +2084,56 @@ function speakViaStrictMobileVoice(text, voiceProfile, speed, volFactor, token, 
   const hasSynth = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
   const isInAppWebView = /zalo|fbav|fban|instagram|line/i.test(navigator.userAgent || "");
 
-  if (hasSynth && !isInAppWebView) {
-    refreshMobileVoices();
-    const matchedVoice = isEn ? getStrictEnglishVoice() : getStrictVietnameseVoice(voiceProfile);
-    if (matchedVoice) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-      const utter = new SpeechSynthesisUtterance(normalizeExpressiveTtsText(text));
-      const tune = getMobileVoiceTuning(voiceProfile);
-      utter.voice = matchedVoice;
-      utter.lang = isEn ? "en-US" : "vi-VN";
-      utter.rate = Math.max(0.65, Math.min(1.5, (Number(speed) || 1) * tune.rateMul));
-      utter.pitch = tune.pitch;
-      utter.volume = Math.max(0.05, Math.min(1, volFactor));
-      utter.onend = () => onDone && onDone();
-      utter.onerror = (ev) => {
-        if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
-        speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail);
-      };
-      window.speechSynthesis.speak(utter);
-      return;
+  // Khi chạy Online (GitHub Pages / Điện thoại / Zalo):
+  // Luồng Cloud MP3 với tinh chỉnh cao độ (preservesPitch = false) tạo sự khác biệt rõ rệt cho cả 5 giọng Nữ/Nam,
+  // kể cả khi trình duyệt chỉ cài 1 giọng Tiếng Việt duy nhất.
+  const speakNativeFallback = () => {
+    if (hasSynth && !isInAppWebView) {
+      refreshMobileVoices();
+      const matchedVoice = isEn ? getStrictEnglishVoice() : getStrictVietnameseVoice(voiceProfile);
+      if (matchedVoice) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const utter = new SpeechSynthesisUtterance(normalizeExpressiveTtsText(text));
+        const tune = getMobileVoiceTuning(voiceProfile);
+        utter.voice = matchedVoice;
+        utter.lang = isEn ? "en-US" : "vi-VN";
+        utter.rate = Math.max(0.65, Math.min(1.5, (Number(speed) || 1) * tune.rateMul));
+        utter.pitch = tune.pitch;
+        utter.volume = Math.max(0.05, Math.min(1, volFactor));
+        utter.onend = () => onDone && onDone();
+        utter.onerror = (ev) => {
+          if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+          onFail("Tạm thời không phát được giọng đọc. Chị kiểm tra kết nối mạng hoặc nhấn ▶ thử lại nhé!");
+        };
+        window.speechSynthesis.speak(utter);
+        return true;
+      }
     }
+    return false;
+  };
+
+  if (!isEn && hasSynth && !isInAppWebView) {
+    refreshMobileVoices();
+    const viPool = mobileVoicesCache.filter(v => {
+      const lang = (v.lang || "").toLowerCase();
+      const name = (v.name || "").toLowerCase();
+      return lang.startsWith("vi") || name.includes("tiếng việt") || name.includes("vietnam") || name.includes("hoaimy") || name.includes("namminh");
+    });
+    const isMaleProfile = voiceProfile === "nam_tram" || voiceProfile === "nam_bac";
+    const hasDedicatedMale = viPool.some(v => /nam|minh|male/i.test(v.name || ""));
+    // Chỉ dùng speechSynthesis ngay khi thiết bị thực sự có nhiều giọng khớp giới tính;
+    // ngược lại ưu tiên Cloud MP3 để chuyển đổi 5 giọng Nữ/Nam nghe khác biệt rõ rệt tức thì!
+    if ((isMaleProfile && hasDedicatedMale) || (!isMaleProfile && viPool.length >= 2 && voiceProfile === "nu_nam")) {
+      if (speakNativeFallback()) return;
+    }
+  } else if (isEn && speakNativeFallback()) {
+    return;
   }
 
-  // Hoạt động mượt 100% NGAY CẢ TRONG ZALO / FACEBOOK WEBVIEW / MÁY CHƯA CÀI GÓI TIẾNG VIỆT!
-  speakViaCloudPureMp3(text, isEn, speed, volFactor, token, onDone, onFail);
+  // Hoạt động mượt 100% NGAY CẢ TRONG ZALO / FACEBOOK WEBVIEW / CHROME / SAFARI và phân biệt rõ 5 giọng!
+  speakViaCloudPureMp3(text, voiceProfile, speed, volFactor, token, onDone, (cloudErr) => {
+    if (!speakNativeFallback()) onFail(cloudErr);
+  });
 }
 
 function normalizeExpressiveTtsText(raw) {
@@ -2190,6 +2244,12 @@ async function fetchNeuralTtsUrl(text, voiceProfile, speed) {
   return job;
 }
 
+function clearTtsAudioCache() {
+  ttsBlobUrlCache.forEach(url => { try { URL.revokeObjectURL(url); } catch (e) {} });
+  ttsBlobUrlCache.clear();
+  ttsInflightMap.clear();
+}
+
 function storeTtsBlobUrl(key, url) {
   ttsBlobUrlCache.set(key, url);
   if (ttsBlobUrlCache.size > 36) {
@@ -2278,9 +2338,11 @@ async function speakSequence(idx, token) {
     return;
   }
 
-  // CHẾ ĐỘ 1: Máy tính cục bộ (/api/tts edge-tts Neural) hoặc có OpenAI TTS Key
+  const activeVoiceName = VOICE_LABELS[payload.voiceProfile] || "AI Tiếng Việt";
+
+  // CHẾ ĐỘ 1: Máy tính cục bộ (/api/tts edge-tts Neural + FFmpeg định hình âm sắc) hoặc có OpenAI TTS Key
   if (shouldUseMp3Backend()) {
-    document.getElementById("audioStatusLabel").textContent = "Đang tạo giọng AI chuẩn...";
+    document.getElementById("audioStatusLabel").textContent = `Đang tạo giọng: ${activeVoiceName}...`;
     prefetchNextSentences(idx);
     try {
       const mp3Url = await fetchNeuralTtsUrl(payload.text, payload.voiceProfile, state.speed);
@@ -2288,10 +2350,15 @@ async function speakSequence(idx, token) {
       const audio = getAudioPlayerEl();
       audio.onended = null;
       audio.onerror = null;
+      try {
+        audio.preservesPitch = true;
+        audio.mozPreservesPitch = true;
+        audio.webkitPreservesPitch = true;
+      } catch (e) {}
       audio.src = mp3Url;
       audio.playbackRate = 1.0;
       audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
-      document.getElementById("audioStatusLabel").textContent = "Đang đọc AI truyền cảm...";
+      document.getElementById("audioStatusLabel").textContent = `Đang đọc: ${activeVoiceName}`;
       audio.onended = () => { if (token === speechToken && isPlaying) setTimeout(() => speakSequence(idx + 1, token), 90); };
       audio.onerror = () => { if (token === speechToken && isPlaying) { stopPlayback(true); showToast("⚠️ Lỗi phát âm thanh MP3. Chị nhấn ▶ để phát lại nhé!"); } };
       await audio.play();
@@ -2305,8 +2372,8 @@ async function speakSequence(idx, token) {
     }
   }
 
-  // CHẾ ĐỘ 2: Online GitHub Pages / Điện thoại 4G-5G / Zalo WebView (Luôn phát Tiếng Việt chuẩn!)
-  document.getElementById("audioStatusLabel").textContent = "Đang đọc Tiếng Việt (Online)...";
+  // CHẾ ĐỘ 2: Online GitHub Pages / Điện thoại 4G-5G / Zalo WebView (Luôn phát Tiếng Việt chuẩn, phân biệt rõ 5 giọng!)
+  document.getElementById("audioStatusLabel").textContent = `Đang đọc: ${activeVoiceName}`;
   speakViaStrictMobileVoice(
     payload.text,
     payload.voiceProfile,
@@ -2330,13 +2397,16 @@ async function speakStandaloneText(text) {
   isPlaying = true;
   const tok = ++speechToken;
   const voiceProf = state.voiceStyle === "en_female" ? "nu_nam" : normalizeVoiceStyle(state.voiceStyle);
-  showToast("🔊 Đang phát giọng Tiếng Việt truyền cảm...");
+  const voiceLabel = VOICE_LABELS[voiceProf] || "AI Tiếng Việt";
+  showToast(`🔊 Đang phát (${voiceLabel})...`);
   if (shouldUseMp3Backend()) {
     try {
       const mp3Url = await fetchNeuralTtsUrl(clean, voiceProf, state.speed);
       if (tok !== speechToken || !mp3Url) return;
       const audio = getAudioPlayerEl();
-      audio.onended = null; audio.onerror = null; audio.src = mp3Url;
+      audio.onended = null; audio.onerror = null;
+      try { audio.preservesPitch = true; audio.mozPreservesPitch = true; audio.webkitPreservesPitch = true; } catch (e) {}
+      audio.src = mp3Url;
       audio.playbackRate = 1.0;
       audio.volume = Math.max(0.05, Math.min(1, getSleepVolumeFactor()));
       audio.onended = () => { if (tok === speechToken) { isPlaying = false; updateAudioProgressUI(); } };
@@ -2941,10 +3011,31 @@ function bindEvents() {
   document.getElementById("audioProgress").onchange = e => { if (isPlaying) startPlaybackFrom(Number(e.target.value)); };
 
   state.voiceStyle = normalizeVoiceStyle(state.voiceStyle);
-  document.getElementById("voiceStyleSelect").value = state.voiceStyle;
-  document.getElementById("voiceStyleSelect").onchange = e => { state.voiceStyle = normalizeVoiceStyle(e.target.value); saveState(); if (isPlaying) startPlaybackFrom(state.currentSentenceIndex); };
+  const voiceSel = document.getElementById("voiceStyleSelect");
+  voiceSel.value = state.voiceStyle;
+  voiceSel.onchange = e => {
+    const nextVoice = normalizeVoiceStyle(e.target.value);
+    state.voiceStyle = nextVoice;
+    voiceSel.value = nextVoice;
+    saveState();
+    stopPlayback(false);
+    clearTtsAudioCache();
+    const vLabel = VOICE_LABELS[nextVoice] || nextVoice;
+    const lblEl = document.getElementById("audioStatusLabel");
+    if (lblEl) lblEl.textContent = `Giọng: ${vLabel}`;
+    showToast(`🎙️ Đã chuyển sang giọng: ${vLabel}`);
+    if (flatSentences.length) {
+      startPlaybackFrom(state.currentSentenceIndex || 0);
+    }
+  };
   document.getElementById("speedSelect").value = String(Number(state.speed) || 1);
-  document.getElementById("speedSelect").onchange = e => { state.speed = Number(e.target.value); saveState(); if (isPlaying) startPlaybackFrom(state.currentSentenceIndex); };
+  document.getElementById("speedSelect").onchange = e => {
+    state.speed = Number(e.target.value);
+    saveState();
+    clearTtsAudioCache();
+    showToast(`⚡ Đã chuyển tốc độ đọc: ${state.speed}x`);
+    if (isPlaying) startPlaybackFrom(state.currentSentenceIndex || 0);
+  };
 
   document.getElementById("ambientModeSelect").value = state.ambientMode;
   document.getElementById("ambientVolume").value = String(state.ambientVolume);
